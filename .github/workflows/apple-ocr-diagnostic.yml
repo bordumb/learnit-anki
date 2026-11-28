@@ -1,0 +1,57 @@
+name: Apple Vision runtime check
+
+on:
+  push:
+    branches: [research/apple-vision-runtime-check]
+    paths: [.github/workflows/apple-ocr-diagnostic.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel, macos-26]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile the same OCR path used by Learnit
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+          swiftc -o "$RUNNER_TEMP/apple-ocr" evals/ocr/main.swift learnit-deck/learnit-deck/ImageOCR.swift
+          "$RUNNER_TEMP/apple-ocr" --revision
+      - name: Verify that Japanese handwriting produces text
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          fixtures = Path("data/golden/ja/handwriting/passages")
+          binary = Path(os.environ["RUNNER_TEMP"]) / "apple-ocr"
+          names = ("ingcrowd-office-memo-031.jpg", "jawildtext-0037-pid-control.jpg", "jawildtext-0886-acoustic-guitar.jpg")
+          healthy = True
+          for name in names:
+              try:
+                  result = subprocess.run([binary], input=str((fixtures / name).resolve()) + "\n",
+                                          text=True, capture_output=True, timeout=65)
+                  lines = result.stdout.splitlines()
+                  row = json.loads(lines[-1]) if lines and result.returncode == 0 else {}
+                  size = len(row.get("prediction", "").strip())
+                  valid = row.get("status") == "ok" and size >= 10
+                  print(f"{name}: {row.get('status', 'process_error')}; {size} characters", flush=True)
+                  if not valid:
+                      print(result.stderr[:1800], flush=True)
+                  healthy &= valid
+              except (subprocess.TimeoutExpired, json.JSONDecodeError) as error:
+                  print(f"{name}: {type(error).__name__}", flush=True)
+                  healthy = False
+          raise SystemExit(0 if healthy else 1)
+          PY
