@@ -16,9 +16,9 @@ fi
 
 run_cohort() {
   local provider="$1" split="$2" smoke="$3"
-  local args=()
+  local args=(--media-root "$study" --smoke-manifest "$smoke" --lock "$lock")
   if [[ "$provider" == apple ]]; then
-    args=(--apple-cli "$study/apple-ocr")
+    args+=(--apple-cli "$study/apple-ocr")
   fi
   local checks=0
   until "$python" -c '
@@ -36,7 +36,7 @@ sys.exit(not cohort["review_complete"])
     sleep 30
   done
   "$python" -m evals.ocr.run "$provider" "$study/$split.jsonl" "$logs/$provider-$split.jsonl" \
-    --media-root "$study" --smoke-manifest "$smoke" --lock "$lock" "${args[@]}"
+    "${args[@]}"
 }
 
 run_google() {

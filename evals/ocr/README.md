@@ -52,6 +52,8 @@ bash evals/ocr/run-study.sh "$study" "$(command -v python)"
 
 `run-study.sh` は監査済みのパイロット、最終評価の順に実行し、認識結果を `terminal-runs/` に保存する。Apple の事前試験が失敗しても Google は独立に進む。エンジンや件数を指定して再開する例を以下に示す。
 
+パイロットは逐次実行する。Google の最終評価は既定で最大8件を並行実行し、各リクエストは同じアダプターで画像1枚を処理する。最終評価も逐次計測する場合は `--workers 1` を指定する。並列数を変える場合は新しい出力先を使う。並列数と通信経路が異なる実行の待ち時間は各条件で報告する。
+
 ```bash
 python -m evals.ocr.run google "$study/pilot.jsonl" "$study/terminal-runs/google-pilot.jsonl" \
   --media-root "$study" --smoke-manifest "$study/prepared-smoke.jsonl" \
@@ -73,3 +75,5 @@ python -m evals.ocr.score "$study/heldout.jsonl" "$study/heldout-summary.json" \
 片側が完了した時点では、そのエンジンのオプションだけを渡して集計できる。完了した全ページを集計し、途中の出力はエラーとして止める。両者を渡すと同一ページの差と、書き手・文書グループを再抽出した95%信頼区間が出る。ページ別の調査には `--page-scores` を使う。
 
 論文のビルドには Pandoc と XeLaTeX、Libertinus、原ノ味明朝を使う。図は TikZ で描画する。Pandoc の変換後に XeLaTeX を2回実行し、生成した [PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr.pdf) を更新する。データのハッシュ、参照順序、事前試験の集計は [evidence](../../docs/papers/japanese-handwriting-ocr/evidence) にある。データ本体、OCR の生出力、資格情報は Git の対象外に置く。
+
+2026年11月28日の結果は、[パイロット100枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-pilot-summary.json)と[最終評価789枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-heldout-summary.json)にある。Apple Vision の測定は事前試験で止まった。

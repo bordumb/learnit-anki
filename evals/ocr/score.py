@@ -52,9 +52,11 @@ def score_page(case, result):
         raise ValueError(f"Empty reference: {case['id']}")
     if result["status"] == "ok" and not prediction:
         raise ValueError(f"Non-text result marked successful: {case['id']}")
-    edits = Levenshtein.distance(reference, prediction)
+    operations = Levenshtein.editops(reference, prediction)
+    edits = len(operations)
     return {
         "id": case["id"], "chars": len(reference), "edits": edits,
+        "edit_operations": dict(Counter(op.tag for op in operations)),
         "major": result["status"] != "ok" or edits >= len(reference),
         "exact": edits == 0, "status": result["status"],
         "latency": result["latency_seconds"], "attempt_count": result["attempt_count"],
@@ -73,13 +75,16 @@ def summarize(cases, scores):
     if not cases:
         return output
     by_writer = defaultdict(Counter)
+    operations = Counter()
     for case, row in zip(cases, scores, strict=True):
         by_writer[case["writer_id"]].update(chars=row["chars"], edits=row["edits"])
+        operations.update(row["edit_operations"])
     status = Counter(row["status"] for row in scores)
     warm = [row["latency"] for row in scores if not row["first_in_session"]]
     output.update({
         "edits": sum(row["edits"] for row in scores),
         "micro_cer": sum(row["edits"] for row in scores) / output["reference_characters"],
+        "edit_operations": {tag: operations[tag] for tag in ("insert", "delete", "replace")},
         "writer_macro_cer": sum(t["edits"] / t["chars"] for t in by_writer.values()) / len(by_writer),
         "exact": sum(row["exact"] for row in scores),
         "major": sum(row["major"] for row in scores),
@@ -97,6 +102,29 @@ def summarize(cases, scores):
     return output
 
 
+def bootstrap_intervals(grouped, effect):
+    groups = [grouped[key] for key in sorted(grouped)]
+    estimates = effect(groups)
+    if len(groups) < 2:
+        return estimates, [None] * len(estimates), 0
+    rng = Random(SEED)
+    samples = [effect(rng.choices(groups, k=len(groups))) for _ in range(DRAWS)]
+    intervals = [[percentile(values, 0.025), percentile(values, 0.975)] for values in zip(*samples)]
+    return estimates, intervals, len(samples)
+
+
+def single_provider_cer_interval(cases, scores):
+    grouped = defaultdict(Counter)
+    for case, score in zip(cases, scores, strict=True):
+        grouped[case["group"]].update(chars=score["chars"], edits=score["edits"])
+
+    def effect(groups):
+        return (sum(row["edits"] for row in groups) / sum(row["chars"] for row in groups),)
+
+    _, (interval,), draws = bootstrap_intervals(grouped, effect)
+    return {"ci95": interval, "groups": len(grouped), "bootstrap_draws": draws}
+
+
 def paired(cases, apple, google):
     grouped = defaultdict(Counter)
     for case, left, right in zip(cases, apple, google, strict=True):
@@ -111,14 +139,7 @@ def paired(cases, apple, google):
             sum(row["major"] for row in groups) / sum(row["pages"] for row in groups),
         )
 
-    groups = [grouped[key] for key in sorted(grouped)]
-    rng = Random(SEED)
-    cer, major = effect(groups)
-    samples = [effect(rng.choices(groups, k=len(groups))) for _ in range(DRAWS)] if len(groups) > 1 else []
-    intervals = [
-        [percentile(values, 0.025), percentile(values, 0.975)]
-        for values in zip(*samples)
-    ] if samples else [None, None]
+    (cer, major), intervals, draws = bootstrap_intervals(grouped, effect)
     successful_cases, successful_apple, successful_google = [], [], []
     for case, left, right in zip(cases, apple, google, strict=True):
         if left["status"] == right["status"] == "ok":
@@ -126,7 +147,7 @@ def paired(cases, apple, google):
             successful_apple.append(left)
             successful_google.append(right)
     return {
-        "pages": len(cases), "groups": len(groups), "bootstrap_draws": len(samples),
+        "pages": len(cases), "groups": len(grouped), "bootstrap_draws": draws,
         "google_minus_apple_cer": cer, "cer_ci95": intervals[0],
         "google_minus_apple_major_failure_rate": major, "major_failure_rate_ci95": intervals[1],
         "both_successful": {
@@ -159,17 +180,20 @@ def main():
         scores[provider] = [score_page(case, ledger[case["id"]]) for case in cases]
         summary = {
             "settings": settings, "overall": summarize(cases, scores[provider]),
+            "micro_cer_interval": single_provider_cer_interval(cases, scores[provider]),
             "without_incomplete_glyph": summarize(
                 [case for case in cases if not case["reference_has_incomplete_glyph"]],
                 [row for case, row in zip(cases, scores[provider], strict=True)
                  if not case["reference_has_incomplete_glyph"]],
             ),
         }
-        for field in ("writing_direction", "medium", "layout", "length"):
+        for field in ("writing_direction", "medium", "medium_and_direction", "layout", "length"):
             groups = defaultdict(list)
             for case, row in zip(cases, scores[provider], strict=True):
                 if field == "layout":
                     bucket = "mixed" if "mixed_geometry" in case["flags"] else case["writing_direction"]
+                elif field == "medium_and_direction":
+                    bucket = f"{case['medium']}/{case['writing_direction']}"
                 elif field == "length":
                     bucket = "1–100" if row["chars"] <= 100 else "101–250" if row["chars"] <= 250 else "251+"
                 else:

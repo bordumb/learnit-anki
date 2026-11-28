@@ -7,7 +7,10 @@
     "source": "https://datasets-server.huggingface.co/cached-assets/llm-jp/jawildtext/--/627ca7ea7c224ffe1accff8737991fc2240784fa/--/handwriting_ocr/train/0/image/image.jpg",
     "sha256": "b796ea79b38332e44f9f7afe2671700fe993897a7a319182cc0dc75748ffd187",
     "bytes": 439425,
-    "dimensions_px": [2714, 5000],
+    "dimensions_px": [
+      2714,
+      5000
+    ],
     "reference_sha256": "4878ed3dbc2129837f5ef55ba978ec11c509e079fa516d1b3a4155afdb26417e",
     "reference_characters": 117,
     "reference_lines": 6
@@ -42,5 +45,43 @@
   "restricted_process": {
     "apple": "model initialization and cache access errors",
     "google": "authentication transport error"
+  },
+  "batch_rerun": {
+    "apple": [
+      {
+        "id": "ingcrowd-office-memo-031",
+        "status": "provider_error",
+        "error_class": "ImageOCRError",
+        "model_initialization_diagnostic": true,
+        "cache_write_denied": false,
+        "seconds": 0.1608625830267556
+      },
+      {
+        "id": "jawildtext-0037-pid-control",
+        "status": "provider_error",
+        "error_class": "ImageOCRError",
+        "model_initialization_diagnostic": true,
+        "cache_write_denied": false,
+        "seconds": 0.1646193329943344
+      },
+      {
+        "id": "smoke-public-page",
+        "status": "provider_error",
+        "error_class": "ImageOCRError",
+        "model_initialization_diagnostic": true,
+        "cache_write_denied": false,
+        "seconds": 0.1570664580212906
+      }
+    ],
+    "google_pilot": {
+      "id": "smoke-public-page",
+      "status": "ok",
+      "seconds": 13.742193666985258
+    },
+    "google_heldout": {
+      "id": "smoke-public-page",
+      "status": "ok",
+      "seconds": 8.586514124996029
+    }
   }
 }

@@ -1,8 +1,10 @@
 """Run one provider on a locked manifest and append resumable local results."""
 import argparse
 import asyncio
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import fcntl
 import hashlib
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -55,6 +57,26 @@ def google_prediction(provider, path):
                 "environment_error": (environment and not timeout) or http_status in {401, 403}}
 
 
+def completed_attempts(cases, recognize_case, workers):
+    indexed = iter(enumerate(cases))
+    if workers == 1:
+        for index, case in indexed:
+            yield index, case, recognize_case(index, case)
+        return
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        running = {pool.submit(recognize_case, index, case): (index, case)
+                   for index, case in islice(indexed, workers)}
+        while running:
+            ready, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in ready:
+                index, case = running.pop(future)
+                yield index, case, future.result()
+                item = next(indexed, None)
+                if item is not None:
+                    running[pool.submit(recognize_case, *item)] = item
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provider", choices=["apple", "google"])
@@ -64,6 +86,8 @@ def main():
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--apple-cli", type=Path)
     parser.add_argument("--limit", type=int, help="Stop after this many new pages.")
+    parser.add_argument("--workers", type=int, choices=range(1, 9),
+                        help="Maximum in-flight Google requests (default: 8 for heldout, 1 otherwise)")
     parser.add_argument("--smoke-manifest", type=Path, help="One known page outside the scored cohort")
     parser.add_argument("--lock", type=Path, help="Reviewed cohort metadata from freeze.py")
     options = parser.parse_args()
@@ -77,15 +101,20 @@ def main():
     if options.provider == "google" and not all(case["cloud_eligible"] for case in cases):
         parser.error("manifest contains a page without cloud eligibility")
     manifest_hash = digest(options.manifest)
+    cohort = None
     if any("split" in case for case in cases):
         if not options.lock or not options.smoke_manifest:
             parser.error("study cohorts require --lock and a separate --smoke-manifest")
         cohort = cases[0]["split"]
         lock = json.loads(options.lock.read_text(encoding="utf-8"))
         locked = lock["splits"].get(cohort, {})
-        if (not locked.get("review_complete") or locked["manifest_sha256"] != manifest_hash
+        if (not all(case.get("split") == cohort for case in cases)
+                or not locked.get("review_complete") or locked["manifest_sha256"] != manifest_hash
                 or cohort not in {"pilot", "heldout"}):
             parser.error("cohort must match a reviewed pilot or heldout lock")
+    workers = options.workers or (8 if options.provider == "google" and cohort == "heldout" else 1)
+    if workers > 1 and (options.provider != "google" or not options.smoke_manifest):
+        parser.error("concurrent execution requires Google and --smoke-manifest")
     smoke = records(options.smoke_manifest) if options.smoke_manifest else []
     if options.smoke_manifest and (len(smoke) != 1 or smoke[0]["id"] in ids):
         parser.error("--smoke-manifest must contain one independent case")
@@ -108,6 +137,8 @@ def main():
                                              "adapters/transcription/google_vision.py")}
         config = Settings(_env_file=options.env_file) if options.env_file else Settings()
         google = GoogleVisionTranscriber(config.google_application_credentials)
+        if workers > 1:
+            settings["max_in_flight"] = workers
 
     random.Random(20261128).shuffle(cases)
     media_root = options.media_root.resolve()
@@ -160,10 +191,14 @@ def main():
                 preflight.write_text(json.dumps(preflight_record, ensure_ascii=False) + "\n")
                 if first["status"] != "ok":
                     raise SystemExit(f"Provider preflight did not return text ({first['status']}).")
-                for index, case in enumerate(pending):
+                def recognize_case(index, case):
                     attempts = [first if not smoke and index == 0 else recognize(paths[case["id"]])]
                     if attempts[-1].get("retryable"):
                         attempts.append(recognize(paths[case["id"]]))
+                    return attempts
+
+                completed = completed_attempts(pending, recognize_case, workers)
+                for count, (index, case, attempts) in enumerate(completed, 1):
                     if attempts[-1].get("environment_error"):
                         raise SystemExit(f"Provider environment failed at {case['id']}; resume after recovery.")
                     result = dict(attempts[-1], id=case["id"], provider=options.provider,
@@ -176,7 +211,7 @@ def main():
                     output.flush()
                     os.fsync(output.fileno())
                     done.add(case["id"])
-                    if len(done) % 10 == 0 or index + 1 == len(pending):
+                    if len(done) % 10 == 0 or count == len(pending):
                         print(f"{options.provider}: {len(done)}/{len(cases)}", flush=True)
             finally:
                 if process:
