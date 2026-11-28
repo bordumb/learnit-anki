@@ -74,6 +74,6 @@ python -m evals.ocr.score "$study/heldout.jsonl" "$study/heldout-summary.json" \
 
 片側が完了した時点では、そのエンジンのオプションだけを渡して集計できる。完了した全ページを集計し、途中の出力はエラーとして止める。両者を渡すと同一ページの差と、書き手・文書グループを再抽出した95%信頼区間が出る。ページ別の調査には `--page-scores` を使う。
 
-論文のビルドには Pandoc と XeLaTeX、Libertinus、原ノ味明朝を使う。図は TikZ で描画する。Pandoc の変換後に XeLaTeX を2回実行し、生成した [PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr.pdf) を更新する。データのハッシュ、参照順序、事前試験の集計は [evidence](../../docs/papers/japanese-handwriting-ocr/evidence) にある。データ本体、OCR の生出力、資格情報は Git の対象外に置く。
+論文のビルドには Pandoc と XeLaTeX、Libertinus を使う。日本語版には原ノ味明朝も使う。図は TikZ で描画し、両言語版で同じデータを参照する。Pandoc の変換後に XeLaTeX を2回実行する。`"$paper/build.sh"` は [日本語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr.pdf)、`"$paper/build.sh" en` は [英語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf) を更新する。データのハッシュ、参照順序、事前試験の集計は [evidence](../../docs/papers/japanese-handwriting-ocr/evidence) にある。データ本体、OCR の生出力、資格情報は Git の対象外に置く。
 
 2026年11月28日の結果は、[パイロット100枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-pilot-summary.json)と[最終評価789枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-heldout-summary.json)にある。Apple Vision の測定は事前試験で止まった。

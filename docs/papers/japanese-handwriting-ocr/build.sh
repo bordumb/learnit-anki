@@ -2,13 +2,31 @@
 # Publish only after Pandoc and both XeLaTeX passes succeed.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
+
+headers=(--include-in-header=preamble.tex)
+case "${1:-ja}" in
+  ja)
+    manuscript="manuscript/main.md"
+    output="japanese-handwriting-ocr.pdf"
+    headers+=(--include-in-header=preamble-ja.tex)
+    ;;
+  en)
+    manuscript="manuscript/main-en.md"
+    output="japanese-handwriting-ocr-en.pdf"
+    ;;
+  *)
+    printf 'Usage: %s [ja|en]\n' "$0" >&2
+    exit 2
+    ;;
+esac
+
 mkdir -p build/local/attempts
 attempt="$(mktemp -d build/local/attempts/main.XXXXXXXX)"
 trap 'status=$?; if (( status != 0 )); then echo "Build logs: $PWD/$attempt" >&2; fi' EXIT
 
-pandoc manuscript/main.md --standalone \
+pandoc "$manuscript" --standalone \
   --from markdown+raw_tex+tex_math_single_backslash --to latex \
-  --include-in-header=preamble.tex --citeproc --fail-if-warnings \
+  "${headers[@]}" --citeproc --fail-if-warnings \
   --bibliography=bib/references.bib --number-sections \
   -V documentclass:article -V papersize:a4 -V fontsize=11pt \
   -V geometry:top=25mm,bottom=25mm,left=27mm,right=27mm \
@@ -27,5 +45,5 @@ if grep -Eq 'Missing character|Overfull \\[hv]box|Undefined control sequence|und
   exit 1
 fi
 [[ -s "$attempt/main.pdf" ]]
-mv "$attempt/main.pdf" japanese-handwriting-ocr.pdf
-printf '%s/japanese-handwriting-ocr.pdf\n' "$PWD"
+mv "$attempt/main.pdf" "$output"
+printf '%s/%s\n' "$PWD" "$output"
