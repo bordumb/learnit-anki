@@ -83,5 +83,54 @@
       "status": "ok",
       "seconds": 8.586514124996029
     }
+  },
+  "apple_runtime_recovery": {
+    "local_build": "26A5353q",
+    "local_direct_api": {
+      "request": "VNRecognizeTextRequest",
+      "revision": 3,
+      "recognition_level": "accurate",
+      "inputs": [
+        "synthetic English print",
+        "Japanese handwriting control"
+      ],
+      "japanese_supported": true,
+      "both_default_and_cpu_failed": true,
+      "diagnostics": [
+        "Unable to find a valid E5",
+        "model-cache directory creation: Operation not permitted"
+      ]
+    },
+    "hosted_probe": {
+      "run_id": 46200480497,
+      "fixtures_with_text": 2,
+      "empty_outputs": 1,
+      "environments": [
+        {
+          "runner": "macos-15",
+          "os": "15.8.2",
+          "build": "24H232",
+          "arch": "arm64"
+        },
+        {
+          "runner": "macos-15-intel",
+          "os": "15.7.9",
+          "build": "24G830",
+          "arch": "x86_64"
+        },
+        {
+          "runner": "macos-26",
+          "os": "26.7.2",
+          "build": "25G332",
+          "arch": "arm64"
+        }
+      ]
+    },
+    "benchmark_run_id": 46200813211,
+    "benchmark_artifact_id": 15286042154,
+    "benchmark_completed": {
+      "pilot": 100,
+      "heldout": 789
+    }
   }
 }

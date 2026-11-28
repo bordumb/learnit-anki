@@ -109,4 +109,4 @@ Google の片側評価では、パイロットを逐次実行し、最終評価�
 | 回転、小さい文字、読み順が主因 | 撮影ガイドまたは一つの前処理を開発用で検証し、固定したエンジン設定で最終評価を行う。 |
 | 差が小さい、または信頼区間が広い | 端末内 OCR と手動での再認識を維持し、次に改善する価値がある失敗例を示す。 |
 
-原稿と [実測報告 PDF](japanese-handwriting-ocr/japanese-handwriting-ocr.pdf) は `docs/papers/japanese-handwriting-ocr/` に置く。パイロット100枚と最終評価789枚の Google 単独の結果を収録した。固定した対象 ID、画像・正解のハッシュ、読み順の判断、除外理由と集計値は [実験資料](japanese-handwriting-ocr/evidence) にある。Apple が同じ条件で実行できれば、対応差を同じ原稿に反映する。
+原稿と報告 PDF は `docs/papers/japanese-handwriting-ocr/` に置く。パイロット100枚と最終評価789枚の同一画像で、Apple Vision と Google Cloud Vision の対応差を集計した。対象 ID、画像・正解のハッシュ、読み順の判断、除外理由と集計値も公開した。 [日本語版 PDF](japanese-handwriting-ocr/japanese-handwriting-ocr.pdf) · [英語版 PDF](japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf) · [実験資料](japanese-handwriting-ocr/evidence)

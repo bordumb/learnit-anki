@@ -1,11 +1,11 @@
 ---
 title: "Evaluating Japanese Handwriting OCR for Anki Card Creation"
-subtitle: "Google Cloud Vision benchmark and Apple Vision preflight"
+subtitle: "A paired comparison of Apple Vision and Google Cloud Vision"
 author: "Learnit Anki"
 date: "28 November 2026"
 lang: en
 abstract: |
-  We evaluated Learnit Anki's optical character recognition (OCR) on a fixed \mbox{JaWildText} revision to assess its output as an editable draft for flashcards from Japanese handwriting. Google Cloud Vision processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 7.91% (95% confidence interval 6.06–10.04%). It was 4.53% across 583 predominantly horizontal images and 17.58% across 206 predominantly vertical images. There were 126 exact matches and one severe failure. Before running OCR, we checked line polygons against 312 images and corrected reading order on 14. Apple Vision encountered model initialization problems and processed zero benchmark images. We recommend keeping the current default and testing crops that retain the handwritten body text and user-triggered reruns on vertical handwriting on paper.
+  We evaluated Apple Vision and Google Cloud Vision on identical images for drafting Anki cards from handwritten Japanese. Both engines processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 32.93% for Apple and 7.91% for Google, a paired difference of −25.02 percentage points (95% confidence interval −26.45 to −23.46, Google minus Apple). Apple returned an empty result on 185 of 206 predominantly vertical pages. Google's CER remained lower on the 604 pages where both engines returned text. Before scoring, we checked reading order on 312 images and corrected 14. After investigating a macOS 27.0 model-loading failure, we ran the Apple benchmark on macOS 15.8.2. The results support offering Google first for handwriting OCR when users consent to cloud processing.
 ---
 
 # Research objective
@@ -39,42 +39,46 @@ For benchmark inputs, we applied EXIF orientation, converted images to RGB, capp
 
 We normalize the reference and output to Unicode NFC and remove whitespace while preserving punctuation and character distinctions. For page $i$, let $n_i$ be the number of reference characters and $d_i$ the minimum total number of insertions, deletions, and substitutions. The primary metric is $\mathrm{CER}_{\mathrm{micro}} = \sum_i d_i / \sum_i n_i$. After a successful preflight, an empty output or a final request error counts as deletion of the complete reference. A severe failure is an empty output, a final request error, or $d_i \geq n_i$.
 
-For Google's standalone CER, we estimated 95% confidence intervals using 10,000 percentile bootstrap resamples of writer and document groups, drawn with replacement. When both engines run, the comparison pairs their results by page. To support a change in the default, we required a lower 95% confidence bound of at least three percentage points for the CER improvement and an upper bound of at most one percentage point for any increase in the severe failure rate.
+We paired the results by page and estimated 95% confidence intervals for the differences in CER and severe failure rate using 10,000 percentile bootstrap resamples of writer and document groups, drawn with replacement. To support a change in the default, we required a lower 95% confidence bound of at least three percentage points for the CER improvement and an upper bound of at most one percentage point for any increase in the severe failure rate.
 
-Google ran through a managed network proxy. The 100 pilot images ran sequentially. The held-out run allowed up to eight requests in flight. Both runs sent one image per request through the same adapter. The recorded time per page is the sum of recognition call durations across attempts. These latencies depend on the network route and the level of concurrency.
+Apple ran sequentially in accurate mode at revision 3 on a macOS 15.8.2 host (24H232, arm64). We verified that the reconstructed cohort manifests matched the frozen hashes. Google ran through a managed network proxy. The 100 pilot images ran sequentially. The held-out run allowed up to eight requests in flight. Both runs sent one image per request through the same adapter. The recorded time per page is the sum of recognition call durations across attempts. These latencies reflect differences in host, network route, and concurrency.
 
 # Results
 
 ## Benchmark
 
-Google returned text for all 889 images. The pilot and held-out micro CERs were 6.64% and 7.91%, respectively. In the held-out set, 126 images (15.97%) matched exactly. One image (0.13%) met the severe failure criterion because its CER exceeded 100% despite returning text. There were no empty outputs, final errors, retries, or timeouts. Giving each writer equal weight yielded a held-out CER of 8.02%.
+Both engines processed 889 images. In the held-out set, Apple required 27,130 edits against 82,386 reference characters and Google required 6,513. Apple had 191 severe failures (24.21%) and Google had one (0.13%). The paired difference was −24.08 percentage points (95% confidence interval −25.67 to −22.48). Both engines had zero final request errors. Apple matched 14 pages exactly and Google matched 126. The paired CER improvement and severe failure difference satisfied the prespecified thresholds.
 
 \begin{table}[htbp]
 \centering
-\caption{Google-only results. Confidence intervals use seven groups of writers for the pilot and 39 for the held-out set.}
+\caption{Paired benchmark results. The CER difference is Google minus Apple, in percentage points.}
 \small
-\begin{tabular}{lrrrcr}
+\begin{tabular}{lrrrc}
 \toprule
-Set & Images & Ref. chars. & Edits & Micro CER (95\% CI) & Exact / severe \\
+Set & Images & Apple CER & Google CER & Difference (95\% CI) \\
 \midrule
-Pilot & 100 & 10,561 & 701 & 6.64\% (4.48--10.64\%) & 14 / 0 \\
-Held-out & 789 & 82,386 & 6,513 & 7.91\% (6.06--10.04\%) & 126 / 1 \\
+Pilot & 100 & 33.99\% & 6.64\% & $-27.36$ ($-31.23$ to $-23.58$) \\
+Held-out & 789 & 32.93\% & 7.91\% & $-25.02$ ($-26.45$ to $-23.46$) \\
+Mostly horizontal & 583 & 9.77\% & 4.53\% & $-5.24$ ($-6.67$ to $-3.99$) \\
+Mostly vertical & 206 & 99.29\% & 17.58\% & $-81.71$ ($-87.62$ to $-75.09$) \\
+\midrule
+Unruled paper & 287 & 34.58\% & 6.76\% & $-27.82$ ($-31.78$ to $-24.04$) \\
+Other paper & 403 & 33.40\% & 9.75\% & $-23.65$ ($-27.00$ to $-20.12$) \\
+Tablet & 55 & 21.98\% & 3.35\% & $-18.63$ ($-28.22$ to $-7.08$) \\
+Whiteboard & 44 & 31.47\% & 4.07\% & $-27.40$ ($-34.24$ to $-15.90$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The p50 and p95 latencies were 8.52 s and 9.60 s in the sequential pilot and 10.21 s and 13.10 s in the held-out run with up to eight concurrent requests. Both measurements used the proxy.
+On the 604 pages where both engines returned text, Apple had a CER of 12.86% and Google had a CER of 5.76%. The primary analysis counted each reference character as a deletion on the 185 pages with an empty Apple result.
+
+Apple's p50 and p95 latencies were 1.43 s and 1.77 s in the pilot and 1.29 s and 2.04 s in the held-out set. Google's were 8.52 s and 9.60 s in the pilot and 10.21 s and 13.10 s in the held-out set. These describe each run. A controlled speed comparison would require matched host and network conditions.
 
 ## Writing direction and medium
 
-Predominantly vertical pages accounted for 26.1% of the held-out images (206 of 789) and 57.5% of the edits (3,747 of 6,513). Their CER was 17.58% versus 4.53% for predominantly horizontal pages, a difference of 13.05 percentage points. With six mixed-layout images removed, the CER was 16.51% for vertical and 4.35% for horizontal pages. The six mixed images came from three writers and had a CER of 60.55%. We report this small subgroup descriptively.
+All 185 empty Apple outputs were predominantly vertical pages, accounting for 89.8% of that subset (185 of 206). Apple returned text on all 583 predominantly horizontal pages, where Google's CER was 5.24 percentage points lower.
 
-\begin{figure}[htbp]
-\centering
-\input{viz/google-cer.tex}
-\caption{Held-out micro CER by direction and medium. Parentheses show image counts. Direction and medium are separate breakdowns of the same 789 images.}
-\label{fig:google-cer}
-\end{figure}
+In the Google results, predominantly vertical pages accounted for 26.1% of the held-out images (206 of 789) and 57.5% of the edits (3,747 of 6,513). Their CER was 17.58% versus 4.53% for predominantly horizontal pages, a difference of 13.05 percentage points. With six mixed-layout images removed, the CER was 16.51% for vertical and 4.35% for horizontal pages. The six mixed images came from three writers and had a CER of 60.55%. We report this small subgroup descriptively.
 
 For unruled paper, CER was 15.62% for vertical writing (84 images) and 3.23% for horizontal writing (203 images). For other paper, it was 22.08% for vertical writing (101 images) and 5.64% for horizontal writing (302 images). Tablet and whiteboard images came from three writers each, with 10 and 11 vertical images, respectively. This breakdown cannot isolate the effects of medium or capture conditions.
 
@@ -96,9 +100,13 @@ Google Cloud Vision & 1 / 1 & 1.50 s & 48 / 117 & 41.0\% \\
 \end{tabular}
 \end{table}
 
-Google returned 19 nonempty lines for six reference lines. The minimum edit sequence comprised 21 insertions, 18 deletions, and nine substitutions. Apple returned an empty string and reported a model bundle diagnostic. In a restricted process, we also tried three images that included different levels of stroke contrast and different media. We saw the same initialization diagnostic. Apple ran neither the pilot nor the held-out set, leaving the differences in accuracy and severe failure rate unmeasured.
+Google returned 19 nonempty lines for six reference lines. The minimum edit sequence comprised 21 insertions, 18 deletions, and nine substitutions. Apple returned an empty string and reported a model bundle diagnostic. In the restricted macOS 27.0 process (build 26A5353q), a minimal Vision program outside the Learnit code path failed on both Japanese handwriting and printed English. Vision reported support for Japanese in accurate mode at revision 3. The logs showed errors during model selection and model-cache creation. Explicitly selecting the CPU did not resolve the errors.
+
+We retested the same Learnit OCR code on macOS 15.8.2 (Apple Silicon), 15.7.9 (Intel), and 26.7.2 (Apple Silicon). Each environment returned text on two of three public preflight images, with one empty result. For the benchmark, we used macOS 15.8.2 and verified that Vision returned text on an independent handwriting image outside the dataset. [Preflight logs](https://github.com/bordumb/learnit-anki/actions/runs/46200480497)
 
 # Representative failures and limitations
+
+Apple returned empty results for vertical images 0531 and 0622. On horizontal images 0825 and 0616, Apple required 18 edits for 104 reference characters and 10 edits for 117 characters, respectively. The following output details are from Google.
 
 In vertical pilot image 0531, faint handwriting covered part of the page. The eight reference columns came back as 59 nonempty lines, requiring 90 edits for 100 reference characters. Horizontal image 0825 contained eight lines of handwriting with varying stroke intensity on grid paper. It came back as 42 nonempty lines and required 57 edits for 104 reference characters. Both pages fell below the severe failure threshold and still required substantial corrections.
 
@@ -115,7 +123,7 @@ The upstream reading order inserted grid markers into the body text in images 04
 
 # Design recommendations for Learnit
 
-**Default.** Keep the current OCR route. For the paired comparison, run the same `ImageOCR.readOnMac` path on a macOS installation that returns text for a known image, then pair its results with Google's on the fixed pages.
+**Default.** Offer Google first for Japanese handwriting when users consent to cloud processing. The largest reduction in empty output was on vertical pages. Offer the Apple route for users who need on-device processing.
 
 **Rerunning OCR.** Test a user-triggered Google rerun on the same crop when the first result is empty or the user considers it inadequate. Preserve the draft under edit and let the user decide whether to apply the new result. If a spike in short lines is used as a review signal, measure false alarms on legitimate short lines such as list items. Compare the number of additional uploads, the severe failure rate, and the character edit count.
 
@@ -123,6 +131,6 @@ The upstream reading order inserted grid markers into the body text in images 04
 
 # Reproduction
 
-Case IDs, hashes, reading order, aggregate results, and build instructions are published. Original images and raw OCR output are retained locally. [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr)
+Case IDs, hashes, reading order, aggregate results, and build instructions are published. The paired analysis joins exported Apple page scores to the Google ledger. The published summaries exclude original images and recognized text. [Apple benchmark logs](https://github.com/bordumb/learnit-anki/actions/runs/46200813211) [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr)
 
 # References {.unnumbered}

@@ -157,16 +157,44 @@ def paired(cases, apple, google):
     }
 
 
+def load_apple_scores(cases, manifest_hash, summary_path, scores_path):
+    """Read the Apple measurement exported without raw OCR predictions."""
+    report = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary = report["providers"]["apple"]
+    rows = json.loads(scores_path.read_text(encoding="utf-8"))["apple"]
+    indexed = {row["id"]: row for row in rows}
+    if (report["manifest_sha256"] != manifest_hash
+            or len(rows) != len(indexed) or indexed.keys() != {case["id"] for case in cases}):
+        raise ValueError("Apple score export does not match the locked cohort")
+    ordered = [indexed[case["id"]] for case in cases]
+    for case, row in zip(cases, ordered, strict=True):
+        status = row["status"]
+        if (status not in {"ok", "empty", "provider_error"}
+                or row["chars"] != len(normalize(case["reference"]))
+                or row["edits"] != sum(row["edit_operations"].values())
+                or row["exact"] != (row["edits"] == 0)
+                or row["major"] != (status != "ok" or row["edits"] >= row["chars"])
+                or (status != "ok" and row["edits"] != row["chars"])):
+            raise ValueError(f"Invalid Apple page score: {case['id']}")
+    if summarize(cases, ordered) != summary["overall"]:
+        raise ValueError("Apple page scores do not match the exported summary")
+    return ordered, summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("summary", type=Path)
     parser.add_argument("--apple", type=Path)
+    parser.add_argument("--apple-export", type=Path, nargs=2, metavar=("SUMMARY", "PAGES"),
+                        help="Use a verified Apple summary and page scores without raw predictions")
     parser.add_argument("--google", type=Path)
     parser.add_argument("--page-scores", type=Path, help="Optional local metrics for error analysis")
     options = parser.parse_args()
+    if options.apple and options.apple_export:
+        parser.error("use either --apple or --apple-export")
     ledger_paths = {key: path for key, path in (("apple", options.apple), ("google", options.google)) if path}
-    if not ledger_paths:
+    if not ledger_paths and not options.apple_export:
         parser.error("Provide at least one complete ledger")
     cases = records(options.manifest)
     indexed = {case["id"]: case for case in cases}
@@ -175,6 +203,8 @@ def main():
     lock_hash = sha256(options.manifest.read_bytes()).hexdigest()
     data = {"manifest_sha256": lock_hash, "providers": {}, "comparison": None}
     scores = {}
+    if options.apple_export:
+        scores["apple"], data["providers"]["apple"] = load_apple_scores(cases, lock_hash, *options.apple_export)
     for provider, path in ledger_paths.items():
         ledger, settings = load_ledger(provider, path, indexed, lock_hash)
         scores[provider] = [score_page(case, ledger[case["id"]]) for case in cases]

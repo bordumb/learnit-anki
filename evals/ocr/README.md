@@ -74,6 +74,17 @@ python -m evals.ocr.score "$study/heldout.jsonl" "$study/heldout-summary.json" \
 
 片側が完了した時点では、そのエンジンのオプションだけを渡して集計できる。完了した全ページを集計し、途中の出力はエラーとして止める。両者を渡すと同一ページの差と、書き手・文書グループを再抽出した95%信頼区間が出る。ページ別の調査には `--page-scores` を使う。
 
+別の Mac で Apple を実行した場合は、生の認識結果を移さずに、集計とページ別スコアを使って対応比較できる。macOS 15 のワークフローは画像とマニフェストのハッシュを照合し、認識テキストを含まないスコアのみを出力する。
+
+```bash
+gh run download 46200813211 --repo bordumb/learnit-anki --name apple-vision-scores --dir "$study/apple-export"
+for split in pilot heldout; do
+  python -m evals.ocr.score "$study/$split.jsonl" "$study/paired-$split-summary.json" \
+    --apple-export "$study/apple-export/apple-$split-summary.json" "$study/apple-export/apple-$split-pages.json" \
+    --google "$study/terminal-runs/google-$split.jsonl"
+done
+```
+
 論文のビルドには Pandoc と XeLaTeX、Libertinus を使う。日本語版には原ノ味明朝も使う。図は TikZ で描画し、両言語版で同じデータを参照する。Pandoc の変換後に XeLaTeX を2回実行する。`"$paper/build.sh"` は [日本語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr.pdf)、`"$paper/build.sh" en` は [英語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf) を更新する。データのハッシュ、参照順序、事前試験の集計は [evidence](../../docs/papers/japanese-handwriting-ocr/evidence) にある。データ本体、OCR の生出力、資格情報は Git の対象外に置く。
 
-2026年11月28日の結果は、[パイロット100枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-pilot-summary.json)と[最終評価789枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/google-heldout-summary.json)にある。Apple Vision の測定は事前試験で止まった。
+2026年11月28日の両エンジンの対応比較を収録している。 [パイロット100枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/paired-pilot-summary.json) · [最終評価789枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/paired-heldout-summary.json) · [Apple Vision の実行ログ](https://github.com/bordumb/learnit-anki/actions/runs/46200813211)
