@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: apple-ocr-benchmark
+  cancel-in-progress: true
+
 jobs:
   benchmark:
     runs-on: macos-15
@@ -58,7 +62,7 @@ jobs:
             file="$(printf 'train-%05d-of-00006.parquet' "$i")"
             transfers+=(--url "https://huggingface.co/datasets/llm-jp/jawildtext/resolve/$HF_REVISION/handwriting_ocr/$file" --output "$STUDY/shards/$file")
           done
-          curl --parallel --parallel-max 3 --fail-early --fail --silent --show-error --location --retry 3 "\${transfers[@]}"
+          curl --parallel --parallel-max 3 --fail-early --fail --silent --show-error --location --retry 3 "${transfers[@]}"
           python -m evals.ocr.prepare "$STUDY" --reference-order "$PAPER/evidence/reference-order.json"
           python -m evals.ocr.freeze "$STUDY" "$STUDY/reproduced"
           cmp "$STUDY/cohort-lock.json" "$PAPER/evidence/cohort-lock.json"
