@@ -18,7 +18,6 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 75
     env:
-      STUDY: ${{ runner.temp }}/learnit-ocr
       PAPER: docs/papers/japanese-handwriting-ocr
       HF_REVISION: 627ca7ea7c224ffe1accff8737991fc2240784fa
     steps:
@@ -30,6 +29,8 @@ jobs:
           python-version: "3.13"
       - name: Verify Vision on an independent handwriting image
         run: |
+          export STUDY="$RUNNER_TEMP/learnit-ocr"
+          printf "STUDY=%s\n" "$STUDY" >> "$GITHUB_ENV"
           mkdir -p "$STUDY"
           sw_vers
           uname -m
