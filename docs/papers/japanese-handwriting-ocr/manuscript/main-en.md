@@ -5,7 +5,7 @@ author: "Learnit Anki"
 date: "28 November 2026"
 lang: en
 abstract: |
-  We evaluated Apple Vision and Google Cloud Vision on identical images for drafting Anki cards from handwritten Japanese. Both engines processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 32.93% for Apple and 7.91% for Google, a paired difference of −25.02 percentage points (95% confidence interval −26.45 to −23.46, Google minus Apple). Apple returned an empty result on 185 of 206 predominantly vertical pages. Google's CER remained lower on the 604 pages where both engines returned text. Before scoring, we checked reading order on 312 images and corrected 14. After investigating a macOS 27.0 model-loading failure, we ran the Apple benchmark on macOS 15.8.2. The results support offering Google first for handwriting OCR when users consent to cloud processing.
+  We evaluated Apple Vision and Google Cloud Vision on identical images for drafting Anki cards from handwritten Japanese. Both engines processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 32.93% for Apple and 7.91% for Google, a paired difference of −25.02 percentage points (95% confidence interval −26.45 to −23.46, Google minus Apple). Apple returned an empty result on 185 of 206 predominantly vertical pages. On those 206 pages, manually cropping columns lowered Apple’s CER only from 99.29% to 98.87%, compared with Google’s 17.58%. Google’s CER remained lower on the 604 pages where both engines returned text. Before scoring, we checked reading order on 312 images and corrected 14. After investigating a macOS 27.0 model-loading failure, we ran the Apple benchmark on macOS 15.8.2. The results support offering Google first for handwriting OCR when users consent to cloud processing.
 ---
 
 # Research objective
@@ -34,6 +34,12 @@ The development set included seven writers seen previously. With a fixed random 
 The upstream method checks whether a majority of line polygons are taller than they are wide. It orders the centroids from top to bottom for horizontal writing and right to left for vertical writing. Codex visually checked the polygons against 44 pilot images and 268 held-out images without access to the OCR output. This covered all vertical pages, candidates with mixed layouts or conflicting orientation metadata, candidates with short marginal annotations, and a sample of the remaining horizontal pages by medium. The audit records contain the final line order and the reasons for changes. Independent human review is still pending. [@llmjpcode2026]
 
 For benchmark inputs, we applied EXIF orientation, converted images to RGB, capped the longer side at 2,200 pixels, and encoded each image once as a quality-92 JPEG. Both engines were set up to use the same input files. We recorded image and transcript hashes, exclusion reasons, and the data and code revisions. Apple uses the app's `ImageOCR.readOnMac` path. Google uses the existing `GoogleVisionTranscriber` with `DOCUMENT_TEXT_DETECTION` and a Japanese language hint. The preflight uses an image outside the scored sets. Timeouts and transient HTTP errors can trigger one retry. We retain the status and duration of each attempt. [@applevision; @googlevision]
+
+## Manual column cropping
+
+In a follow-up on predominantly vertical pages, we compared whole-page Apple Vision, Apple Vision with manual column crops, and whole-page Google Cloud Vision. We reused the whole-page scores for exactly the same 26 pilot and 206 held-out pages. We mapped each manually annotated region, including horizontal annotations, onto the prepared JPEG. We cropped its bounding rectangle with padding of 12% of its shorter side, rounded up and bounded to 2–12 pixels, then clipped it to the page and encoded it as PNG. We kept the glyphs upright. There were 171 pilot and 1,254 held-out crops.
+
+We sent each crop to the same Learnit Apple OCR code on macOS 15.8.2 (24H232, arm64) in a separate job, then joined the nonempty outputs in the audited reading order. We scored the reconstructed pages against the same reference texts, so missed columns could contribute deletions. Crop-arm latency sums OCR call durations per page and excludes crop generation. This arm used known region locations and reading order. Automatic detection and editing time remain unmeasured.
 
 ## Metrics and decision criteria
 
@@ -82,6 +88,34 @@ In the Google results, predominantly vertical pages accounted for 26.1% of the h
 
 For unruled paper, CER was 15.62% for vertical writing (84 images) and 3.23% for horizontal writing (203 images). For other paper, it was 22.08% for vertical writing (101 images) and 5.64% for horizontal writing (302 images). Tablet and whiteboard images came from three writers each, with 10 and 11 vertical images, respectively. This breakdown cannot isolate the effects of medium or capture conditions.
 
+## Manual column cropping results
+
+\begin{table}[htbp]
+\centering
+\caption{Three-way comparison on vertical pages. Latencies are per page.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+OCR arm & Micro CER & Empty & Severe & Exact & p50 / p95 (s) \\
+\midrule
+\multicolumn{6}{l}{Pilot (26 pages)} \\
+Apple, whole page & 100.00\% & 26 & 26 & 0 & 1.00 / 1.32 \\
+Apple, manual columns & 94.58\% & 19 & 19 & 0 & 3.59 / 4.45 \\
+Google, whole page & 13.26\% & 0 & 0 & 1 & 8.59 / 9.79 \\
+\midrule
+\multicolumn{6}{l}{Held-out (206 pages)} \\
+Apple, whole page & 99.29\% & 185 & 191 & 0 & 1.01 / 1.48 \\
+Apple, manual columns & 98.87\% & 158 & 178 & 0 & 3.24 / 5.17 \\
+Google, whole page & 17.58\% & 0 & 1 & 13 & 10.36 / 13.48 \\
+\bottomrule
+\end{tabular}
+\label{tab:manual-columns}
+\end{table}
+
+On the pilot, 10 of 171 crops returned text, recovering some text on seven of 26 originally blank pages. The paired CER improvement was 5.42 percentage points (95% CI 0.74 to 10.14). On the held-out set, 85 of 1,254 crops returned text and 1,169 were empty. There were zero request errors. Cropping recovered some text on 33 of 185 originally blank pages, and six pages that originally returned text went blank.
+
+The held-out CER improvement was 0.42 percentage points (95% CI $-0.35$ to 1.12), below the three-point threshold. The severe failure rate fell by 6.31 points (95% CI 1.99 to 10.36), and Google had an 81.29-point lower CER than cropped Apple (95% CI 74.40 to 87.54). Intervals use 39 writer and document groups. Tight spacing can leave neighboring strokes in some crops.
+
 ## Preflight
 
 In a regular macOS 27.0 Terminal session, we gave both engines one public vertical image (dataset file 0004, 2,714 × 5,000 pixels). Its writer was excluded from the benchmark. The input was the JPEG from the dataset viewer. It had a different hash from the benchmark image whose longer side was capped at 2,200 pixels.
@@ -127,10 +161,10 @@ The upstream reading order inserted grid markers into the body text in images 04
 
 **Rerunning OCR.** Test a user-triggered Google rerun on the same crop when the first result is empty or the user considers it inadequate. Preserve the draft under edit and let the user decide whether to apply the new result. If a spike in short lines is used as a review signal, measure false alarms on legitimate short lines such as list items. Compare the number of additional uploads, the severe failure rate, and the character edit count.
 
-**Capture guidance and preprocessing.** Prioritize vertical handwriting on paper, where errors were concentrated. Compare a whole-page image with a crop containing the body text from the same page. Count crops that cut off body text as failures. Evaluate reading-order reconstruction separately on images with grid markers. Measure correction time, editing actions, and completion rates in a user study that conceals which OCR route produced each draft.
+**Capture guidance and preprocessing.** The manual column pass recovered little usable vertical text and took longer per page than the whole-page Apple pass under the recorded conditions. Prioritize vertical handwriting on paper and compare whole-page input with a single crop containing the text block. Count crops that cut off body text as failures. Evaluate reading-order reconstruction separately on images with grid markers. Measure correction time, editing actions, and completion rates in a user study that conceals which OCR route produced each draft.
 
 # Reproduction
 
-Case IDs, hashes, reading order, aggregate results, and build instructions are published. The paired analysis joins exported Apple page scores to the Google ledger. The published summaries exclude original images and recognized text. [Apple benchmark logs](https://github.com/bordumb/learnit-anki/actions/runs/46200813211) [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr)
+Case IDs, hashes, reading order, aggregate results, and build instructions are published. The paired analysis joins exported Apple page scores to the Google ledger. The published summaries exclude original images and recognized text. [Apple benchmark logs](https://github.com/bordumb/learnit-anki/actions/runs/46200813211) [Manual crop run](https://github.com/bordumb/learnit-anki/actions/runs/46206562752) [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr)
 
 # References {.unnumbered}

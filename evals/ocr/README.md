@@ -88,3 +88,13 @@ done
 論文のビルドには Pandoc と XeLaTeX、Libertinus を使う。日本語版には原ノ味明朝も使う。図は TikZ で描画し、両言語版で同じデータを参照する。Pandoc の変換後に XeLaTeX を2回実行する。`"$paper/build.sh"` は [日本語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr.pdf)、`"$paper/build.sh" en` は [英語版 PDF](../../docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf) を更新する。データのハッシュ、参照順序、事前試験の集計は [evidence](../../docs/papers/japanese-handwriting-ocr/evidence) にある。データ本体、OCR の生出力、資格情報は Git の対象外に置く。
 
 2026年11月28日の両エンジンの対応比較を収録している。 [パイロット100枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/paired-pilot-summary.json) · [最終評価789枚の集計](../../docs/papers/japanese-handwriting-ocr/evidence/paired-heldout-summary.json) · [Apple Vision の実行ログ](https://github.com/bordumb/learnit-anki/actions/runs/46200813211)
+
+縦書き優勢の画像では、手動注釈の列を切り出した Apple Vision を加えて3条件で比較した。固定済みの入力、上記の Apple 全体入力スコア、Google の全体入力台帳を再利用する。列切り出しは公開画像で [macOS ワークフロー](../../.github/workflows/apple-ocr-manual-columns.yml) を実行すると再現できる。 [3条件の集計](../../docs/papers/japanese-handwriting-ocr/evidence/manual-column-comparison.json)
+
+```bash
+gh run download 46206562752 --repo bordumb/learnit-anki \
+  --name apple-manual-column-scores --dir "$study/columns"
+python -m evals.ocr.columns compare "$study" "$study/columns" \
+  --apple-export "$study/apple-export" --google-ledgers "$study/terminal-runs" \
+  --report "$study/manual-column-comparison.json"
+```
