@@ -13,7 +13,7 @@ Supports local Apple foundation model as well as Google's OCR API.
 
 [Add a card from Japanese handwriting](docs/adding_handwritten_cards.md)
 
-[Japanese handwriting OCR benchmark (English PDF)](docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf)
+I recommend using Google's Cloud OCR API if you are ok sending data to the cloud, if not, Apple's local model should be fine for horizontal text, but will degrade for vertical test. More on the performnce here: [Japanese handwriting OCR benchmark (English PDF)](docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf)
 
 ![alt text](docs/images/ocr.png)
 
