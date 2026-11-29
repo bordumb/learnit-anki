@@ -129,6 +129,70 @@
         "warm_p95_seconds": 9.790546594260377
       }
     },
+    "nonempty_pages_by_arm": {
+      "apple_whole_page": {
+        "pages": 0,
+        "writers": 0,
+        "groups": 0,
+        "reference_characters": 0
+      },
+      "apple_manual_columns": {
+        "pages": 7,
+        "writers": 4,
+        "groups": 4,
+        "reference_characters": 771,
+        "edits": 617,
+        "micro_cer": 0.8002594033722439,
+        "edit_operations": {
+          "insert": 0,
+          "delete": 611,
+          "replace": 6
+        },
+        "writer_macro_cer": 0.8459285576279,
+        "exact": 0,
+        "major": 0,
+        "ok": 7,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 47,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.8504672897196262,
+        "page_cer_p90": 0.916353982300885,
+        "latency_p50_seconds": 3.6545120009999437,
+        "latency_p95_seconds": 4.03874795949996,
+        "warm_pages": 7,
+        "warm_p50_seconds": 3.6545120009999437,
+        "warm_p95_seconds": 4.03874795949996
+      },
+      "google_whole_page": {
+        "pages": 26,
+        "writers": 7,
+        "groups": 7,
+        "reference_characters": 2843,
+        "edits": 377,
+        "micro_cer": 0.13260640168835736,
+        "edit_operations": {
+          "insert": 88,
+          "delete": 155,
+          "replace": 134
+        },
+        "writer_macro_cer": 0.17085598923739442,
+        "exact": 1,
+        "major": 0,
+        "ok": 26,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 26,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.06929653517324133,
+        "page_cer_p90": 0.24806769722814498,
+        "latency_p50_seconds": 8.592957146000117,
+        "latency_p95_seconds": 9.790546594260377,
+        "warm_pages": 26,
+        "warm_p50_seconds": 8.592957146000117,
+        "warm_p95_seconds": 9.790546594260377
+      }
+    },
     "contrasts": {
       "apple_manual_columns_minus_apple_whole_page": {
         "cer_difference": -0.05416813225466057,
@@ -272,6 +336,92 @@
         "warm_pages": 206,
         "warm_p50_seconds": 3.2421907499999065,
         "warm_p95_seconds": 5.174016208999888
+      },
+      "google_whole_page": {
+        "pages": 206,
+        "writers": 39,
+        "groups": 39,
+        "reference_characters": 21313,
+        "edits": 3747,
+        "micro_cer": 0.1758081921831746,
+        "edit_operations": {
+          "insert": 623,
+          "delete": 1345,
+          "replace": 1779
+        },
+        "writer_macro_cer": 0.16713366385637962,
+        "exact": 13,
+        "major": 1,
+        "ok": 206,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 206,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.0796039603960396,
+        "page_cer_p90": 0.47821007720438846,
+        "latency_p50_seconds": 10.356202354014385,
+        "latency_p95_seconds": 13.475077603987302,
+        "warm_pages": 206,
+        "warm_p50_seconds": 10.356202354014385,
+        "warm_p95_seconds": 13.475077603987302
+      }
+    },
+    "nonempty_pages_by_arm": {
+      "apple_whole_page": {
+        "pages": 21,
+        "writers": 15,
+        "groups": 15,
+        "reference_characters": 2340,
+        "edits": 2188,
+        "micro_cer": 0.935042735042735,
+        "edit_operations": {
+          "insert": 3,
+          "delete": 2064,
+          "replace": 121
+        },
+        "writer_macro_cer": 0.9306645521562326,
+        "exact": 0,
+        "major": 6,
+        "ok": 21,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 21,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.9787234042553191,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 1.1203402920000372,
+        "latency_p95_seconds": 1.7250995829999738,
+        "warm_pages": 21,
+        "warm_p50_seconds": 1.1203402920000372,
+        "warm_p95_seconds": 1.7250995829999738
+      },
+      "apple_manual_columns": {
+        "pages": 48,
+        "writers": 29,
+        "groups": 29,
+        "reference_characters": 5106,
+        "edits": 4865,
+        "micro_cer": 0.9528006267136702,
+        "edit_operations": {
+          "insert": 1,
+          "delete": 4755,
+          "replace": 109
+        },
+        "writer_macro_cer": 0.9624794479142803,
+        "exact": 0,
+        "major": 20,
+        "ok": 48,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 322,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.9882133995037221,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 3.4608836249998376,
+        "latency_p95_seconds": 5.455357687199961,
+        "warm_pages": 48,
+        "warm_p50_seconds": 3.4608836249998376,
+        "warm_p95_seconds": 5.455357687199961
       },
       "google_whole_page": {
         "pages": 206,

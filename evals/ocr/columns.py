@@ -149,6 +149,10 @@ def compare(study, output, apple_export, google_ledgers, report):
         for whole, crop in zip(rows["apple_whole_page"], manual["pages"], strict=True):
             if whole["chars"] != crop["chars"] or not 0 <= crop["edits"] == sum(crop["edit_operations"].values()):
                 raise ValueError(f"Invalid cropped page score: {whole['id']}")
+        nonempty = {}
+        for arm, scores in rows.items():
+            kept = [(case, row) for case, row in zip(selected, scores, strict=True) if row["status"] == "ok"]
+            nonempty[arm] = summarize(*zip(*kept)) if kept else summarize([], [])
         contrasts = {}
         for left, right in combinations(rows, 2):
             stats = paired(selected, rows[left], rows[right])
@@ -166,6 +170,7 @@ def compare(study, output, apple_export, google_ledgers, report):
             "blank_pages_recovered": sum(left["status"] == "empty" and right["status"] == "ok"
                                          for left, right in zip(rows["apple_whole_page"], manual["pages"])),
             "arms": {provider: summarize(selected, scores) for provider, scores in rows.items()},
+            "nonempty_pages_by_arm": nonempty,
             "contrasts": contrasts,
         }
     write_json(report, comparison)

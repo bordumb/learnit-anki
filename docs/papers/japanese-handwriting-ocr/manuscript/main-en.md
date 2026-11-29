@@ -114,15 +114,15 @@ Google, whole page & 17.58\% & 0 & 1 & 13 & 10.36 / 13.48 \\
 
 On the pilot, 10 of 171 crops returned text, recovering some text on seven of 26 originally blank pages. The paired CER improvement was 5.42 percentage points (95% CI 0.74 to 10.14). On the held-out set, 85 of 1,254 crops returned text and 1,169 were empty. There were zero request errors. Cropping recovered some text on 33 of 185 originally blank pages, and six pages that originally returned text went blank.
 
-The held-out CER improvement was 0.42 percentage points (95% CI $-0.35$ to 1.12), below the three-point threshold. The severe failure rate fell by 6.31 points (95% CI 1.99 to 10.36), and Google had an 81.29-point lower CER than cropped Apple (95% CI 74.40 to 87.54). Intervals use 39 writer and document groups. Tight spacing can leave neighboring strokes in some crops.
+The held-out CER improvement was 0.42 percentage points (95% CI $-0.35$ to 1.12), below the three-point threshold. The severe failure rate fell by 6.31 points (95% CI 1.99 to 10.36), and Google had an 81.29-point lower CER than cropped Apple (95% CI 74.40 to 87.54). Intervals use 39 writer and document groups. Of the vertical pages that returned any text, Apple’s CER was 93.50% on 21 whole pages and 95.28% on 48 cropped pages. These are descriptive results on different subsets. Tight spacing can leave neighboring strokes in some crops.
 
-## Preflight
+## Local macOS 27.0 preflight
 
 In a regular macOS 27.0 Terminal session, we gave both engines one public vertical image (dataset file 0004, 2,714 × 5,000 pixels). Its writer was excluded from the benchmark. The input was the JPEG from the dataset viewer. It had a different hash from the benchmark image whose longer side was capped at 2,200 pixels.
 
 \begin{table}[htbp]
 \centering
-\caption{Preflight in a regular Terminal session. Apple reported a model initialization diagnostic, so a paired difference could not be calculated.}
+\caption{Local one-image preflight on macOS 27.0. Apple reported a model initialization diagnostic. This image was outside the scored cohorts.}
 \small
 \begin{tabular}{lrrrr}
 \toprule
@@ -136,7 +136,7 @@ Google Cloud Vision & 1 / 1 & 1.50 s & 48 / 117 & 41.0\% \\
 
 Google returned 19 nonempty lines for six reference lines. The minimum edit sequence comprised 21 insertions, 18 deletions, and nine substitutions. Apple returned an empty string and reported a model bundle diagnostic. In the restricted macOS 27.0 process (build 26A5353q), a minimal Vision program outside the Learnit code path failed on both Japanese handwriting and printed English. Vision reported support for Japanese in accurate mode at revision 3. The logs showed errors during model selection and model-cache creation. Explicitly selecting the CPU did not resolve the errors.
 
-We retested the same Learnit OCR code on macOS 15.8.2 (Apple Silicon), 15.7.9 (Intel), and 26.7.2 (Apple Silicon). Each environment returned text on two of three public preflight images, with one empty result. For the benchmark, we used macOS 15.8.2 and verified that Vision returned text on an independent handwriting image outside the dataset. [Preflight logs](https://github.com/bordumb/learnit-anki/actions/runs/46200480497)
+We retested the same Learnit OCR code on macOS 15.8.2 (Apple Silicon), 15.7.9 (Intel), and 26.7.2 (Apple Silicon). Each environment returned text on two of three public preflight images, with one empty result. For the scored runs, we used macOS 15.8.2 and verified that Vision returned text on an independent handwriting image before scoring. The benchmark recorded zero Apple request errors and text on all 583 predominantly horizontal pages. An empty result means the request completed without returning a usable text candidate. The recorded output cannot distinguish failure to find a vertical region from failure to recognize its text. [Preflight logs](https://github.com/bordumb/learnit-anki/actions/runs/46200480497)
 
 # Representative failures and limitations
 
