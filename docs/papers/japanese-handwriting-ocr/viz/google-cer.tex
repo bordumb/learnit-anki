@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=0.43cm,y=0.53cm,every node/.style={font=\small}]
+  \foreach \tick in {0,5,10,15,20} {
+    \draw[inkblue!15] (\tick,-.25) -- (\tick,6.9);
+    \node[anchor=north,inkblue] at (\tick,-.37) {\tick};
+  }
+  \node[anchor=north,inkblue] at (10,-1.02) {\ocrlabel{文字誤り率（\%）}{Character error rate (\%)}};
+  \foreach \pos/\name/\enrolled/\rate/\ink in {
+    6.45/{\ocrlabel{横書き優勢}{Mostly horizontal}}/583/4.53/mutedblue,
+    5.45/{\ocrlabel{縦書き優勢}{Mostly vertical}}/206/17.58/warmochre,
+    3.65/{\ocrlabel{無地の紙}{Unruled paper}}/287/6.76/mutedblue,
+    2.65/{\ocrlabel{その他の紙}{Other paper}}/403/9.75/mutedblue,
+    1.65/{\ocrlabel{タブレット}{Tablet}}/55/3.35/mutedblue,
+    0.65/{\ocrlabel{ホワイトボード}{Whiteboard}}/44/4.07/mutedblue} {
+    \node[anchor=east] at (-.3,\pos) {\name\ \ocrlabel{（\enrolled）}{(\enrolled)}};
+    \fill[\ink] (0,\pos-.24) rectangle (\rate,\pos+.24);
+    \node[anchor=west] at (\rate+.22,\pos) {\rate};
+  }
+\end{tikzpicture}

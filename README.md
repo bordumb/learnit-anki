@@ -11,6 +11,8 @@ Lets you add handwritten Japanese text via images, whether from the internet or 
 
 Supports local Apple foundation model as well as Google's OCR API.
 
+[Japanese handwriting OCR benchmark (English PDF)](docs/papers/japanese-handwriting-ocr/japanese-handwriting-ocr-en.pdf)
+
 ![alt text](docs/images/ocr.png)
 
 ## Speech to Text

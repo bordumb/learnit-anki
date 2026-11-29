@@ -1,0 +1,905 @@
+{
+  "pilot": {
+    "manifest_sha256": "581a0168dbe8c0dffe0979e800002294c86901e3cce1baca20958cc11d2448d0",
+    "settings": {
+      "apple_whole_page": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "tesseract_whole_page": {
+        "version": "tesseract 5.5.0",
+        "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+        "model_sha256": {
+          "jpn": "36bdf9ac823f5911e624c30d0553e890b8abc7c31a65b3ef14da943658c40b79",
+          "jpn_vert": "1258be6eb2a9851f18043234ad18cca13ed32690bfff62b335c898bbea371548"
+        },
+        "oem": 1,
+        "routes": {
+          "horizontal": [
+            "jpn",
+            3
+          ],
+          "vertical": [
+            "jpn_vert",
+            5
+          ]
+        },
+        "route_source": "reviewed manifest page direction",
+        "workers": 6,
+        "omp_thread_limit": 1,
+        "timeout_seconds": 60
+      },
+      "google_whole_page": {
+        "feature": "DOCUMENT_TEXT_DETECTION",
+        "language_hints": [
+          "ja"
+        ],
+        "endpoint": "https://vision.googleapis.com/v1/images:annotate",
+        "timeout_seconds": [
+          30,
+          60
+        ],
+        "adapter_sha256": "6a3cd651bb4cc49146a4be3a13106bc73a080addcfcf35786be4e98059d12b22"
+      },
+      "apple_manual_columns": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      }
+    },
+    "strata": {
+      "all": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 100,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 10561,
+            "edits": 3590,
+            "micro_cer": 0.3399299308777578,
+            "edit_operations": {
+              "insert": 79,
+              "delete": 2940,
+              "replace": 571
+            },
+            "writer_macro_cer": 0.36439631844579196,
+            "exact": 1,
+            "major": 26,
+            "ok": 74,
+            "empty": 26,
+            "provider_error": 0,
+            "attempts": 100,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.11707595659623073,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 1.4278599170000348,
+            "latency_p95_seconds": 1.7672948045000112,
+            "warm_pages": 100,
+            "warm_p50_seconds": 1.4278599170000348,
+            "warm_p95_seconds": 1.7672948045000112
+          },
+          "tesseract_whole_page": {
+            "pages": 100,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 10561,
+            "edits": 12318,
+            "micro_cer": 1.1663668213237384,
+            "edit_operations": {
+              "insert": 3094,
+              "delete": 3282,
+              "replace": 5942
+            },
+            "writer_macro_cer": 1.5043701708339232,
+            "exact": 0,
+            "major": 17,
+            "ok": 96,
+            "empty": 4,
+            "provider_error": 0,
+            "attempts": 100,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.9145896656534954,
+            "page_cer_p90": 1.2445017182130587,
+            "latency_p50_seconds": 1.7737850419944152,
+            "latency_p95_seconds": 4.814298464858439,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 100,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 10561,
+            "edits": 701,
+            "micro_cer": 0.06637629012404128,
+            "edit_operations": {
+              "insert": 168,
+              "delete": 269,
+              "replace": 264
+            },
+            "writer_macro_cer": 0.0920159109129985,
+            "exact": 14,
+            "major": 0,
+            "ok": 100,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 100,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.03478523895946763,
+            "page_cer_p90": 0.1486315789473685,
+            "latency_p50_seconds": 8.515545187488897,
+            "latency_p95_seconds": 9.595853545851423,
+            "warm_pages": 100,
+            "warm_p50_seconds": 8.515545187488897,
+            "warm_p95_seconds": 9.595853545851423
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 0.8264368904459805,
+            "cer_ci95": [
+              0.6211180124223602,
+              1.3782970143629623
+            ],
+            "major_failure_rate_difference": -0.09,
+            "major_failure_rate_ci95": [
+              -0.18699186991869918,
+              0.08695652173913043
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 1.099990531199697,
+            "cer_ci95": [
+              0.8934579224201001,
+              1.6617195496417605
+            ],
+            "major_failure_rate_difference": 0.17,
+            "major_failure_rate_ci95": [
+              0.0634781884781885,
+              0.3787878787878788
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      },
+      "horizontal": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 74,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 7718,
+            "edits": 747,
+            "micro_cer": 0.096786732314071,
+            "edit_operations": {
+              "insert": 79,
+              "delete": 97,
+              "replace": 571
+            },
+            "writer_macro_cer": 0.10251069659143151,
+            "exact": 1,
+            "major": 0,
+            "ok": 74,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 74,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.08583849101090481,
+            "page_cer_p90": 0.1895902181097158,
+            "latency_p50_seconds": 1.518690020499946,
+            "latency_p95_seconds": 1.8074787103999934,
+            "warm_pages": 74,
+            "warm_p50_seconds": 1.518690020499946,
+            "warm_p95_seconds": 1.8074787103999934
+          },
+          "tesseract_whole_page": {
+            "pages": 74,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 7718,
+            "edits": 7151,
+            "micro_cer": 0.9265353718579943,
+            "edit_operations": {
+              "insert": 304,
+              "delete": 2957,
+              "replace": 3890
+            },
+            "writer_macro_cer": 0.9879678052877715,
+            "exact": 0,
+            "major": 7,
+            "ok": 70,
+            "empty": 4,
+            "provider_error": 0,
+            "attempts": 74,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.9145896656534954,
+            "page_cer_p90": 0.9783528299657333,
+            "latency_p50_seconds": 1.824419249984203,
+            "latency_p95_seconds": 2.817929285872378,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 74,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 7718,
+            "edits": 324,
+            "micro_cer": 0.041979787509717544,
+            "edit_operations": {
+              "insert": 80,
+              "delete": 114,
+              "replace": 130
+            },
+            "writer_macro_cer": 0.048639566176057296,
+            "exact": 13,
+            "major": 0,
+            "ok": 74,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 74,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.025648520277676286,
+            "page_cer_p90": 0.08750000000000004,
+            "latency_p50_seconds": 8.485283583024284,
+            "latency_p95_seconds": 9.464316814605263,
+            "warm_pages": 74,
+            "warm_p50_seconds": 8.485283583024284,
+            "warm_p95_seconds": 9.464316814605263
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 0.8297486395439233,
+            "cer_ci95": [
+              0.7907704735938604,
+              0.9015525758645024
+            ],
+            "major_failure_rate_difference": 0.0945945945945946,
+            "major_failure_rate_ci95": [
+              0.02,
+              0.2553191489361702
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 0.8845555843482767,
+            "cer_ci95": [
+              0.8416082029141932,
+              0.9577464788732394
+            ],
+            "major_failure_rate_difference": 0.0945945945945946,
+            "major_failure_rate_ci95": [
+              0.02,
+              0.2553191489361702
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      },
+      "vertical": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 26,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 2843,
+            "edits": 2843,
+            "micro_cer": 1.0,
+            "edit_operations": {
+              "insert": 0,
+              "delete": 2843,
+              "replace": 0
+            },
+            "writer_macro_cer": 1.0,
+            "exact": 0,
+            "major": 26,
+            "ok": 0,
+            "empty": 26,
+            "provider_error": 0,
+            "attempts": 26,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 1.0,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 1.0035249999999678,
+            "latency_p95_seconds": 1.319255823250046,
+            "warm_pages": 26,
+            "warm_p50_seconds": 1.0035249999999678,
+            "warm_p95_seconds": 1.319255823250046
+          },
+          "tesseract_whole_page": {
+            "pages": 26,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 2843,
+            "edits": 5167,
+            "micro_cer": 1.8174463594794232,
+            "edit_operations": {
+              "insert": 2790,
+              "delete": 325,
+              "replace": 2052
+            },
+            "writer_macro_cer": 2.2217025569901283,
+            "exact": 0,
+            "major": 10,
+            "ok": 26,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 26,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.9138578494229712,
+            "page_cer_p90": 4.918471659919028,
+            "latency_p50_seconds": 1.4564834579941817,
+            "latency_p95_seconds": 7.205477739480557,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 26,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 2843,
+            "edits": 377,
+            "micro_cer": 0.13260640168835736,
+            "edit_operations": {
+              "insert": 88,
+              "delete": 155,
+              "replace": 134
+            },
+            "writer_macro_cer": 0.17085598923739442,
+            "exact": 1,
+            "major": 0,
+            "ok": 26,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 26,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.06929653517324133,
+            "page_cer_p90": 0.24806769722814498,
+            "latency_p50_seconds": 8.592957146000117,
+            "latency_p95_seconds": 9.790546594260377,
+            "warm_pages": 26,
+            "warm_p50_seconds": 8.592957146000117,
+            "warm_p95_seconds": 9.790546594260377
+          },
+          "apple_manual_columns": {
+            "pages": 26,
+            "writers": 7,
+            "groups": 7,
+            "reference_characters": 2843,
+            "edits": 2689,
+            "micro_cer": 0.9458318677453394,
+            "edit_operations": {
+              "insert": 0,
+              "delete": 2683,
+              "replace": 6
+            },
+            "writer_macro_cer": 0.9669273747086248,
+            "exact": 0,
+            "major": 19,
+            "ok": 7,
+            "empty": 19,
+            "provider_error": 0,
+            "attempts": 171,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 1.0,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 3.5882083749998515,
+            "latency_p95_seconds": 4.4502858535000485,
+            "warm_pages": 26,
+            "warm_p50_seconds": 3.5882083749998515,
+            "warm_p95_seconds": 4.4502858535000485
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 0.8174463594794231,
+            "cer_ci95": [
+              0.06942789034564958,
+              2.5686809878674937
+            ],
+            "major_failure_rate_difference": -0.6153846153846154,
+            "major_failure_rate_ci95": [
+              -0.8250646551724137,
+              -0.2857142857142857
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 1.6848399577910658,
+            "cer_ci95": [
+              0.93662573207246,
+              3.341520382386067
+            ],
+            "major_failure_rate_difference": 0.38461538461538464,
+            "major_failure_rate_ci95": [
+              0.17493534482758624,
+              0.7142857142857143
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_apple_manual_columns": {
+            "cer_difference": 0.8716144917340837,
+            "cer_ci95": [
+              0.11167361524717094,
+              2.6188613646240766
+            ],
+            "major_failure_rate_difference": -0.34615384615384615,
+            "major_failure_rate_ci95": [
+              -0.6,
+              -0.08
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      }
+    }
+  },
+  "heldout": {
+    "manifest_sha256": "90193908da828eb430ce8b6725e961cf9e21aa535d47bdeeb2376d2aae7eb451",
+    "settings": {
+      "apple_whole_page": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "tesseract_whole_page": {
+        "version": "tesseract 5.5.0",
+        "model_revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+        "model_sha256": {
+          "jpn": "36bdf9ac823f5911e624c30d0553e890b8abc7c31a65b3ef14da943658c40b79",
+          "jpn_vert": "1258be6eb2a9851f18043234ad18cca13ed32690bfff62b335c898bbea371548"
+        },
+        "oem": 1,
+        "routes": {
+          "horizontal": [
+            "jpn",
+            3
+          ],
+          "vertical": [
+            "jpn_vert",
+            5
+          ]
+        },
+        "route_source": "reviewed manifest page direction",
+        "workers": 6,
+        "omp_thread_limit": 1,
+        "timeout_seconds": 60
+      },
+      "google_whole_page": {
+        "feature": "DOCUMENT_TEXT_DETECTION",
+        "language_hints": [
+          "ja"
+        ],
+        "endpoint": "https://vision.googleapis.com/v1/images:annotate",
+        "timeout_seconds": [
+          30,
+          60
+        ],
+        "adapter_sha256": "6a3cd651bb4cc49146a4be3a13106bc73a080addcfcf35786be4e98059d12b22",
+        "max_in_flight": 8
+      },
+      "apple_manual_columns": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      }
+    },
+    "strata": {
+      "all": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 789,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 82386,
+            "edits": 27130,
+            "micro_cer": 0.32930352244313355,
+            "edit_operations": {
+              "insert": 1039,
+              "delete": 22453,
+              "replace": 3638
+            },
+            "writer_macro_cer": 0.3289838537911741,
+            "exact": 14,
+            "major": 191,
+            "ok": 604,
+            "empty": 185,
+            "provider_error": 0,
+            "attempts": 789,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.10256410256410256,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 1.2924083339999015,
+            "latency_p95_seconds": 2.0449828838000483,
+            "warm_pages": 789,
+            "warm_p50_seconds": 1.2924083339999015,
+            "warm_p95_seconds": 2.0449828838000483
+          },
+          "tesseract_whole_page": {
+            "pages": 789,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 82386,
+            "edits": 130328,
+            "micro_cer": 1.5819192581263808,
+            "edit_operations": {
+              "insert": 60224,
+              "delete": 28448,
+              "replace": 41656
+            },
+            "writer_macro_cer": 1.6242421830466465,
+            "exact": 0,
+            "major": 278,
+            "ok": 684,
+            "empty": 105,
+            "provider_error": 0,
+            "attempts": 789,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.954954954954955,
+            "page_cer_p90": 2.1276079818135933,
+            "latency_p50_seconds": 1.7103912080056034,
+            "latency_p95_seconds": 8.78313655820675,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 789,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 82386,
+            "edits": 6513,
+            "micro_cer": 0.07905469375864832,
+            "edit_operations": {
+              "insert": 1865,
+              "delete": 2067,
+              "replace": 2581
+            },
+            "writer_macro_cer": 0.08019103274961828,
+            "exact": 126,
+            "major": 1,
+            "ok": 789,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 789,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.032520325203252036,
+            "page_cer_p90": 0.18218085106383008,
+            "latency_p50_seconds": 10.209993999975268,
+            "latency_p95_seconds": 13.097869808610985,
+            "warm_pages": 789,
+            "warm_p50_seconds": 10.209993999975268,
+            "warm_p95_seconds": 13.097869808610985
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 1.2526157356832472,
+            "cer_ci95": [
+              0.918571300203512,
+              1.7175067661919687
+            ],
+            "major_failure_rate_difference": 0.11026615969581749,
+            "major_failure_rate_ci95": [
+              0.05055487053020962,
+              0.1739739370218822
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 1.5028645643677323,
+            "cer_ci95": [
+              1.1648556589292047,
+              1.9714737252217422
+            ],
+            "major_failure_rate_difference": 0.35107731305449935,
+            "major_failure_rate_ci95": [
+              0.2866069689116112,
+              0.41994881889763774
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      },
+      "horizontal": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 583,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 61073,
+            "edits": 5969,
+            "micro_cer": 0.09773549686440816,
+            "edit_operations": {
+              "insert": 1036,
+              "delete": 1416,
+              "replace": 3517
+            },
+            "writer_macro_cer": 0.09996026284973691,
+            "exact": 14,
+            "major": 0,
+            "ok": 583,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 583,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.06722689075630252,
+            "page_cer_p90": 0.20679140679140692,
+            "latency_p50_seconds": 1.4606206250000469,
+            "latency_p95_seconds": 2.084701388099893,
+            "warm_pages": 583,
+            "warm_p50_seconds": 1.4606206250000469,
+            "warm_p95_seconds": 2.084701388099893
+          },
+          "tesseract_whole_page": {
+            "pages": 583,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 61073,
+            "edits": 62832,
+            "micro_cer": 1.0288015980875347,
+            "edit_operations": {
+              "insert": 9693,
+              "delete": 26791,
+              "replace": 26348
+            },
+            "writer_macro_cer": 1.0498753292994911,
+            "exact": 0,
+            "major": 159,
+            "ok": 478,
+            "empty": 105,
+            "provider_error": 0,
+            "attempts": 583,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.9464285714285714,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 1.6476584589690901,
+            "latency_p95_seconds": 3.446371158305551,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 583,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 61073,
+            "edits": 2766,
+            "micro_cer": 0.04529006271183665,
+            "edit_operations": {
+              "insert": 1242,
+              "delete": 722,
+              "replace": 802
+            },
+            "writer_macro_cer": 0.04580871997801311,
+            "exact": 113,
+            "major": 0,
+            "ok": 583,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 583,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.025423728813559324,
+            "page_cer_p90": 0.09829636772741886,
+            "latency_p50_seconds": 10.17329070798587,
+            "latency_p95_seconds": 12.682333249686053,
+            "warm_pages": 583,
+            "warm_p50_seconds": 10.17329070798587,
+            "warm_p95_seconds": 12.682333249686053
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 0.9310661012231264,
+            "cer_ci95": [
+              0.8043680650851595,
+              1.142601187690974
+            ],
+            "major_failure_rate_difference": 0.2727272727272727,
+            "major_failure_rate_ci95": [
+              0.2076741184830639,
+              0.34270064205457457
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 0.9835115353756979,
+            "cer_ci95": [
+              0.8564916914806554,
+              1.1964150522719692
+            ],
+            "major_failure_rate_difference": 0.2727272727272727,
+            "major_failure_rate_ci95": [
+              0.2076741184830639,
+              0.34270064205457457
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      },
+      "vertical": {
+        "arms": {
+          "apple_whole_page": {
+            "pages": 206,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 21313,
+            "edits": 21161,
+            "micro_cer": 0.9928682025055131,
+            "edit_operations": {
+              "insert": 3,
+              "delete": 21037,
+              "replace": 121
+            },
+            "writer_macro_cer": 0.9938642449190874,
+            "exact": 0,
+            "major": 191,
+            "ok": 21,
+            "empty": 185,
+            "provider_error": 0,
+            "attempts": 206,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 1.0,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 1.0136388965000265,
+            "latency_p95_seconds": 1.4828110522499856,
+            "warm_pages": 206,
+            "warm_p50_seconds": 1.0136388965000265,
+            "warm_p95_seconds": 1.4828110522499856
+          },
+          "tesseract_whole_page": {
+            "pages": 206,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 21313,
+            "edits": 67496,
+            "micro_cer": 3.166893445315066,
+            "edit_operations": {
+              "insert": 50531,
+              "delete": 1657,
+              "replace": 15308
+            },
+            "writer_macro_cer": 3.2946017257607125,
+            "exact": 0,
+            "major": 119,
+            "ok": 206,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 206,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 1.2101547388781433,
+            "page_cer_p90": 9.702718334297282,
+            "latency_p50_seconds": 1.947913125011837,
+            "latency_p95_seconds": 16.50739625003189,
+            "warm_pages": 0,
+            "warm_p50_seconds": null,
+            "warm_p95_seconds": null
+          },
+          "google_whole_page": {
+            "pages": 206,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 21313,
+            "edits": 3747,
+            "micro_cer": 0.1758081921831746,
+            "edit_operations": {
+              "insert": 623,
+              "delete": 1345,
+              "replace": 1779
+            },
+            "writer_macro_cer": 0.16713366385637962,
+            "exact": 13,
+            "major": 1,
+            "ok": 206,
+            "empty": 0,
+            "provider_error": 0,
+            "attempts": 206,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 0.0796039603960396,
+            "page_cer_p90": 0.47821007720438846,
+            "latency_p50_seconds": 10.356202354014385,
+            "latency_p95_seconds": 13.475077603987302,
+            "warm_pages": 206,
+            "warm_p50_seconds": 10.356202354014385,
+            "warm_p95_seconds": 13.475077603987302
+          },
+          "apple_manual_columns": {
+            "pages": 206,
+            "writers": 39,
+            "groups": 39,
+            "reference_characters": 21313,
+            "edits": 21072,
+            "micro_cer": 0.9886923473936096,
+            "edit_operations": {
+              "insert": 1,
+              "delete": 20962,
+              "replace": 109
+            },
+            "writer_macro_cer": 0.9905431531990775,
+            "exact": 0,
+            "major": 178,
+            "ok": 48,
+            "empty": 158,
+            "provider_error": 0,
+            "attempts": 1254,
+            "attempt_timeouts": 0,
+            "page_cer_p50": 1.0,
+            "page_cer_p90": 1.0,
+            "latency_p50_seconds": 3.2421907499999065,
+            "latency_p95_seconds": 5.174016208999888,
+            "warm_pages": 206,
+            "warm_p50_seconds": 3.2421907499999065,
+            "warm_p95_seconds": 5.174016208999888
+          }
+        },
+        "contrasts": {
+          "tesseract_minus_apple_whole_page": {
+            "cer_difference": 2.174025242809553,
+            "cer_ci95": [
+              1.1597092312921218,
+              3.4880151939308632
+            ],
+            "major_failure_rate_difference": -0.34951456310679613,
+            "major_failure_rate_ci95": [
+              -0.45365853658536587,
+              -0.2462292230382683
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_google_whole_page": {
+            "cer_difference": 2.9910852531318914,
+            "cer_ci95": [
+              1.9636403744842972,
+              4.320686431258629
+            ],
+            "major_failure_rate_difference": 0.5728155339805825,
+            "major_failure_rate_ci95": [
+              0.47086664762992575,
+              0.6763285024154589
+            ],
+            "bootstrap_draws": 10000
+          },
+          "tesseract_minus_apple_manual_columns": {
+            "cer_difference": 2.1782010979214563,
+            "cer_ci95": [
+              1.164112228250242,
+              3.492683153001259
+            ],
+            "major_failure_rate_difference": -0.28640776699029125,
+            "major_failure_rate_ci95": [
+              -0.3880597014925373,
+              -0.18686868686868688
+            ],
+            "bootstrap_draws": 10000
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=\ocrlabel{0.0145cm}{0.013cm},y=0.57cm, every node/.style={font=\small}]
+  \foreach \y/\name/\h/\v/\total in {
+    3/{\ocrlabel{パイロット}{Pilot}}/74/26/100,
+    2/{\ocrlabel{開発予備}{Development reserve}}/78/33/111,
+    1/{\ocrlabel{最終評価}{Held-out set}}/583/206/789,
+    0/{\ocrlabel{対象外}{Out of scope}}/37/28/65} {
+      \node[anchor=east] at (-13,\y) {\name};
+      \fill[mutedblue] (0,\y-.22) rectangle (\h,\y+.22);
+      \fill[warmochre] (\h,\y-.22) rectangle (\total,\y+.22);
+      \node[anchor=west] at (\total+9,\y) {\total};
+  }
+  \fill[mutedblue] (0,-.72) rectangle (14,-.45);
+  \node[anchor=west] at (19,-.58) {\ocrlabel{横書き優勢}{Mostly horizontal}};
+  \fill[warmochre] (\ocrlabel{134}{250},-.72) rectangle (\ocrlabel{148}{264},-.45);
+  \node[anchor=west] at (\ocrlabel{153}{269},-.58) {\ocrlabel{縦書き優勢}{Mostly vertical}};
+\end{tikzpicture}
