@@ -1,0 +1,347 @@
+{
+  "pilot": {
+    "manifest_sha256": "581a0168dbe8c0dffe0979e800002294c86901e3cce1baca20958cc11d2448d0",
+    "crop_manifest_sha256": "fef6a121ae964a4a78b7cfed720476ce52d39cc7d8faa4f83e3f8211e4e6a2c4",
+    "settings": {
+      "apple_whole_page": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "apple_manual_columns": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "google_whole_page": {
+        "feature": "DOCUMENT_TEXT_DETECTION",
+        "language_hints": [
+          "ja"
+        ],
+        "endpoint": "https://vision.googleapis.com/v1/images:annotate",
+        "timeout_seconds": [
+          30,
+          60
+        ],
+        "adapter_sha256": "6a3cd651bb4cc49146a4be3a13106bc73a080addcfcf35786be4e98059d12b22"
+      }
+    },
+    "regions": {
+      "total": 171,
+      "ok": 10,
+      "empty": 161,
+      "provider_error": 0
+    },
+    "blank_pages_recovered": 7,
+    "arms": {
+      "apple_whole_page": {
+        "pages": 26,
+        "writers": 7,
+        "groups": 7,
+        "reference_characters": 2843,
+        "edits": 2843,
+        "micro_cer": 1.0,
+        "edit_operations": {
+          "insert": 0,
+          "delete": 2843,
+          "replace": 0
+        },
+        "writer_macro_cer": 1.0,
+        "exact": 0,
+        "major": 26,
+        "ok": 0,
+        "empty": 26,
+        "provider_error": 0,
+        "attempts": 26,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 1.0,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 1.0035249999999678,
+        "latency_p95_seconds": 1.319255823250046,
+        "warm_pages": 26,
+        "warm_p50_seconds": 1.0035249999999678,
+        "warm_p95_seconds": 1.319255823250046
+      },
+      "apple_manual_columns": {
+        "pages": 26,
+        "writers": 7,
+        "groups": 7,
+        "reference_characters": 2843,
+        "edits": 2689,
+        "micro_cer": 0.9458318677453394,
+        "edit_operations": {
+          "insert": 0,
+          "delete": 2683,
+          "replace": 6
+        },
+        "writer_macro_cer": 0.9669273747086248,
+        "exact": 0,
+        "major": 19,
+        "ok": 7,
+        "empty": 19,
+        "provider_error": 0,
+        "attempts": 171,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 1.0,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 3.5882083749998515,
+        "latency_p95_seconds": 4.4502858535000485,
+        "warm_pages": 26,
+        "warm_p50_seconds": 3.5882083749998515,
+        "warm_p95_seconds": 4.4502858535000485
+      },
+      "google_whole_page": {
+        "pages": 26,
+        "writers": 7,
+        "groups": 7,
+        "reference_characters": 2843,
+        "edits": 377,
+        "micro_cer": 0.13260640168835736,
+        "edit_operations": {
+          "insert": 88,
+          "delete": 155,
+          "replace": 134
+        },
+        "writer_macro_cer": 0.17085598923739442,
+        "exact": 1,
+        "major": 0,
+        "ok": 26,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 26,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.06929653517324133,
+        "page_cer_p90": 0.24806769722814498,
+        "latency_p50_seconds": 8.592957146000117,
+        "latency_p95_seconds": 9.790546594260377,
+        "warm_pages": 26,
+        "warm_p50_seconds": 8.592957146000117,
+        "warm_p95_seconds": 9.790546594260377
+      }
+    },
+    "contrasts": {
+      "apple_manual_columns_minus_apple_whole_page": {
+        "cer_difference": -0.05416813225466057,
+        "cer_ci95": [
+          -0.10142497904442582,
+          -0.007388092133854845
+        ],
+        "major_failure_rate_difference": -0.2692307692307692,
+        "major_failure_rate_ci95": [
+          -0.42857142857142855,
+          -0.09090909090909091
+        ],
+        "bootstrap_draws": 10000
+      },
+      "google_whole_page_minus_apple_whole_page": {
+        "cer_difference": -0.8673935983116426,
+        "cer_ci95": [
+          -0.9334590517241379,
+          -0.7561209793566971
+        ],
+        "major_failure_rate_difference": -1.0,
+        "major_failure_rate_ci95": [
+          -1.0,
+          -1.0
+        ],
+        "bootstrap_draws": 10000
+      },
+      "google_whole_page_minus_apple_manual_columns": {
+        "cer_difference": -0.8132254660569821,
+        "cer_ci95": [
+          -0.8685431487782246,
+          -0.736482640865111
+        ],
+        "major_failure_rate_difference": -0.7307692307692307,
+        "major_failure_rate_ci95": [
+          -0.9090909090909091,
+          -0.5714285714285714
+        ],
+        "bootstrap_draws": 10000
+      }
+    }
+  },
+  "heldout": {
+    "manifest_sha256": "90193908da828eb430ce8b6725e961cf9e21aa535d47bdeeb2376d2aae7eb451",
+    "crop_manifest_sha256": "82e1a8fdf17efa2666b3b2f49213daef3eb13ffb9be1ef6a5b75aa9054ed5e93",
+    "settings": {
+      "apple_whole_page": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "apple_manual_columns": {
+        "level": "accurate",
+        "language": "ja-JP",
+        "language_correction": true,
+        "revision": 3,
+        "os": "15.8.2",
+        "host": "arm64",
+        "os_build": "24H232",
+        "binary_sha256": "2a097404ed2f1f9ee351a378ab620398aeab90720b115aecac0872ef76023e10"
+      },
+      "google_whole_page": {
+        "feature": "DOCUMENT_TEXT_DETECTION",
+        "language_hints": [
+          "ja"
+        ],
+        "endpoint": "https://vision.googleapis.com/v1/images:annotate",
+        "timeout_seconds": [
+          30,
+          60
+        ],
+        "adapter_sha256": "6a3cd651bb4cc49146a4be3a13106bc73a080addcfcf35786be4e98059d12b22",
+        "max_in_flight": 8
+      }
+    },
+    "regions": {
+      "total": 1254,
+      "ok": 85,
+      "empty": 1169,
+      "provider_error": 0
+    },
+    "blank_pages_recovered": 33,
+    "arms": {
+      "apple_whole_page": {
+        "pages": 206,
+        "writers": 39,
+        "groups": 39,
+        "reference_characters": 21313,
+        "edits": 21161,
+        "micro_cer": 0.9928682025055131,
+        "edit_operations": {
+          "insert": 3,
+          "delete": 21037,
+          "replace": 121
+        },
+        "writer_macro_cer": 0.9938642449190874,
+        "exact": 0,
+        "major": 191,
+        "ok": 21,
+        "empty": 185,
+        "provider_error": 0,
+        "attempts": 206,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 1.0,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 1.0136388965000265,
+        "latency_p95_seconds": 1.4828110522499856,
+        "warm_pages": 206,
+        "warm_p50_seconds": 1.0136388965000265,
+        "warm_p95_seconds": 1.4828110522499856
+      },
+      "apple_manual_columns": {
+        "pages": 206,
+        "writers": 39,
+        "groups": 39,
+        "reference_characters": 21313,
+        "edits": 21072,
+        "micro_cer": 0.9886923473936096,
+        "edit_operations": {
+          "insert": 1,
+          "delete": 20962,
+          "replace": 109
+        },
+        "writer_macro_cer": 0.9905431531990775,
+        "exact": 0,
+        "major": 178,
+        "ok": 48,
+        "empty": 158,
+        "provider_error": 0,
+        "attempts": 1254,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 1.0,
+        "page_cer_p90": 1.0,
+        "latency_p50_seconds": 3.2421907499999065,
+        "latency_p95_seconds": 5.174016208999888,
+        "warm_pages": 206,
+        "warm_p50_seconds": 3.2421907499999065,
+        "warm_p95_seconds": 5.174016208999888
+      },
+      "google_whole_page": {
+        "pages": 206,
+        "writers": 39,
+        "groups": 39,
+        "reference_characters": 21313,
+        "edits": 3747,
+        "micro_cer": 0.1758081921831746,
+        "edit_operations": {
+          "insert": 623,
+          "delete": 1345,
+          "replace": 1779
+        },
+        "writer_macro_cer": 0.16713366385637962,
+        "exact": 13,
+        "major": 1,
+        "ok": 206,
+        "empty": 0,
+        "provider_error": 0,
+        "attempts": 206,
+        "attempt_timeouts": 0,
+        "page_cer_p50": 0.0796039603960396,
+        "page_cer_p90": 0.47821007720438846,
+        "latency_p50_seconds": 10.356202354014385,
+        "latency_p95_seconds": 13.475077603987302,
+        "warm_pages": 206,
+        "warm_p50_seconds": 10.356202354014385,
+        "warm_p95_seconds": 13.475077603987302
+      }
+    },
+    "contrasts": {
+      "apple_manual_columns_minus_apple_whole_page": {
+        "cer_difference": -0.004175855111903533,
+        "cer_ci95": [
+          -0.011217699047801183,
+          0.00352508307537822
+        ],
+        "major_failure_rate_difference": -0.06310679611650485,
+        "major_failure_rate_ci95": [
+          -0.1036036036036036,
+          -0.019898034579577395
+        ],
+        "bootstrap_draws": 10000
+      },
+      "google_whole_page_minus_apple_whole_page": {
+        "cer_difference": -0.8170600103223384,
+        "cer_ci95": [
+          -0.8761774088935719,
+          -0.7509269814242905
+        ],
+        "major_failure_rate_difference": -0.9223300970873787,
+        "major_failure_rate_ci95": [
+          -0.9609756097560975,
+          -0.8783732336397312
+        ],
+        "bootstrap_draws": 10000
+      },
+      "google_whole_page_minus_apple_manual_columns": {
+        "cer_difference": -0.812884155210435,
+        "cer_ci95": [
+          -0.8753561425071028,
+          -0.744016134568989
+        ],
+        "major_failure_rate_difference": -0.8592233009708737,
+        "major_failure_rate_ci95": [
+          -0.9121951219512195,
+          -0.8020304568527918
+        ],
+        "bootstrap_draws": 10000
+      }
+    }
+  }
+}
