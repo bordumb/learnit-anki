@@ -1,11 +1,11 @@
 ---
 title: "Evaluating Japanese Handwriting OCR for Anki Card Creation"
-subtitle: "A paired comparison of Apple Vision and Google Cloud Vision"
+subtitle: "A paired comparison of Apple Vision, Google Cloud Vision, and Tesseract"
 author: "Learnit Anki"
 date: "28 November 2026"
 lang: en
 abstract: |
-  We evaluated Apple Vision and Google Cloud Vision on identical images for drafting Anki cards from handwritten Japanese. Both engines processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 32.93% for Apple and 7.91% for Google, a paired difference of −25.02 percentage points (95% confidence interval −26.45 to −23.46, Google minus Apple). Apple returned an empty result on 185 of 206 predominantly vertical pages. On those 206 pages, manually cropping columns lowered Apple’s CER only from 99.29% to 98.87%, compared with Google’s 17.58%. Google’s CER remained lower on the 604 pages where both engines returned text. Before scoring, we checked reading order on 312 images and corrected 14. After investigating a macOS 27.0 model-loading failure, we ran the Apple benchmark on macOS 15.8.2. The results support offering Google first for handwriting OCR when users consent to cloud processing.
+  We evaluated Apple Vision and Google Cloud Vision on identical images for drafting Anki cards from handwritten Japanese. Both engines processed 100 pilot images and 789 held-out images from 39 other writers. The held-out micro character error rate (CER) was 32.93% for Apple and 7.91% for Google, a paired difference of −25.02 percentage points (95% confidence interval −26.45 to −23.46, Google minus Apple). Apple returned an empty result on 185 of 206 predominantly vertical pages. On those 206 pages, CER was 99.29% for whole-page Apple, 98.87% for manually cropped Apple, 17.58% for Google, and 316.69% for local Tesseract. Google’s CER remained lower on the 604 pages where both engines returned text. Before scoring, we checked reading order on 312 images and corrected 14. After investigating a macOS 27.0 model-loading failure, we ran the Apple benchmark on macOS 15.8.2. The results support offering Google first for handwriting OCR when users consent to cloud processing.
 ---
 
 # Research objective
@@ -40,6 +40,10 @@ For benchmark inputs, we applied EXIF orientation, converted images to RGB, capp
 In a follow-up on predominantly vertical pages, we compared whole-page Apple Vision, Apple Vision with manual column crops, and whole-page Google Cloud Vision. We reused the whole-page scores for exactly the same 26 pilot and 206 held-out pages. We mapped each manually annotated region, including horizontal annotations, onto the prepared JPEG. We cropped its bounding rectangle with padding of 12% of its shorter side, rounded up and bounded to 2–12 pixels, then clipped it to the page and encoded it as PNG. We kept the glyphs upright. There were 171 pilot and 1,254 held-out crops.
 
 We sent each crop to the same Learnit Apple OCR code on macOS 15.8.2 (24H232, arm64) in a separate job, then joined the nonempty outputs in the audited reading order. We scored the reconstructed pages against the same reference texts, so missed columns could contribute deletions. Crop-arm latency sums OCR call durations per page and excludes crop generation. This arm used known region locations and reading order. Automatic detection and editing time remain unmeasured.
+
+## Tesseract configuration
+
+We ran Tesseract 5.5.0 locally on macOS 27.0 (26A5353q, arm64) over the same 889 whole-page JPEGs. The reviewed page direction set the configuration. Vertical pages used `jpn_vert` and page segmentation mode 5, which assumes one vertically aligned block. Horizontal pages used `jpn` and mode 3, which uses automatic segmentation. Both used the LSTM engine with models from the pinned `tessdata_best` revision. The two printed Japanese control images were recognized exactly. Each JPEG ran in its own process, with up to six concurrent calls. The timing includes process startup and model loading. The experiment assumed that writing direction was known. [@tesseractquality; @tesseractmodels]
 
 ## Metrics and decision criteria
 
@@ -88,11 +92,11 @@ In the Google results, predominantly vertical pages accounted for 26.1% of the h
 
 For unruled paper, CER was 15.62% for vertical writing (84 images) and 3.23% for horizontal writing (203 images). For other paper, it was 22.08% for vertical writing (101 images) and 5.64% for horizontal writing (302 images). Tablet and whiteboard images came from three writers each, with 10 and 11 vertical images, respectively. This breakdown cannot isolate the effects of medium or capture conditions.
 
-## Manual column cropping results
+## Vertical pages and manual cropping
 
 \begin{table}[htbp]
 \centering
-\caption{Three-way comparison on vertical pages. Latencies are per page.}
+\caption{Four-way comparison on predominantly vertical pages. Latencies are per page.}
 \small
 \begin{tabular}{lrrrrr}
 \toprule
@@ -102,11 +106,13 @@ OCR arm & Micro CER & Empty & Severe & Exact & p50 / p95 (s) \\
 Apple, whole page & 100.00\% & 26 & 26 & 0 & 1.00 / 1.32 \\
 Apple, manual columns & 94.58\% & 19 & 19 & 0 & 3.59 / 4.45 \\
 Google, whole page & 13.26\% & 0 & 0 & 1 & 8.59 / 9.79 \\
+Tesseract, whole page & 181.74\% & 0 & 10 & 0 & 1.46 / 7.21 \\
 \midrule
 \multicolumn{6}{l}{Held-out (206 pages)} \\
 Apple, whole page & 99.29\% & 185 & 191 & 0 & 1.01 / 1.48 \\
 Apple, manual columns & 98.87\% & 158 & 178 & 0 & 3.24 / 5.17 \\
 Google, whole page & 17.58\% & 0 & 1 & 13 & 10.36 / 13.48 \\
+Tesseract, whole page & 316.69\% & 0 & 119 & 0 & 1.95 / 16.51 \\
 \bottomrule
 \end{tabular}
 \label{tab:manual-columns}
@@ -115,6 +121,12 @@ Google, whole page & 17.58\% & 0 & 1 & 13 & 10.36 / 13.48 \\
 On the pilot, 10 of 171 crops returned text, recovering some text on seven of 26 originally blank pages. The paired CER improvement was 5.42 percentage points (95% CI 0.74 to 10.14). On the held-out set, 85 of 1,254 crops returned text and 1,169 were empty. There were zero request errors. Cropping recovered some text on 33 of 185 originally blank pages, and six pages that originally returned text went blank.
 
 The held-out CER improvement was 0.42 percentage points (95% CI $-0.35$ to 1.12), below the three-point threshold. The severe failure rate fell by 6.31 points (95% CI 1.99 to 10.36), and Google had an 81.29-point lower CER than cropped Apple (95% CI 74.40 to 87.54). Intervals use 39 writer and document groups. Of the vertical pages that returned any text, Apple’s CER was 93.50% on 21 whole pages and 95.28% on 48 cropped pages. These are descriptive results on different subsets. Tight spacing can leave neighboring strokes in some crops.
+
+## Tesseract results across layouts
+
+Tesseract's micro CER was 116.64% on the 100 pilot pages and 158.19% on the 789 held-out pages. On the held-out set, it was 102.88% on the 583 horizontal pages, versus 9.77% for Apple Vision and 4.53% for Google. Tesseract left 105 horizontal pages blank. Its paired CER was 93.11 percentage points higher than Apple's on horizontal pages (95% CI 80.44 to 114.26).
+
+Tesseract returned text on all 206 held-out vertical pages. It made 67,496 edits against 21,313 reference characters, including 50,531 insertions. CER can exceed 100% when output includes extensive spurious text. Tesseract's paired vertical CER was 217.82 points higher than cropped Apple's (95% CI 116.41 to 349.27). Across all 789 held-out pages, Tesseract recorded zero request errors and zero exact matches. Its observed p50 and p95 times were 1.71 s and 8.78 s. These times are specific to the local CLI run.
 
 ## Local macOS 27.0 preflight
 
@@ -140,7 +152,7 @@ We retested the same Learnit OCR code on macOS 15.8.2 (Apple Silicon), 15.7.9 (I
 
 # Representative failures and limitations
 
-Apple returned empty results for vertical images 0531 and 0622. On horizontal images 0825 and 0616, Apple required 18 edits for 104 reference characters and 10 edits for 117 characters, respectively. The following output details are from Google.
+Apple returned empty results for vertical images 0531 and 0622. On horizontal images 0825 and 0616, Apple required 18 edits for 104 reference characters and 10 edits for 117 characters, respectively. Tesseract returned 1,062 normalized characters for image 0531, whose reference has 100. The alignment required 962 insertions and 77 substitutions. The remaining examples in this section describe the Google outputs.
 
 In vertical pilot image 0531, faint handwriting covered part of the page. The eight reference columns came back as 59 nonempty lines, requiring 90 edits for 100 reference characters. Horizontal image 0825 contained eight lines of handwriting with varying stroke intensity on grid paper. It came back as 42 nonempty lines and required 57 edits for 104 reference characters. Both pages fell below the severe failure threshold and still required substantial corrections.
 
@@ -157,7 +169,7 @@ The upstream reading order inserted grid markers into the body text in images 04
 
 # Design recommendations for Learnit
 
-**Default.** Offer Google first for Japanese handwriting when users consent to cloud processing. The largest reduction in empty output was on vertical pages. Offer the Apple route for users who need on-device processing.
+**Default.** Offer Google first for Japanese handwriting when users consent to cloud processing. Among the evaluated local configurations, whole-page Apple Vision is the strongest for horizontal handwriting. The local configurations had high error rates on vertical pages, including when given the annotated column locations.
 
 **Rerunning OCR.** Test a user-triggered Google rerun on the same crop when the first result is empty or the user considers it inadequate. Preserve the draft under edit and let the user decide whether to apply the new result. If a spike in short lines is used as a review signal, measure false alarms on legitimate short lines such as list items. Compare the number of additional uploads, the severe failure rate, and the character edit count.
 
@@ -165,6 +177,6 @@ The upstream reading order inserted grid markers into the body text in images 04
 
 # Reproduction
 
-Case IDs, hashes, reading order, aggregate results, and build instructions are published. The paired analysis joins exported Apple page scores to the Google ledger. The published summaries exclude original images and recognized text. [Apple benchmark logs](https://github.com/bordumb/learnit-anki/actions/runs/46200813211) [Manual crop run](https://github.com/bordumb/learnit-anki/actions/runs/46206562752) [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr)
+Case IDs, hashes, reading order, aggregate results, and build instructions are published. The paired analysis joins exported Apple page scores to the Google ledger. The published summaries exclude original images and recognized text. [Apple benchmark logs](https://github.com/bordumb/learnit-anki/actions/runs/46200813211) [Manual crop run](https://github.com/bordumb/learnit-anki/actions/runs/46206562752) [Experiment code and instructions](https://github.com/bordumb/learnit-anki/tree/research/japanese-handwriting-ocr/evals/ocr) [Tesseract aggregate results](https://github.com/bordumb/learnit-anki/blob/research/japanese-handwriting-ocr/docs/papers/japanese-handwriting-ocr/evidence/tesseract-comparison.json)
 
 # References {.unnumbered}

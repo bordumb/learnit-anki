@@ -98,3 +98,22 @@ python -m evals.ocr.columns compare "$study" "$study/columns" \
   --apple-export "$study/apple-export" --google-ledgers "$study/terminal-runs" \
   --report "$study/manual-column-comparison.json"
 ```
+
+### Tesseract のローカル比較
+
+Tesseract 5.5.0 を使い、固定した JPEG を全体入力で処理する。監査済みの方向に応じて、縦書きには `jpn_vert --psm 5`、横書きには `jpn --psm 3` を用いる。縦横の印刷文字の確認画像を各1枚用意し、そのパスを引数に渡す。確認画像は本測定の対象外とする。モデルの SHA-256 はランナーが検証する。 [集計](../../docs/papers/japanese-handwriting-ocr/evidence/tesseract-comparison.json)
+
+```bash
+tessdata="$study/tessdata-best"
+revision=e12c65a915945e4c28e237a9b52bc4a8f39a0cec
+mkdir -p "$tessdata"
+for lang in jpn jpn_vert; do
+  curl -fL "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/$revision/$lang.traineddata" \
+    -o "$tessdata/$lang.traineddata"
+done
+python -m evals.ocr.tesseract run "$study" "$study/tesseract" --tessdata "$tessdata" \
+  --vertical-control "$vertical_control" --horizontal-control "$horizontal_control" --workers 6
+python -m evals.ocr.tesseract compare "$study" "$study/tesseract" \
+  --apple-export "$study/apple-export" --manual-export "$study/columns" \
+  --google-ledgers "$study/terminal-runs" --report "$study/tesseract-comparison.json"
+```
