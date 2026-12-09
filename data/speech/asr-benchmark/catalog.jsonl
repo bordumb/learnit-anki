@@ -1,0 +1,29 @@
+{"entity_id":"artist-bad-plus","entity_type":"artist","display_name":"The Bad Plus","aliases":["The Bad Plus","ザ・バッド・プラス","ザバッドプラス"]}
+{"entity_id":"track-blue-in-green","entity_type":"track","display_name":"Blue in Green","aliases":["Blue in Green","ブルー・イン・グリーン","ブルーイングリーン"]}
+{"entity_id":"playlist-late-night-jazz","entity_type":"playlist","display_name":"Late Night Jazz","aliases":["Late Night Jazz","レイト・ナイト・ジャズ","レイトナイトジャズ"]}
+{"entity_id":"place-yoyogi-park","entity_type":"place","display_name":"代々木公園","aliases":["代々木公園","よよぎこうえん","Yoyogi Park","Yoyogi Koen","Yoyogi Kōen"]}
+{"entity_id":"artist-norah-jones","entity_type":"artist","display_name":"Norah Jones","aliases":["Norah Jones","ノラ・ジョーンズ","ノラジョーンズ"]}
+{"entity_id":"artist-bill-evans","entity_type":"artist","display_name":"Bill Evans","aliases":["Bill Evans","ビル・エヴァンス","ビル・エバンス"]}
+{"entity_id":"artist-daft-punk","entity_type":"artist","display_name":"Daft Punk","aliases":["Daft Punk","ダフト・パンク"]}
+{"entity_id":"artist-radiohead","entity_type":"artist","display_name":"Radiohead","aliases":["Radiohead","レディオヘッド"]}
+{"entity_id":"artist-stevie-wonder","entity_type":"artist","display_name":"Stevie Wonder","aliases":["Stevie Wonder","スティーヴィー・ワンダー","スティービー・ワンダー"]}
+{"entity_id":"track-take-five","entity_type":"track","display_name":"Take Five","aliases":["Take Five","テイク・ファイヴ","テイク・ファイブ","Take 5"]}
+{"entity_id":"track-moon-river","entity_type":"track","display_name":"Moon River","aliases":["Moon River","ムーン・リバー","ムーン・リヴァー"]}
+{"entity_id":"track-here-comes-the-sun","entity_type":"track","display_name":"Here Comes the Sun","aliases":["Here Comes the Sun","ヒア・カムズ・ザ・サン"]}
+{"entity_id":"playlist-rainy-day-piano","entity_type":"playlist","display_name":"Rainy Day Piano","aliases":["Rainy Day Piano","レイニー・デイ・ピアノ","レイニーデーピアノ"]}
+{"entity_id":"playlist-morning-coffee-mix","entity_type":"playlist","display_name":"Morning Coffee Mix","aliases":["Morning Coffee Mix","モーニング・コーヒー・ミックス"]}
+{"entity_id":"playlist-weekend-drive","entity_type":"playlist","display_name":"Weekend Drive","aliases":["Weekend Drive","ウィークエンド・ドライブ","ウイークエンド・ドライブ"]}
+{"entity_id":"app-focus-timer","entity_type":"app","display_name":"Focus Timer","aliases":["Focus Timer","フォーカス・タイマー"]}
+{"entity_id":"app-quick-notes","entity_type":"app","display_name":"Quick Notes","aliases":["Quick Notes","クイック・ノーツ","クイックノート"]}
+{"entity_id":"app-sleep-diary","entity_type":"app","display_name":"Sleep Diary","aliases":["Sleep Diary","スリープ・ダイアリー"]}
+{"entity_id":"app-pocket-budget","entity_type":"app","display_name":"Pocket Budget","aliases":["Pocket Budget","ポケット・バジェット"]}
+{"entity_id":"app-trail-compass","entity_type":"app","display_name":"Trail Compass","aliases":["Trail Compass","トレイル・コンパス"]}
+{"entity_id":"place-ueno-zoo","entity_type":"place","display_name":"上野動物園","aliases":["上野動物園","うえのどうぶつえん","Ueno Zoo","Ueno Dobutsuen","Ueno Doubutsuen","Ueno Dōbutsuen"]}
+{"entity_id":"place-kinkakuji","entity_type":"place","display_name":"金閣寺","aliases":["金閣寺","きんかくじ","Kinkakuji","Kinkaku-ji","Kinkaku Temple"]}
+{"entity_id":"place-shinjuku-gyoen","entity_type":"place","display_name":"新宿御苑","aliases":["新宿御苑","しんじゅくぎょえん","Shinjuku Gyoen"]}
+{"entity_id":"place-kiyomizudera","entity_type":"place","display_name":"清水寺","aliases":["清水寺","きよみずでら","Kiyomizu-dera","Kiyomizudera","Kiyomizu Temple"]}
+{"entity_id":"place-dotonbori","entity_type":"place","display_name":"道頓堀","aliases":["道頓堀","どうとんぼり","Dotonbori","Dōtonbori","Doutonbori"]}
+{"entity_id":"place-tokyo-tower","entity_type":"place","display_name":"東京タワー","aliases":["東京タワー","とうきょうタワー","Tokyo Tower"]}
+{"entity_id":"artist-utada-hikaru","entity_type":"artist","display_name":"宇多田ヒカル","aliases":["宇多田ヒカル","うただひかる","宇多田光","Hikaru Utada","Utada Hikaru"]}
+{"entity_id":"artist-hisaishi-joe","entity_type":"artist","display_name":"久石譲","aliases":["久石譲","ひさいしじょう","Joe Hisaishi","Hisaishi Joe"]}
+{"entity_id":"artist-sakamoto-ryuichi","entity_type":"artist","display_name":"坂本龍一","aliases":["坂本龍一","さかもとりゅういち","Ryuichi Sakamoto","Sakamoto Ryuichi","Ryūichi Sakamoto"]}

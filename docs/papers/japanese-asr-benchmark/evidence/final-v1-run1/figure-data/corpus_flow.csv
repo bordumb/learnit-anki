@@ -1,0 +1,7 @@
+source_type,language_set,prepared,excluded,accepted,flagged,verified
+stitched,mixed,120,0,120,33,88
+stitched,mono-en,20,0,20,0,20
+stitched,mono-ja,20,0,20,0,20
+whole,mixed,120,0,120,37,83
+whole,mono-en,20,0,20,0,20
+whole,mono-ja,20,0,20,0,20

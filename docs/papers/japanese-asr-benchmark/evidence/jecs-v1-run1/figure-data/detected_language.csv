@@ -1,0 +1,4 @@
+arm,language_set,source_type,detected_language,cases
+whisper-auto,mixed,human,ja,80
+whisper-auto,mono-en,human,en,80
+whisper-auto,mono-ja,human,ja,80

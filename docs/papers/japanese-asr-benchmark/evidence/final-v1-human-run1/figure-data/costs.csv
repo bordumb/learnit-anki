@@ -1,0 +1,6 @@
+stage,item,calls,cache_hits,characters,audio_minutes,observed_credits,estimated_usd,observed_usd
+tts,stitched,438,30,4748,,4138,,
+tts,whole,160,0,5398,,4773,,
+asr,gpt-transcribe-hint,299,,,18.5716,,0.0836,
+asr,whisper-auto,299,,,18.5716,,,
+asr,whisper-hint,299,,,18.5716,,,

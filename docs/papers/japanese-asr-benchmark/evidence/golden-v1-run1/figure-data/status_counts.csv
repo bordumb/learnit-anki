@@ -1,0 +1,5 @@
+arm,status,cases,planned
+gpt-transcribe-hint,ineligible,4,14
+gpt-transcribe-hint,ok,10,14
+whisper-auto,ok,14,14
+whisper-hint,ok,14,14

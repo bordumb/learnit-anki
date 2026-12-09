@@ -1,0 +1,111 @@
+# Study 1 — Measuring Japanese ASR Beyond Character Error Rate
+
+## Context and implementation goal
+
+Learnit Anki is a macOS and Python language-learning app. It lets a learner record or select audio, transcribe a clip, review the draft, and create a study card. Brian is preparing for Apple’s internal [Applied AI Engineer — Global Siri interview](https://jobs.apple.com/en-ie/search?location=minato-MT9O), role 200693675-6482. The relevant skills are building and auditing speech data for a locale, evaluating Japanese–English code-switching, diagnosing recognition errors, and using evidence to make product decisions. This is a Learnit research project using public APIs and locally available models. Use public or original material and report findings about the systems tested here.
+
+Build the shared speech benchmark, run it, and write an English paper that answers **how the choice of audio source changes measured Japanese–English recognition quality and the conclusions we draw about ASR engines**. The headline comparison is paired whole-utterance versus stitched synthesis. Human recordings are an independently reported external check. This spec contains the shared implementation contract. The [contextual biasing study](japanese-asr-contextual-biasing.md) and [speech-to-action study](japanese-speech-to-actions.md) consume its artifacts. Use the current code and this spec as the starting point even if the other studies have yet to be implemented.
+
+## Repository entry points
+
+- `learnit-deck/learnit-deck/MediaCardView.swift` selects and exports audio clips, calls the Python CLI, and displays an editable draft. `infrastructure/cli/main.py` and `adapters/transcription/openai_speech.py` provide the current `gpt-transcribe` route. It sends one locale hint and extracts text.
+- `evals/transcription.py` validates JSONL case manifests, computes edit distance and strict CER, and imports saved predictions. `evals/local_predictions.py` calls `whisper.cpp`. The current local wrapper explicitly uses CPU, four threads, and a single known language. Reuse applicable logic and record any changed flags.
+- `data/golden/ja/audio/cases.jsonl` contains 6 short fixtures and 8 passages. Use them for smoke tests and descriptive regression coverage. The corpus includes scripted and unscripted speech. Consult the [audio source documentation](../../data/golden/ja/audio/README.md) before sending a fixture through a cloud engine.
+- `adapters/audio/google_tts_adapter.py` serves the card workflow and accepts one language at a time. The ElevenLabs adapter file is currently empty. Put research-only TTS integration under `evals/tts/` and reuse the normal production ASR adapter for cloud inference. Put prerequisites, environment variable names, and example commands in `evals/README.md`.
+
+## Filesystem layout and ownership
+
+```text
+evals/
+  ocr/                          Existing handwriting OCR and its study commands
+  tts/                          Script rendering, TTS providers, audio stitching and render audit
+  asr/                          Audio recognition, Whisper runner, speech scoring and biasing
+  speech_actions/               Action router, entity resolution, sandbox and action scoring
+  shared/                       Common text metrics, manifest I/O, hashing and run events
+  studies/                      Study CLI, stage orchestration and one TOML per study
+    asr-benchmark.toml
+    asr-biasing.toml
+    speech-actions.toml
+  transcription.py              Existing combined OCR/ASR CLI and imports
+  local_predictions.py         Existing combined local prediction CLI
+data/
+  golden/ja/                    Existing small audio and handwriting fixtures
+  speech/<study>/               Tracked scripts, catalogs, scenario fixtures and source notes
+output/speech/                  Generated work, ignored by Git
+  tts-cache/                    Audio cache keyed by the full render request
+  <study>/
+    datasets/<dataset-id>/      Prepared WAVs, audit decisions and frozen case manifest
+    runs/<run-id>/              Run metadata, predictions, events, scores and figure data
+docs/
+  specs/                        Study protocols
+  papers/<paper>/               Manuscript, build script, PDF and publishable evidence
+```
+
+Each package owns its stage and policies. TTS publishes audio plus provenance. ASR consumes audio plus inference settings and publishes transcripts. Speech actions consumes transcripts plus permitted fixture context and produces traces and state assertions. `evals/studies/` wires stages together, so the TTS and ASR packages can be run and tested without each other. Add to `evals/shared/` when two packages need the same code or record contract. Keep provider calls, audio processing, locale-aware speech normalization, and action contracts in the packages that own them. Keep product runtime code under `adapters/`, `core/`, or `infrastructure/`. The app must never import research packages from `evals/`.
+
+Start by extracting only the shared normalization and edit distance used by the new scorer, then re-export the existing names from `evals.transcription` for OCR and test callers. Move reusable Whisper invocation into `evals/asr/` as part of implementing that backend and keep `python -m evals.local_predictions whisper` working through the same helper. Keep the OCR workflow, Tesseract CLI and existing paper reproduction commands in their current locations. Reuse JSONL/hash and event code across new studies where contracts match. A broad OCR refactor is unnecessary for delivering the speech studies.
+
+## Study design and data
+
+| Set | Planned unit count | Use |
+| --- | --- | --- |
+| Existing smoke and passages | 14 clips | Local manifest and runtime smoke checks. Report separately by genre where run. |
+| Synthetic pilot | 12 original scripts × 2 voices × 2 render modes = 48 clips | Start with 8 mixed scripts and 4 monolingual controls. Validate voice choice, language enforcement, joins, labeling, cost, and provider contracts. |
+| Synthetic final set | 60 mixed scripts plus 10 Japanese-only and 10 English-only scripts × 2 voices × 2 modes = 320 planned clips | Same script and TTS voice in both render modes. Include Japanese frames with English names, longer English spans, English frames with Japanese spans, and switches in different positions. Give monolingual controls meaningful segment boundaries and run both modes. |
+| Human check | 20–40 clips from several consenting speakers, where available | Read a subset of matched scripts with natural delivery. Collect some separately labeled paraphrases. Record a pseudonymous speaker ID and the language background the speaker consents to disclose. Report counts and uncertainty as observed. |
+
+Create original voice-assistant and language-learning scripts with audio-safe fictional entities or public artist names. Record intended language per span, phrase family, entity ID and accepted aliases, switch position and count, and whether a Latin-script span is an intended English pronunciation or a Japanese loanword. Orthography alone does not establish an audible switch. Include no-entity cases. Start with clean audio. A fixed, seeded noise augmentation can be a separately named condition after the clean run. Keep its source audio and noisy derivatives together in every split.
+
+Assign development and final membership by script family before rendering final audio. A family links template paraphrases, reused target entities, and audio derivatives when these are intended to be held out. Verify that IDs, families, and intended held-out entities do not overlap between development and final. Where the same TTS voices are used across splits to make the comparison paired, disclose that the result is conditional on those voices. Keep human speakers used for debugging out of the reserved human set. Store the seed, reviewed script hashes, selected voices, and analysis choices in the freeze manifest. Final design changes require a new revision and an explanation. A replacement for a failed recording is a new asset with a new ID.
+
+Use public [JECS](https://sites.google.com/site/shinnosuketakamichi/research-topics/jecs_corpus) as an optional, labeled one-speaker external check. Its audio has redistribution limits. Keep externally downloaded audio local and use a download recipe and source IDs. Use it with a cloud engine only when the source terms allow the intended processing. For original human audio, document permissions for processing and optional release separately. If human or external audio is unavailable, finish the synthetic benchmark, mark the human check as unavailable, and limit conclusions to the tested synthetic conditions.
+
+## Shared pipeline and artifact contract
+
+```mermaid
+flowchart TD
+    Script["Scripts, locales, and entities"] --> Render["Render or import audio"]
+    Render --> Audit["Listen and freeze corpus"]
+    Audit --> ASR["Run configured ASR arms"]
+    ASR --> Score["Score and analyze paired results"]
+    Score --> Paper["Build paper from evidence"]
+```
+
+Expose `python -m evals.studies <stage> --config <toml> --work-dir <path>` for `plan`, `prepare`, `freeze`, `run`, `score`, `report`, and `replay`. `--work-dir` is the study root. `plan` validates config and prints the work matrix, estimated audio duration, calls and configured spend caps without using the network. `prepare` renders or imports audio and generates an audit sheet. `freeze` validates decisions and hashes before creating the immutable corpus. Both use `--dataset-id` to identify the dataset. `run` requires `--dataset-id` and `--run-id` and records the exact dataset manifest hash. `score`, `report` and `replay` use `--run-id` and persisted results only. `replay --case-id ...` displays the approved audio location, reference, outputs and status for an individual case. Support `--split`, `--dry-run`, and resume in the stages where they apply. Provide an offline demo configuration with fake adapters and deterministic fixture audio so tests and documentation work without credentials.
+
+For example, a single script would produce two auditable audio cases for each configured voice. Adding a segment or changing a locale uses the same schema. Keep the exact authored reference in the manifest, including punctuation and spacing around an embedded name.
+
+```json
+{"script_id":"music-014","family_id":"artist-014","split":"dev","matrix_locale":"ja-JP","scenario":"music_lookup","segments":[{"locale":"ja-JP","text":"次は"},{"locale":"en-US","text":"The Bad Plus","entity_id":"artist-bad-plus"},{"locale":"ja-JP","text":"をかけて"}],"reference":"次は The Bad Plus をかけて","expected_entity_ids":["artist-bad-plus"]}
+```
+
+| Artifact | Required fields and behavior |
+| --- | --- |
+| `data/speech/asr-benchmark/scripts.jsonl` and `catalog.jsonl` | Script rows carry `script_id`, `family_id`, `split`, ordered `segments` with `locale`, `text`, optional `synthesis_text` and `entity_id`, an authored `reference`, `matrix_locale`, `scenario`, and expected entity IDs. Segments accept one or more BCP-47 locales. Entity rows carry stable ID, entity type, display name, approved aliases, and optional locale-tagged readings. Runtime hint lists live separately from case labels. |
+| `cases.jsonl` | Keep existing `id`, `kind=audio`, `media`, `reference`, `language`, `suite`, `category`, `group`, `source_url`, `license`, and `sha256` compatible with `evals/transcription.py`. Use `suite=smoke` for smoke and `suite=passages` for study cases. Add `schema_version`, `script_id`, `family_id`, `split`, `source_type` (`whole`, `stitched`, `human`, `external`), pseudonymous `speaker_or_voice_id`, `locales`, `expected_entity_ids`, `duration_ms`, `audio_eligible_for_cloud`, and `audit_id`. Set `group` to the family ID for study cases, `category` to a stable scenario label, and `language` to the base form of `matrix_locale` for compatibility. Record a stable source link and applicable terms for both original and third-party assets. `reference` is the audited spoken reference, with `intended_reference` retained separately. `media` is relative to and inside the manifest directory. Use a unique case ID per asset and a common script ID to pair renders. |
+| `render_events.jsonl` and `audit.jsonl` | Render events record timestamp, script and audio IDs, strategy, provider, model, voice ID, effective request settings, optional seed, request ID when available, input and output hashes, duration, segment spans where known, and status. Audit rows record submitted text, observed speech, entity realization, `accept` or `exclude`, reason, and reviewer ID. Keep these files local where they expose restricted input. |
+| `freeze.json` and `run.json` | Schema version, Git revision and dirty flag, source revisions, tool versions, input/reference/config hashes, split counts, allowed arms, analysis seed and cutoff, and planned `(case_id, arm)` matrix. Log the date and host or OS needed to interpret performance. Record the resolved model version if the provider exposes it. A hosted alias can drift, so keep original audio and predictions as the replayable result. |
+| `events.jsonl` and `predictions.jsonl` | Log attempts to `events.jsonl` and one terminal row per planned `(run_id, id, arm)` to `predictions.jsonl`. Include `model`, `provider`, `input_sha256`, `config_sha256`, nullable raw `prediction`, `status`, `attempt_count`, `latency_seconds`, sanitized `error_code`, and `prediction_sha256` for returned text. Export complete successful arms in the current saved-predictions format when useful. Keep terminal failure rows for the study scorer. |
+| `scores.csv`, `summary.csv`, and `figure-data/*.csv` | Deterministic, ordered offline outputs. Include denominators, eligibility, paired differences, evidence IDs and hashes, slices, uncertainty where supported, and counts of excluded, failed, missing, fixed, and regressed cases. Keep quality and operational metrics distinct. |
+
+Use `evals/studies/asr-benchmark.toml` for the study config and `output/speech/asr-benchmark/` for its work directory. Store frozen audio manifests under `datasets/<dataset-id>/` and attempts, predictions and analysis under `runs/<run-id>/`. JSON is ignored by the repo, so use tracked TOML, JSONL, CSV and Markdown for public configs and evidence. Keep cache keys based on provider, model, voice, ordered input, effective render settings, and format. Changing any of those inputs creates a new asset. Write completed records atomically, reuse only matching artifacts, and resolve duplicate attempts before producing one terminal row. A missing row means work is incomplete and blocks a final report. An explicit `ineligible` row records a planned exclusion such as a cloud-use restriction. Quantify exclusions and use common eligible cases for paired comparisons.
+
+## Render, audit, and recognize
+
+1. **Implement backend capabilities.** `Synthesizer` accepts a render request and returns audio plus provenance. The whole renderer sends the contiguous script in one ElevenLabs request, with no forced language for mixed scripts. The stitched renderer makes one request per suitable span with the supported per-segment language option. Start by auditioning `eleven_v4` and two multilingual voices. Fix the same model and voice IDs across paired modes if the provider supports them. Record rejected settings and pronunciation problems. Unsupported settings fail explicitly or are omitted as a documented design change during pilot. Consult [model support](https://elevenlabs.io/docs/overview/models) and the [speech endpoint](https://elevenlabs.io/docs/api-reference/text-to-speech/convert). A seed does not guarantee identical regeneration.
+2. **Standardize audio.** Decode to mono PCM, render all final assets as 16 kHz signed 16-bit WAV, and hash the exact bytes supplied to ASR. For stitching, keep the same voice/settings within each clip, insert no extra pause by default, and keep segment offsets in integer samples. During the pilot check for clipped phonemes, loudness jumps, and gaps. If needed, predefine bounded silence trimming or a short join in silence and freeze that setting. Avoid crossfading speech itself. Apply the same final resampling and whole-clip level policy to all source types and preserve originals. [FFmpeg audio filters](https://ffmpeg.org/ffmpeg-filters.html)
+3. **Audit before recognition.** A Japanese–English reviewer listens to all mixed pilot clips and the final synthetic mixed clips. Confirm audible language changes and entity identity, review joins, and record English-like versus Japanese-style pronunciation, omissions, unexpected inserts, or natural spelling variants. Review a stratified subset of monolingual controls and all flagged cases. Have a second person review ambiguous clips when available. Allow predeclared label corrections for harmless deviations and track intended-versus-observed differences. Exclude a render from the eligible recognition pair if it changes the target identity or fails the intended switch. Report first-render yield and all exclusion counts by mode. A regenerate policy, if used, must be capped and fixed before final rendering.
+4. **Compare ASR engines.** Run the current `gpt-transcribe` adapter with an explicitly documented single matrix-language hint and a pinned multilingual `whisper.cpp` model in auto-language mode. Add a single-matrix-language Whisper sensitivity arm if the local runtime supports it. This estimates differences between the configurations tested. A fair same-hint comparison can use the sensitivity arm. Freeze model hash, binary version, flags, network and hardware details. Use prepared WAVs for both. Run smoke and mocked request checks first. Consult the [OpenAI file transcription guide](https://developers.openai.com/api/docs/guides/speech-to-text).
+
+## Analytics and telemetry
+
+- **Primary outcome.** For each ASR arm, estimate `stitched CER − whole CER` on matched, eligible mixed scripts and the same voice. Strict CER is total Levenshtein character edits divided by reference characters after Unicode NFC and whitespace removal, retaining punctuation and script. Also report the same contrast for monolingual controls, corpus production yield, and how many eligible pairs each arm has. Show the human results as a separate cohort, with matched-script rows where possible.
+- **Secondary outcomes.** Report relaxed CER with a specified punctuation and English case policy, English-only WER, entity-ID correctness using approved aliases, exact match, and additions, deletions, and substitutions near labeled switch spans. Use deterministic alignment in normalized text. Measure boundaries by audited reference spans or report a manual diagnostic subset. Use segment sample offsets only on assets that have known offsets. Preserve raw text alongside scoring outputs. Alias normalization for entities must be shared and keep ambiguous aliases unresolved. Select a small error audit before reading engine identities and publish examples with audio where permitted.
+- **Failures and uncertainty.** Report full-run status counts and success-only CER with its denominator. For the operational CER companion, a terminal empty result, timeout, or provider error contributes an empty transcript on nonempty references. Never compare one arm’s successes to the other arm’s different subset as if paired. Report absolute percentage-point differences and paired fixed/regressed counts. For final synthetic contrasts, resample script families with all corresponding voices, sources, and arms together, using a fixed seed and 5,000 draws for descriptive 95% intervals. Keep sparse slices descriptive and identify the few human speakers as the unit of variation.
+- **Operational events.** Record `tts`/`preprocess`/`asr` stage, event time, monotonic elapsed ms, attempt and retry status, status (`ok`, `empty`, `timeout`, `provider_error`, `invalid_input`, `ineligible`), provider request ID if returned, audio duration, and available usage. Separate decode time, ASR-boundary wall time, and end-to-end processing time. Mark cold and warm samples and throttle or retry only within configured caps. Avoid double retries in SDK plus runner. Report p50 and p95 with sample counts, clip-time ratio, processed audio, and estimated versus observed charges where available. Keep raw inputs, outputs, credentials, and provider error bodies out of telemetry events. Read secrets from env and preflight auth, model, and format before a paid batch.
+
+## Paper, reproducibility, and completion
+
+Write `docs/papers/japanese-asr-benchmark/manuscript/main-en.md`, a bibliography, `build.sh`, and `japanese-asr-benchmark-en.pdf`. Follow the existing [OCR paper build](../papers/japanese-handwriting-ocr/build.sh) for Pandoc, citations, and XeLaTeX. Keep English prose and CJK glyph support for examples. Include abstract, related work, dataset and audit, design, metrics, results, failure analysis, limitations, and reproducibility. Include a corpus flow figure showing render yield, a paired CER figure by source and engine, and a table of important failures. Generate tables and figures from hashed, publishable CSV evidence with a script. Document configure-to-build commands, data access, credentials by name, model IDs and revisions, the exact evaluated matrix, estimands, and known departures. Archive permitted case scores, counts, and redacted example IDs in `evidence/`. For restricted audio, publish the source recipe and aggregate or release-approved evidence.
+
+Completion requires an offline end-to-end run, live smoke for both configured ASR paths and both ElevenLabs render modes, valid freeze/resume/replay, a pilot run, the prespecified final evaluation, regenerated numbers, and a checked PDF. Verify that duplicate IDs and altered hashes are rejected, locale configurations cover single/mixed/three-language scripts without code changes, stitched boundaries preserve duration accounting, a failed request remains visible in denominators, and offline scoring reproduces the published figures. Inspect the PDF for clipped tables, broken glyphs, and unresolved citations. If a planned input or provider is unavailable, record the exact gap and scope the paper to completed evidence. Label any pilot-only writeup as such.

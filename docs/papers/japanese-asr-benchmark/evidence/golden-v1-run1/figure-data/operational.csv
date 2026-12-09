@@ -1,0 +1,4 @@
+analysis,population,language_set,slice,arm,arm_b,source_type,metric,value,ci_low,ci_high,numerator,denominator,whole,stitched,n_cases,n_units,n_families,stitched_better,stitched_worse,tied,exact_fixed,exact_regressed
+rate,planned,mono-ja,all,gpt-transcribe-hint,,external,operational_strict_cer,0.03634298693923907,0.028724114896459586,0.21428571428571427,64.0,1761.0,,,10,10,4,,,,,
+rate,planned,mono-ja,all,whisper-auto,,external,operational_strict_cer,0.48097671777399204,0.03571428571428571,0.5210420841683366,847.0,1761.0,,,10,10,4,,,,,
+rate,planned,mono-ja,all,whisper-hint,,external,operational_strict_cer,0.48097671777399204,0.03571428571428571,0.5210420841683366,847.0,1761.0,,,10,10,4,,,,,

@@ -1,0 +1,4 @@
+stage,item,calls,cache_hits,characters,audio_minutes,observed_credits,estimated_usd,observed_usd
+asr,gpt-transcribe-hint,10,,,6.4732,,0.0291,
+asr,whisper-auto,14,,,9.7651,,,
+asr,whisper-hint,14,,,9.7651,,,
