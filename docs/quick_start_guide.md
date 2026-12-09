@@ -280,7 +280,8 @@ python3 infrastructure/cli/main.py add "Your sentence" -s fr -t en
 
 - LLMs work best with complete, context-rich sentences
 - Avoid very short fragments or ambiguous phrases if possible
-- Experiment with different models (e.g., GPT-4o instead of GPT-4o-mini via settings) if quality is consistently poor, but be mindful of higher costs
+- Card text is translated with GPT-6 Luna. Grammar notes and dictionary entries use it too. To try another model, set `OPENAI_TRANSLATION_MODEL`, `OPENAI_GRAMMAR_MODEL` or `OPENAI_DICTIONARY_MODEL` in `.env` (see `.env.example`); GPT-6 Sol did best in our gender study and costs about 20 times as much per card as the default
+- Japanese often does not say whether a person is a man or a woman, and the English translation may then say "he" or "she" anyway. The default model does this in about one translation in five. `TRANSLATION_GUIDANCE` in `.env` adds an instruction that removes it, but only use it with `gpt-6-sol`: with the default `gpt-6-luna` it also turns stated men and women into "they". [The study behind this](papers/japanese-translation-gender/japanese-translation-gender-en.pdf) has the numbers.
 
 ## 9. Next Steps
 

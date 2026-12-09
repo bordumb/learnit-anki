@@ -2,6 +2,7 @@
 import openai
 import json
 from typing import List, Optional
+from adapters.openai_chat import DEFAULT_MODEL, DEFAULT_REASONING_EFFORT, ChatModel
 from core.domain.interfaces import GrammarService
 from core.domain.models import GrammarNote
 import logging
@@ -14,18 +15,21 @@ class OpenAIGrammarAdapter(GrammarService):
     idioms, metaphors, or cultural phrases relevant to the specified language.
     """
 
-    def __init__(self, api_key: str, model: str = "gpt-4o-mini"):
+    def __init__(self, api_key: str, model: str = DEFAULT_MODEL,
+                 reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT):
         """
         Initializes the adapter with the OpenAI API key and model.
 
         Args:
             api_key: Your OpenAI API key.
-            model: The OpenAI model identifier (e.g., "gpt-4o-mini").
+            model: The OpenAI model identifier.
+            reasoning_effort: Sent only when set. See adapters/openai_chat.py.
         """
         if not api_key:
             raise ValueError("OpenAI API key is required.")
         self.client = openai.AsyncOpenAI(api_key=api_key)
-        self.model = model
+        self.chat = ChatModel(model, reasoning_effort)
+        self.model = self.chat.name
         logger.info(f"Using OpenAI grammar model: {self.model}")
 
     async def explain_grammar(
@@ -83,7 +87,7 @@ Do not include any text outside the JSON object.
 
         try:
             response = await self.client.chat.completions.create(
-                model=self.model,
+                **self.chat.request_fields(),
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
                 temperature=0.4 # Slightly creative but still factual

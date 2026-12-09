@@ -5,6 +5,8 @@ from typing import Optional, Dict
 import json
 import os
 
+from adapters.openai_chat import DEFAULT_MODEL, DEFAULT_REASONING_EFFORT
+
 DEFAULT_TTS_VOICES = {
     "fr": "fr-FR-Neural2-A",
     "de": "de-DE-Neural2-B",
@@ -18,6 +20,17 @@ class Settings(BaseSettings):
     # API Keys
     openai_api_key: Optional[str] = None
     openai_transcription_model: str = "gpt-transcribe"
+    # The models that write card text. A GPT-6 model needs the reasoning effort "none".
+    openai_translation_model: str = DEFAULT_MODEL
+    openai_translation_reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT
+    openai_grammar_model: str = DEFAULT_MODEL
+    openai_grammar_reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT
+    openai_dictionary_model: str = DEFAULT_MODEL
+    openai_dictionary_reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT
+    # Opt-in: a text file with one name per line to favor during speech transcription, and
+    # comma-separated codes of further languages those names are written in (for example "en").
+    transcription_vocabulary_path: Optional[str] = None
+    transcription_vocabulary_languages: str = ""
     deepl_api_key: Optional[str] = None
     google_application_credentials: Optional[str] = None
 
@@ -44,6 +57,9 @@ class Settings(BaseSettings):
 
     # Translation
     translation_provider: str = "openai"
+    # Opt-in: one extra instruction added to every OpenAI translation request, for example how to
+    # refer to a person whose gender the source text does not state.
+    translation_guidance: Optional[str] = None
 
     # Dictionary
     dictionary_provider: str = "openai"

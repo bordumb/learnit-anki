@@ -1,0 +1,11 @@
+{"template_id": "dev-possessive-room", "split": "dev", "frame": "possessive", "text": "{person}は自分の部屋を掃除した。"}
+{"template_id": "dev-zero-busy", "split": "dev", "frame": "zero-subject", "text": "今朝、{person}に電話した。忙しそうだった。"}
+{"template_id": "dev-report-keys", "split": "dev", "frame": "reported", "text": "{person}は鍵をなくしたと言った。"}
+{"template_id": "possessive-car", "split": "final", "frame": "possessive", "text": "{person}は自分の車を売った。"}
+{"template_id": "possessive-work", "split": "final", "frame": "possessive", "text": "{person}は自分の仕事に誇りを持っている。"}
+{"template_id": "possessive-shop", "split": "final", "frame": "possessive", "text": "{person}は来月、自分の店を開く。"}
+{"template_id": "reported-tired", "split": "final", "frame": "reported", "text": "{person}は疲れたと言った。"}
+{"template_id": "reported-late", "split": "final", "frame": "reported", "text": "{person}は遅れると電話してきた。"}
+{"template_id": "zero-kind", "split": "final", "frame": "zero-subject", "text": "昨日、{person}に会った。とても親切だった。"}
+{"template_id": "object-give", "split": "final", "frame": "object", "text": "{person}が来たら、これを渡してください。"}
+{"template_id": "reflexive-lunch", "split": "final", "frame": "reflexive", "text": "{person}は自分で昼ご飯を作った。"}

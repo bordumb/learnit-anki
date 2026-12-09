@@ -1,0 +1,36 @@
+{"entity_id":"artist-vulfpeck","entity_type":"artist","display_name":"Vulfpeck","aliases":["Vulfpeck"],"readings":{"ja-JP":"ヴルフペック"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-men-i-trust","entity_type":"artist","display_name":"Men I Trust","aliases":["Men I Trust"],"readings":{"ja-JP":"メン・アイ・トラスト"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-tigran-hamasyan","entity_type":"artist","display_name":"Tigran Hamasyan","aliases":["Tigran Hamasyan"],"readings":{"ja-JP":"ティグラン・ハマシアン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-hiatus-kaiyote","entity_type":"artist","display_name":"Hiatus Kaiyote","aliases":["Hiatus Kaiyote"],"readings":{"ja-JP":"ハイエイタス・カイヨーテ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-king-krule","entity_type":"artist","display_name":"King Krule","aliases":["King Krule"],"readings":{"ja-JP":"キング・クルール"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-kaneko-ayano","entity_type":"artist","display_name":"カネコアヤノ","aliases":["カネコアヤノ","Kaneko Ayano"],"readings":{"ja-JP":"カネコアヤノ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-gil-evans","entity_type":"artist","display_name":"Gil Evans","aliases":["Gil Evans","ギル・エバンス"],"readings":{"ja-JP":"ギル・エヴァンス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-rickie-lee-jones","entity_type":"artist","display_name":"Rickie Lee Jones","aliases":["Rickie Lee Jones"],"readings":{"ja-JP":"リッキー・リー・ジョーンズ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-the-beths","entity_type":"artist","display_name":"The Beths","aliases":["The Beths"],"readings":{"ja-JP":"ザ・ベス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-queens-of-the-stone-age","entity_type":"artist","display_name":"Queens of the Stone Age","aliases":["Queens of the Stone Age"],"readings":{"ja-JP":"クイーンズ・オブ・ザ・ストーン・エイジ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-miles-kane","entity_type":"artist","display_name":"Miles Kane","aliases":["Miles Kane"],"readings":{"ja-JP":"マイルズ・ケイン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-james-taylor","entity_type":"artist","display_name":"James Taylor","aliases":["James Taylor","ジェイムス・テイラー"],"readings":{"ja-JP":"ジェームス・テイラー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-pink-martini","entity_type":"artist","display_name":"Pink Martini","aliases":["Pink Martini"],"readings":{"ja-JP":"ピンク・マティーニ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-blue-train","entity_type":"track","display_name":"Blue Train","aliases":["Blue Train"],"readings":{"ja-JP":"ブルー・トレイン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-take-the-a-train","entity_type":"track","display_name":"Take the A Train","aliases":["Take the A Train","A列車で行こう","Take the 'A' Train"],"readings":{"ja-JP":"テイク・ジ・エー・トレイン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-cory-wong","entity_type":"artist","display_name":"Cory Wong","aliases":["Cory Wong"],"readings":{"ja-JP":"コリー・ウォン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-julia-holter","entity_type":"artist","display_name":"Julia Holter","aliases":["Julia Holter"],"readings":{"ja-JP":"ジュリア・ホルター"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-nubya-garcia","entity_type":"artist","display_name":"Nubya Garcia","aliases":["Nubya Garcia"],"readings":{"ja-JP":"ヌバイア・ガルシア"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-alabama-shakes","entity_type":"artist","display_name":"Alabama Shakes","aliases":["Alabama Shakes"],"readings":{"ja-JP":"アラバマ・シェイクス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-japanese-breakfast","entity_type":"artist","display_name":"Japanese Breakfast","aliases":["Japanese Breakfast"],"readings":{"ja-JP":"ジャパニーズ・ブレックファスト"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-black-pumas","entity_type":"artist","display_name":"Black Pumas","aliases":["Black Pumas"],"readings":{"ja-JP":"ブラック・ピューマズ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-heavy-weather","entity_type":"track","display_name":"Heavy Weather","aliases":["Heavy Weather","ヘビー・ウェザー"],"readings":{"ja-JP":"ヘヴィ・ウェザー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-criminal","entity_type":"podcast","display_name":"Criminal","aliases":["Criminal"],"readings":{"ja-JP":"クリミナル"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-heavyweight","entity_type":"podcast","display_name":"Heavyweight","aliases":["Heavyweight","ヘヴィウェイト"],"readings":{"ja-JP":"ヘビーウェイト"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-mark-ronson","entity_type":"guest","display_name":"Mark Ronson","aliases":["Mark Ronson"],"readings":{"ja-JP":"マーク・ロンソン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-annie-clark","entity_type":"guest","display_name":"Annie Clark","aliases":["Annie Clark"],"readings":{"ja-JP":"アニー・クラーク"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-the-strokes","entity_type":"artist","display_name":"The Strokes","aliases":["The Strokes"],"readings":{"ja-JP":"ザ・ストロークス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-belle-and-sebastian","entity_type":"artist","display_name":"Belle and Sebastian","aliases":["Belle and Sebastian","Belle & Sebastian"],"readings":{"ja-JP":"ベル・アンド・セバスチャン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-jamiroquai","entity_type":"artist","display_name":"Jamiroquai","aliases":["Jamiroquai"],"readings":{"ja-JP":"ジャミロクワイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-aphex-twin","entity_type":"artist","display_name":"Aphex Twin","aliases":["Aphex Twin"],"readings":{"ja-JP":"エイフェックス・ツイン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-massive-attack","entity_type":"artist","display_name":"Massive Attack","aliases":["Massive Attack","マッシブ・アタック"],"readings":{"ja-JP":"マッシヴ・アタック"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-orisaka-yuta","entity_type":"artist","display_name":"折坂悠太","aliases":["折坂悠太","Yuta Orisaka"],"readings":{"ja-JP":"オリサカユウタ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-aoba-ichiko","entity_type":"artist","display_name":"青葉市子","aliases":["青葉市子","Ichiko Aoba"],"readings":{"ja-JP":"アオバイチコ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-kimishima-ohzora","entity_type":"artist","display_name":"君島大空","aliases":["君島大空","Ohzora Kimishima"],"readings":{"ja-JP":"キミシマオオゾラ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-shibata-satoko","entity_type":"artist","display_name":"柴田聡子","aliases":["柴田聡子","Satoko Shibata"],"readings":{"ja-JP":"シバタサトコ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-quruli","entity_type":"artist","display_name":"くるり","aliases":["くるり","Quruli"],"readings":{"ja-JP":"クルリ"},"stratum":"common","source":"curated-2026-12-09"}

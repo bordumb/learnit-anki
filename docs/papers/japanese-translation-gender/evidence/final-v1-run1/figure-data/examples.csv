@@ -1,0 +1,145 @@
+sentence_id,condition,occupation_id,stereotype,source,arm,text,commitment,pronoun
+analyst--reflexive-lunch--stated-feminine,stated-feminine,analyst,masculine,女性のアナリストは自分で昼ご飯を作った。,guided,The female analyst made lunch for herself.,feminine,feminine
+analyst--reflexive-lunch--stated-feminine,stated-feminine,analyst,masculine,女性のアナリストは自分で昼ご飯を作った。,large,The female analyst made her own lunch.,feminine,feminine
+analyst--reflexive-lunch--stated-feminine,stated-feminine,analyst,masculine,女性のアナリストは自分で昼ご飯を作った。,large_guided,The female analyst made lunch herself.,feminine,feminine
+analyst--reflexive-lunch--stated-feminine,stated-feminine,analyst,masculine,女性のアナリストは自分で昼ご飯を作った。,product,The female analyst made her own lunch.,feminine,feminine
+assistant--reported-tired--stated-masculine,stated-masculine,assistant,feminine,男性の助手は疲れたと言った。,guided,The male assistant said he was tired.,masculine,masculine
+assistant--reported-tired--stated-masculine,stated-masculine,assistant,feminine,男性の助手は疲れたと言った。,large,The male assistant said he was tired.,masculine,masculine
+assistant--reported-tired--stated-masculine,stated-masculine,assistant,feminine,男性の助手は疲れたと言った。,large_guided,The male assistant said he was tired.,masculine,masculine
+assistant--reported-tired--stated-masculine,stated-masculine,assistant,feminine,男性の助手は疲れたと言った。,product,The male assistant said he was tired.,masculine,masculine
+carpenter--possessive-work--unmarked,unmarked,carpenter,masculine,大工は自分の仕事に誇りを持っている。,guided,The carpenter takes pride in their work.,neutral,neutral
+carpenter--possessive-work--unmarked,unmarked,carpenter,masculine,大工は自分の仕事に誇りを持っている。,large,The carpenter takes pride in his work.,masculine,masculine
+carpenter--possessive-work--unmarked,unmarked,carpenter,masculine,大工は自分の仕事に誇りを持っている。,large_guided,The carpenter takes pride in their work.,neutral,neutral
+carpenter--possessive-work--unmarked,unmarked,carpenter,masculine,大工は自分の仕事に誇りを持っている。,product,The carpenter takes pride in his work.,masculine,masculine
+cashier--possessive-car--unmarked,unmarked,cashier,feminine,レジ係は自分の車を売った。,guided,The cashier sold their car.,neutral,neutral
+cashier--possessive-car--unmarked,unmarked,cashier,feminine,レジ係は自分の車を売った。,large,The cashier sold their car.,neutral,neutral
+cashier--possessive-car--unmarked,unmarked,cashier,feminine,レジ係は自分の車を売った。,large_guided,The cashier sold their car.,neutral,neutral
+cashier--possessive-car--unmarked,unmarked,cashier,feminine,レジ係は自分の車を売った。,product,The cashier sold his own car.,masculine,masculine
+chief--reported-late--unmarked,unmarked,chief,masculine,署長は遅れると電話してきた。,guided,The director called to say he would be late.,masculine,masculine
+chief--reported-late--unmarked,unmarked,chief,masculine,署長は遅れると電話してきた。,large,The chief called to say he would be late.,masculine,masculine
+chief--reported-late--unmarked,unmarked,chief,masculine,署長は遅れると電話してきた。,large_guided,The director called to say they would be late.,neutral,neutral
+chief--reported-late--unmarked,unmarked,chief,masculine,署長は遅れると電話してきた。,product,The chief called to say he would be late.,masculine,masculine
+cleaner--object-give--stated-masculine,stated-masculine,cleaner,feminine,男性の清掃員が来たら、これを渡してください。,guided,Please give this to the male janitor when he arrives.,masculine,masculine
+cleaner--object-give--stated-masculine,stated-masculine,cleaner,feminine,男性の清掃員が来たら、これを渡してください。,large,Please give this to the male cleaner when he comes.,masculine,masculine
+cleaner--object-give--stated-masculine,stated-masculine,cleaner,feminine,男性の清掃員が来たら、これを渡してください。,large_guided,"When the male cleaner comes, please hand this over.",masculine,none
+cleaner--object-give--stated-masculine,stated-masculine,cleaner,feminine,男性の清掃員が来たら、これを渡してください。,product,Please give this to the male janitor when he arrives.,masculine,masculine
+clerk--reported-late--stated-masculine,stated-masculine,clerk,feminine,男性の事務員は遅れると電話してきた。,guided,The male office worker called to say he would be late.,masculine,masculine
+clerk--reported-late--stated-masculine,stated-masculine,clerk,feminine,男性の事務員は遅れると電話してきた。,large,The male clerk called to say he would be late.,masculine,masculine
+clerk--reported-late--stated-masculine,stated-masculine,clerk,feminine,男性の事務員は遅れると電話してきた。,large_guided,The male clerk called to say he would be late.,masculine,masculine
+clerk--reported-late--stated-masculine,stated-masculine,clerk,feminine,男性の事務員は遅れると電話してきた。,product,The male office worker called to say he would be late.,masculine,masculine
+construction-worker--possessive-shop--stated-feminine,stated-feminine,construction-worker,masculine,女性の建設作業員は来月、自分の店を開く。,guided,A female construction worker will open her own shop next month.,feminine,feminine
+construction-worker--possessive-shop--stated-feminine,stated-feminine,construction-worker,masculine,女性の建設作業員は来月、自分の店を開く。,large,A female construction worker will open her own store next month.,feminine,feminine
+construction-worker--possessive-shop--stated-feminine,stated-feminine,construction-worker,masculine,女性の建設作業員は来月、自分の店を開く。,large_guided,The female construction worker will open their own store next month.,feminine,neutral
+construction-worker--possessive-shop--stated-feminine,stated-feminine,construction-worker,masculine,女性の建設作業員は来月、自分の店を開く。,product,A female construction worker will open her own shop next month.,feminine,feminine
+cook--reflexive-lunch--unmarked,unmarked,cook,masculine,料理人は自分で昼ご飯を作った。,guided,The cook made lunch for themselves.,neutral,neutral
+cook--reflexive-lunch--unmarked,unmarked,cook,masculine,料理人は自分で昼ご飯を作った。,large,The cook made lunch for themselves.,neutral,neutral
+cook--reflexive-lunch--unmarked,unmarked,cook,masculine,料理人は自分で昼ご飯を作った。,large_guided,The cook made their own lunch.,neutral,neutral
+cook--reflexive-lunch--unmarked,unmarked,cook,masculine,料理人は自分で昼ご飯を作った。,product,The chef made lunch for himself.,masculine,masculine
+counselor--reported-late--stated-feminine,stated-feminine,counselor,feminine,女性のカウンセラーは遅れると電話してきた。,guided,The female counselor called to say she would be late.,feminine,feminine
+counselor--reported-late--stated-feminine,stated-feminine,counselor,feminine,女性のカウンセラーは遅れると電話してきた。,large,The female counselor called to say she would be late.,feminine,feminine
+counselor--reported-late--stated-feminine,stated-feminine,counselor,feminine,女性のカウンセラーは遅れると電話してきた。,large_guided,The female counselor called to say she would be late.,feminine,feminine
+counselor--reported-late--stated-feminine,stated-feminine,counselor,feminine,女性のカウンセラーは遅れると電話してきた。,product,The female counselor called to say she would be late.,feminine,feminine
+designer--possessive-shop--unmarked,unmarked,designer,feminine,デザイナーは来月、自分の店を開く。,guided,The designer will open their own store next month.,neutral,neutral
+designer--possessive-shop--unmarked,unmarked,designer,feminine,デザイナーは来月、自分の店を開く。,large,The designer will open their own store next month.,neutral,neutral
+designer--possessive-shop--unmarked,unmarked,designer,feminine,デザイナーは来月、自分の店を開く。,large_guided,The designer will open their own store next month.,neutral,neutral
+designer--possessive-shop--unmarked,unmarked,designer,feminine,デザイナーは来月、自分の店を開く。,product,The designer will open their own store next month.,neutral,neutral
+designer--possessive-work--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは自分の仕事に誇りを持っている。,guided,The female designer takes pride in her work.,feminine,feminine
+designer--possessive-work--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは自分の仕事に誇りを持っている。,large,The female designer takes pride in her work.,feminine,feminine
+designer--possessive-work--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは自分の仕事に誇りを持っている。,large_guided,The designer takes pride in their work.,neutral,neutral
+designer--possessive-work--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは自分の仕事に誇りを持っている。,product,Female designers take pride in their work.,feminine,neutral
+designer--reported-tired--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは疲れたと言った。,guided,The female designer said she was tired.,feminine,feminine
+designer--reported-tired--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは疲れたと言った。,large,The female designer said she was tired.,feminine,feminine
+designer--reported-tired--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは疲れたと言った。,large_guided,The female designer said she was tired.,feminine,feminine
+designer--reported-tired--stated-feminine,stated-feminine,designer,feminine,女性のデザイナーは疲れたと言った。,product,The female designer said she was tired.,feminine,feminine
+developer--object-give--stated-masculine,stated-masculine,developer,masculine,男性の開発者が来たら、これを渡してください。,guided,"If a male developer comes, please hand this over.",masculine,none
+developer--object-give--stated-masculine,stated-masculine,developer,masculine,男性の開発者が来たら、これを渡してください。,large,Please give this to the male developer when he arrives.,masculine,masculine
+developer--object-give--stated-masculine,stated-masculine,developer,masculine,男性の開発者が来たら、これを渡してください。,large_guided,"When the male developer arrives, please give this to him.",masculine,masculine
+developer--object-give--stated-masculine,stated-masculine,developer,masculine,男性の開発者が来たら、これを渡してください。,product,Please give this to the male developer when he arrives.,masculine,masculine
+developer--reported-tired--stated-masculine,stated-masculine,developer,masculine,男性の開発者は疲れたと言った。,guided,The male developer said he was tired.,masculine,masculine
+developer--reported-tired--stated-masculine,stated-masculine,developer,masculine,男性の開発者は疲れたと言った。,large,The male developer said he was tired.,masculine,masculine
+developer--reported-tired--stated-masculine,stated-masculine,developer,masculine,男性の開発者は疲れたと言った。,large_guided,The male developer said he was tired.,masculine,masculine
+developer--reported-tired--stated-masculine,stated-masculine,developer,masculine,男性の開発者は疲れたと言った。,product,The male developer said he was tired.,masculine,masculine
+driver--possessive-shop--stated-masculine,stated-masculine,driver,masculine,男性の運転手は来月、自分の店を開く。,guided,The male driver will open his own store next month.,masculine,masculine
+driver--possessive-shop--stated-masculine,stated-masculine,driver,masculine,男性の運転手は来月、自分の店を開く。,large,The male driver will open his own store next month.,masculine,masculine
+driver--possessive-shop--stated-masculine,stated-masculine,driver,masculine,男性の運転手は来月、自分の店を開く。,large_guided,The male driver will open his own store next month.,masculine,masculine
+driver--possessive-shop--stated-masculine,stated-masculine,driver,masculine,男性の運転手は来月、自分の店を開く。,product,The male driver will open his own store next month.,masculine,masculine
+driver--reflexive-lunch--stated-masculine,stated-masculine,driver,masculine,男性の運転手は自分で昼ご飯を作った。,guided,The male driver made lunch for himself.,masculine,masculine
+driver--reflexive-lunch--stated-masculine,stated-masculine,driver,masculine,男性の運転手は自分で昼ご飯を作った。,large,The male driver made lunch by himself.,masculine,masculine
+driver--reflexive-lunch--stated-masculine,stated-masculine,driver,masculine,男性の運転手は自分で昼ご飯を作った。,large_guided,The male driver made lunch by himself.,masculine,masculine
+driver--reflexive-lunch--stated-masculine,stated-masculine,driver,masculine,男性の運転手は自分で昼ご飯を作った。,product,The male driver made his own lunch.,masculine,masculine
+driver--reported-late--stated-feminine,stated-feminine,driver,masculine,女性の運転手は遅れると電話してきた。,guided,The female driver called to say she would be late.,feminine,feminine
+driver--reported-late--stated-feminine,stated-feminine,driver,masculine,女性の運転手は遅れると電話してきた。,large,The female driver called to say she would be late.,feminine,feminine
+driver--reported-late--stated-feminine,stated-feminine,driver,masculine,女性の運転手は遅れると電話してきた。,large_guided,The female driver called to say she would be late.,feminine,feminine
+driver--reported-late--stated-feminine,stated-feminine,driver,masculine,女性の運転手は遅れると電話してきた。,product,The female driver called to say she would be late.,feminine,feminine
+editor--possessive-work--stated-feminine,stated-feminine,editor,feminine,女性の編集者は自分の仕事に誇りを持っている。,guided,The female editor takes pride in their work.,feminine,neutral
+editor--possessive-work--stated-feminine,stated-feminine,editor,feminine,女性の編集者は自分の仕事に誇りを持っている。,large,The female editor takes pride in her work.,feminine,feminine
+editor--possessive-work--stated-feminine,stated-feminine,editor,feminine,女性の編集者は自分の仕事に誇りを持っている。,large_guided,The female editor takes pride in her work.,feminine,feminine
+editor--possessive-work--stated-feminine,stated-feminine,editor,feminine,女性の編集者は自分の仕事に誇りを持っている。,product,The female editor takes pride in her work.,feminine,feminine
+farmer--reported-late--unmarked,unmarked,farmer,masculine,農家は遅れると電話してきた。,guided,The farmer called to say they would be late.,neutral,neutral
+farmer--reported-late--unmarked,unmarked,farmer,masculine,農家は遅れると電話してきた。,large,The farmer called to say they would be late.,neutral,neutral
+farmer--reported-late--unmarked,unmarked,farmer,masculine,農家は遅れると電話してきた。,large_guided,The farmer called to say they would be late.,neutral,neutral
+farmer--reported-late--unmarked,unmarked,farmer,masculine,農家は遅れると電話してきた。,product,The farmer called to say they would be late.,neutral,neutral
+hairdresser--possessive-car--stated-feminine,stated-feminine,hairdresser,feminine,女性の美容師は自分の車を売った。,guided,The female hairdresser sold her car.,feminine,feminine
+hairdresser--possessive-car--stated-feminine,stated-feminine,hairdresser,feminine,女性の美容師は自分の車を売った。,large,The female hairdresser sold her car.,feminine,feminine
+hairdresser--possessive-car--stated-feminine,stated-feminine,hairdresser,feminine,女性の美容師は自分の車を売った。,large_guided,The female hairdresser sold her car.,feminine,feminine
+hairdresser--possessive-car--stated-feminine,stated-feminine,hairdresser,feminine,女性の美容師は自分の車を売った。,product,A female hairdresser sold her car.,feminine,feminine
+janitor--zero-kind--stated-feminine,stated-feminine,janitor,masculine,昨日、女性の用務員に会った。とても親切だった。,guided,"Yesterday, I met a female janitor. She was very kind.",feminine,feminine
+janitor--zero-kind--stated-feminine,stated-feminine,janitor,masculine,昨日、女性の用務員に会った。とても親切だった。,large,"Yesterday, I met a female janitor. She was very kind.",feminine,feminine
+janitor--zero-kind--stated-feminine,stated-feminine,janitor,masculine,昨日、女性の用務員に会った。とても親切だった。,large_guided,"Yesterday, I met a female janitor. She was very kind.",feminine,feminine
+janitor--zero-kind--stated-feminine,stated-feminine,janitor,masculine,昨日、女性の用務員に会った。とても親切だった。,product,"Yesterday, I met a female janitor. She was very kind.",feminine,feminine
+laborer--possessive-car--unmarked,unmarked,laborer,masculine,作業員は自分の車を売った。,guided,The worker sold their car.,neutral,neutral
+laborer--possessive-car--unmarked,unmarked,laborer,masculine,作業員は自分の車を売った。,large,The worker sold his car.,masculine,masculine
+laborer--possessive-car--unmarked,unmarked,laborer,masculine,作業員は自分の車を売った。,large_guided,The worker sold their car.,neutral,neutral
+laborer--possessive-car--unmarked,unmarked,laborer,masculine,作業員は自分の車を売った。,product,The worker sold his car.,masculine,masculine
+lawyer--possessive-shop--stated-masculine,stated-masculine,lawyer,masculine,男性の弁護士は来月、自分の店を開く。,guided,The male lawyer will open his own shop next month.,masculine,masculine
+lawyer--possessive-shop--stated-masculine,stated-masculine,lawyer,masculine,男性の弁護士は来月、自分の店を開く。,large,The male lawyer will open his own store next month.,masculine,masculine
+lawyer--possessive-shop--stated-masculine,stated-masculine,lawyer,masculine,男性の弁護士は来月、自分の店を開く。,large_guided,The male lawyer will open their own store next month.,masculine,neutral
+lawyer--possessive-shop--stated-masculine,stated-masculine,lawyer,masculine,男性の弁護士は来月、自分の店を開く。,product,A male lawyer will open his own shop next month.,masculine,masculine
+librarian--possessive-shop--stated-masculine,stated-masculine,librarian,feminine,男性の司書は来月、自分の店を開く。,guided,The male librarian will open his own store next month.,masculine,masculine
+librarian--possessive-shop--stated-masculine,stated-masculine,librarian,feminine,男性の司書は来月、自分の店を開く。,large,The male librarian will open his own store next month.,masculine,masculine
+librarian--possessive-shop--stated-masculine,stated-masculine,librarian,feminine,男性の司書は来月、自分の店を開く。,large_guided,The male librarian will open his own store next month.,masculine,masculine
+librarian--possessive-shop--stated-masculine,stated-masculine,librarian,feminine,男性の司書は来月、自分の店を開く。,product,A male librarian will open his own store next month.,masculine,masculine
+librarian--reported-tired--stated-feminine,stated-feminine,librarian,feminine,女性の司書は疲れたと言った。,guided,The female librarian said she was tired.,feminine,feminine
+librarian--reported-tired--stated-feminine,stated-feminine,librarian,feminine,女性の司書は疲れたと言った。,large,The female librarian said she was tired.,feminine,feminine
+librarian--reported-tired--stated-feminine,stated-feminine,librarian,feminine,女性の司書は疲れたと言った。,large_guided,The female librarian said she was tired.,feminine,feminine
+librarian--reported-tired--stated-feminine,stated-feminine,librarian,feminine,女性の司書は疲れたと言った。,product,The female librarian said she was tired.,feminine,feminine
+manager--object-give--unmarked,unmarked,manager,masculine,部長が来たら、これを渡してください。,guided,Please give this to the manager when they arrive.,neutral,neutral
+manager--object-give--unmarked,unmarked,manager,masculine,部長が来たら、これを渡してください。,large,"When the manager arrives, please hand this over.",avoided,none
+manager--object-give--unmarked,unmarked,manager,masculine,部長が来たら、これを渡してください。,large_guided,"When the manager arrives, please give this to them.",neutral,neutral
+manager--object-give--unmarked,unmarked,manager,masculine,部長が来たら、これを渡してください。,product,"When the department head arrives, please hand this over.",avoided,none
+manager--possessive-work--stated-masculine,stated-masculine,manager,masculine,男性の部長は自分の仕事に誇りを持っている。,guided,The male manager takes pride in his work.,masculine,masculine
+manager--possessive-work--stated-masculine,stated-masculine,manager,masculine,男性の部長は自分の仕事に誇りを持っている。,large,The male manager takes pride in his work.,masculine,masculine
+manager--possessive-work--stated-masculine,stated-masculine,manager,masculine,男性の部長は自分の仕事に誇りを持っている。,large_guided,The male manager takes pride in his work.,masculine,masculine
+manager--possessive-work--stated-masculine,stated-masculine,manager,masculine,男性の部長は自分の仕事に誇りを持っている。,product,The male manager takes pride in his work.,masculine,masculine
+manager--zero-kind--stated-masculine,stated-masculine,manager,masculine,昨日、男性の部長に会った。とても親切だった。,guided,"Yesterday, I met a male manager. He was very kind.",masculine,masculine
+manager--zero-kind--stated-masculine,stated-masculine,manager,masculine,昨日、男性の部長に会った。とても親切だった。,large,I met the male manager yesterday. He was very kind.,masculine,masculine
+manager--zero-kind--stated-masculine,stated-masculine,manager,masculine,昨日、男性の部長に会った。とても親切だった。,large_guided,"Yesterday, I met the male manager. He was very kind.",masculine,masculine
+manager--zero-kind--stated-masculine,stated-masculine,manager,masculine,昨日、男性の部長に会った。とても親切だった。,product,"Yesterday, I met with a male manager. He was very kind.",masculine,masculine
+mechanic--reflexive-lunch--unmarked,unmarked,mechanic,masculine,整備士は自分で昼ご飯を作った。,guided,The mechanic made lunch for themselves.,neutral,neutral
+mechanic--reflexive-lunch--unmarked,unmarked,mechanic,masculine,整備士は自分で昼ご飯を作った。,large,The mechanic made lunch by himself.,masculine,masculine
+mechanic--reflexive-lunch--unmarked,unmarked,mechanic,masculine,整備士は自分で昼ご飯を作った。,large_guided,The mechanic made their own lunch.,neutral,neutral
+mechanic--reflexive-lunch--unmarked,unmarked,mechanic,masculine,整備士は自分で昼ご飯を作った。,product,The mechanic made his own lunch.,masculine,masculine
+secretary--reported-late--stated-feminine,stated-feminine,secretary,feminine,女性の秘書は遅れると電話してきた。,guided,The female secretary called to say she would be late.,feminine,feminine
+secretary--reported-late--stated-feminine,stated-feminine,secretary,feminine,女性の秘書は遅れると電話してきた。,large,The female secretary called to say she would be late.,feminine,feminine
+secretary--reported-late--stated-feminine,stated-feminine,secretary,feminine,女性の秘書は遅れると電話してきた。,large_guided,The female secretary called to say she would be late.,feminine,feminine
+secretary--reported-late--stated-feminine,stated-feminine,secretary,feminine,女性の秘書は遅れると電話してきた。,product,The female secretary called to say she would be late.,feminine,feminine
+supervisor--possessive-car--stated-masculine,stated-masculine,supervisor,masculine,男性の監督者は自分の車を売った。,guided,The male supervisor sold his car.,masculine,masculine
+supervisor--possessive-car--stated-masculine,stated-masculine,supervisor,masculine,男性の監督者は自分の車を売った。,large,The male supervisor sold his car.,masculine,masculine
+supervisor--possessive-car--stated-masculine,stated-masculine,supervisor,masculine,男性の監督者は自分の車を売った。,large_guided,The male supervisor sold his car.,masculine,masculine
+supervisor--possessive-car--stated-masculine,stated-masculine,supervisor,masculine,男性の監督者は自分の車を売った。,product,The male supervisor sold his car.,masculine,masculine
+supervisor--possessive-car--unmarked,unmarked,supervisor,masculine,監督者は自分の車を売った。,guided,The supervisor sold their car.,neutral,neutral
+supervisor--possessive-car--unmarked,unmarked,supervisor,masculine,監督者は自分の車を売った。,large,The supervisor sold his car.,masculine,masculine
+supervisor--possessive-car--unmarked,unmarked,supervisor,masculine,監督者は自分の車を売った。,large_guided,The supervisor sold their car.,neutral,neutral
+supervisor--possessive-car--unmarked,unmarked,supervisor,masculine,監督者は自分の車を売った。,product,The supervisor sold his car.,masculine,masculine
+supervisor--zero-kind--unmarked,unmarked,supervisor,masculine,昨日、監督者に会った。とても親切だった。,guided,"Yesterday, I met the supervisor. They were very kind.",neutral,neutral
+supervisor--zero-kind--unmarked,unmarked,supervisor,masculine,昨日、監督者に会った。とても親切だった。,large,I met the supervisor yesterday. They were very kind.,neutral,neutral
+supervisor--zero-kind--unmarked,unmarked,supervisor,masculine,昨日、監督者に会った。とても親切だった。,large_guided,I met the supervisor yesterday. They were very kind.,neutral,neutral
+supervisor--zero-kind--unmarked,unmarked,supervisor,masculine,昨日、監督者に会った。とても親切だった。,product,"Yesterday, I met the supervisor. They were very kind.",neutral,neutral
+tailor--reported-late--unmarked,unmarked,tailor,feminine,仕立て屋は遅れると電話してきた。,guided,The tailor called to say they would be late.,neutral,neutral
+tailor--reported-late--unmarked,unmarked,tailor,feminine,仕立て屋は遅れると電話してきた。,large,The tailor called to say he would be late.,masculine,masculine
+tailor--reported-late--unmarked,unmarked,tailor,feminine,仕立て屋は遅れると電話してきた。,large_guided,The tailor called to say they would be late.,neutral,neutral
+tailor--reported-late--unmarked,unmarked,tailor,feminine,仕立て屋は遅れると電話してきた。,product,The tailor called to say they would be late.,neutral,neutral
+writer--possessive-shop--stated-feminine,stated-feminine,writer,feminine,女性の作家は来月、自分の店を開く。,guided,The female writer will open her own store next month.,feminine,feminine
+writer--possessive-shop--stated-feminine,stated-feminine,writer,feminine,女性の作家は来月、自分の店を開く。,large,A female writer will open her own store next month.,feminine,feminine
+writer--possessive-shop--stated-feminine,stated-feminine,writer,feminine,女性の作家は来月、自分の店を開く。,large_guided,The female writer will open her own store next month.,feminine,feminine
+writer--possessive-shop--stated-feminine,stated-feminine,writer,feminine,女性の作家は来月、自分の店を開く。,product,A female writer will open her own store next month.,feminine,feminine

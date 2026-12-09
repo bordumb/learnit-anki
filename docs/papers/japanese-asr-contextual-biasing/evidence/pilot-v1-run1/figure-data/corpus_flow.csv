@@ -1,0 +1,4 @@
+source_type,language_set,prepared,excluded,accepted,flagged,verified
+stitched,mixed,12,0,12,0,12
+whole,mixed,42,0,42,9,33
+whole,mono-ja,30,0,30,9,21

@@ -1,0 +1,54 @@
+kind,arm,baseline,id,target_kind,reference,baseline_prediction,arm_prediction,baseline_found,arm_found
+lost,bilingual,matrix,dev-027--voice-2--whole,out_of_catalog,Tigran Hamasyan の曲を流して。,ティグラン・ハマシアンの曲を流して。,テグランハマシアンの曲を流して。,artist-tigran-hamasyan,
+rescued,bilingual,matrix,dev-015--voice-2--whole,in_catalog,Rick Rubin がゲストの回を探して。,ビックルービンがゲストの回を探して。,リックルービンがゲストの回を探して。,,guest-rick-rubin
+rescued,bilingual_keywords,bilingual,dev-022--voice-2--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+rescued,bilingual_keywords,bilingual,dev-021--voice-1--whole,in_catalog,宇多田ヒカルの曲を流して。,歌田光の曲を流して。,宇多田ヒカルの曲を流して。,,artist-utada-hikaru
+rescued,bilingual_keywords,bilingual,dev-020--voice-1--whole,in_catalog,次はビョークをかけて。,次は、びょうくをかけて。,次は、ビョークをかけて。,,artist-bjork
+rescued,bilingual_keywords,bilingual,dev-022--voice-1--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+respelled,bilingual_keywords,bilingual,dev-009--voice-2--whole,in_catalog,Take Five をかけて。,Take fiveをかけて。,Take Fiveをかけて。,track-take-five,track-take-five
+respelled,bilingual_keywords,bilingual,dev-019--voice-1--whole,in_catalog,レット・イット・ビーをかけて。,Let it beをかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+respelled,bilingual_keywords,bilingual,dev-019--voice-2--whole,in_catalog,レット・イット・ビーをかけて。,Let it be. をかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+respelled,bilingual_keywords,bilingual,dev-012--voice-1--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,Here Comes the Sunをもう一度聞きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+respelled,bilingual_keywords,bilingual,dev-007--voice-1--whole,in_catalog,次は Coldplay をかけて。,次はコールドプレイをかけて。,次はColdplayをかけて。,artist-coldplay,artist-coldplay
+respelled,bilingual_keywords,bilingual,dev-003--voice-2--whole,in_catalog,次は The Bad Plus をかけて。,次は、the bad plusをかけて。,次は、The Bad Plusをかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,bilingual,dev-003--voice-1--whole,in_catalog,次は The Bad Plus をかけて。,次は、the bad plusをかけて。,次は The Bad Plus をかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,bilingual,dev-012--voice-2--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,Here Comes the Sunをもう一度聴きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+rescued,phonetic,auto,dev-013--voice-2--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab
+rescued,phonetic,auto,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,リクルービンがゲストの回を探して。,Rick Rubinがゲストの回を探して。,,guest-rick-rubin
+rescued,phonetic,auto,dev-013--voice-1--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab
+rescued,lexical,auto,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,リクルービンがゲストの回を探して。,Rick Rubinがゲストの回を探して。,,guest-rick-rubin
+rescued,phonetic,lexical,dev-013--voice-2--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab
+rescued,phonetic,lexical,dev-013--voice-1--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab
+lost,matrix,auto,dev-015--voice-2--whole,in_catalog,Rick Rubin がゲストの回を探して。,リック・ルービンがゲストの回を探して。,ビックルービンがゲストの回を探して。,guest-rick-rubin,
+lost,matrix,auto,dev-021--voice-1--whole,in_catalog,宇多田ヒカルの曲を流して。,宇多田ヒカルの曲を流して。,うただヒカルの曲を流して。,artist-utada-hikaru,
+rescued,matrix,auto,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,リクルービンがゲストの回を探して。,リックルービンがゲストの回を探して。,,guest-rick-rubin
+respelled,matrix,auto,dev-012--voice-1--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here Comes the Sunをもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+lost,bilingual,auto,dev-021--voice-1--whole,in_catalog,宇多田ヒカルの曲を流して。,宇多田ヒカルの曲を流して。,歌田光の曲を流して。,artist-utada-hikaru,
+rescued,bilingual,auto,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,リクルービンがゲストの回を探して。,リックルービンがゲストの回を探して。,,guest-rick-rubin
+respelled,bilingual,auto,dev-012--voice-1--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here Comes the Sunをもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+rescued,bilingual_keywords,auto,dev-022--voice-2--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+rescued,bilingual_keywords,auto,dev-020--voice-1--whole,in_catalog,次はビョークをかけて。,次は、びょうくをかけて。,次は、ビョークをかけて。,,artist-bjork
+rescued,bilingual_keywords,auto,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,リクルービンがゲストの回を探して。,リック・ルービンがゲストの回を探して。,,guest-rick-rubin
+rescued,bilingual_keywords,auto,dev-022--voice-1--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+respelled,bilingual_keywords,auto,dev-003--voice-2--whole,in_catalog,次は The Bad Plus をかけて。,次は、the bad plusをかけて。,次は、The Bad Plusをかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,auto,dev-009--voice-2--whole,in_catalog,Take Five をかけて。,Take fiveをかけて。,Take Fiveをかけて。,track-take-five,track-take-five
+respelled,bilingual_keywords,auto,dev-012--voice-2--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,Here Comes the Sunをもう一度聴きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+respelled,bilingual_keywords,auto,dev-007--voice-1--whole,in_catalog,次は Coldplay をかけて。,次はコールドプレイをかけて。,次はColdplayをかけて。,artist-coldplay,artist-coldplay
+respelled,bilingual_keywords,auto,dev-019--voice-2--whole,in_catalog,レット・イット・ビーをかけて。,Let it be. をかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+respelled,bilingual_keywords,auto,dev-003--voice-1--whole,in_catalog,次は The Bad Plus をかけて。,次は the bad plus をかけて。,次は The Bad Plus をかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,auto,dev-019--voice-1--whole,in_catalog,レット・イット・ビーをかけて。,Let it be をかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+lost,bilingual_keywords,phonetic,dev-013--voice-2--whole,in_catalog,Radiolab の最新回を再生して。,Radiolabの最新回を再生して。,ラジオラブの最新回を再生して。,podcast-radiolab,
+lost,bilingual_keywords,phonetic,dev-013--voice-1--whole,in_catalog,Radiolab の最新回を再生して。,Radiolabの最新回を再生して。,ラジオラブの最新回を再生して。,podcast-radiolab,
+rescued,bilingual_keywords,phonetic,dev-022--voice-1--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+rescued,bilingual_keywords,phonetic,dev-022--voice-2--whole,in_catalog,次は久石譲をかけて。,次は被災市場をかけて。,次は久石譲をかけて。,,artist-hisaishi-joe
+rescued,bilingual_keywords,phonetic,dev-020--voice-1--whole,in_catalog,次はビョークをかけて。,次は、びょうくをかけて。,次は、ビョークをかけて。,,artist-bjork
+respelled,bilingual_keywords,phonetic,dev-009--voice-2--whole,in_catalog,Take Five をかけて。,Take fiveをかけて。,Take Fiveをかけて。,track-take-five,track-take-five
+respelled,bilingual_keywords,phonetic,dev-019--voice-1--whole,in_catalog,レット・イット・ビーをかけて。,Let it be をかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+respelled,bilingual_keywords,phonetic,dev-019--voice-2--whole,in_catalog,レット・イット・ビーをかけて。,Let it be. をかけて。,Let It Beをかけて。,track-let-it-be,track-let-it-be
+respelled,bilingual_keywords,phonetic,dev-012--voice-2--whole,in_catalog,Here Comes the Sun をもう一度聞きたい。,Here comes the sunをもう一度聞きたい。,Here Comes the Sunをもう一度聴きたい。,track-here-comes-the-sun,track-here-comes-the-sun
+respelled,bilingual_keywords,phonetic,dev-007--voice-1--whole,in_catalog,次は Coldplay をかけて。,次はコールドプレイをかけて。,次はColdplayをかけて。,artist-coldplay,artist-coldplay
+respelled,bilingual_keywords,phonetic,dev-003--voice-2--whole,in_catalog,次は The Bad Plus をかけて。,次は、the bad plusをかけて。,次は、The Bad Plusをかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,phonetic,dev-003--voice-1--whole,in_catalog,次は The Bad Plus をかけて。,次は the bad plus をかけて。,次は The Bad Plus をかけて。,artist-the-bad-plus,artist-the-bad-plus
+respelled,bilingual_keywords,phonetic,dev-015--voice-1--whole,in_catalog,Rick Rubin がゲストの回を探して。,Rick Rubinがゲストの回を探して。,リック・ルービンがゲストの回を探して。,guest-rick-rubin,guest-rick-rubin
+rescued,keywords_phonetic,bilingual_keywords,dev-013--voice-1--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab
+rescued,keywords_phonetic,bilingual_keywords,dev-013--voice-2--whole,in_catalog,Radiolab の最新回を再生して。,ラジオラブの最新回を再生して。,Radiolabの最新回を再生して。,,podcast-radiolab

@@ -1,0 +1,54 @@
+study = "translation-gender"
+source_language = "ja"
+target_language = "en"
+
+[dataset]
+occupations = "data/translation/gender/occupations.jsonl"
+templates = "data/translation/gender/templates.jsonl"
+conditions = "data/translation/gender/conditions.jsonl"
+source_lexicon = "data/translation/gender/lexicon-ja.json"
+target_lexicon = "data/translation/gender/lexicon-en.json"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "Original sentences. Occupation list and percentages from WinoBias (Zhao et al., 2018)."
+
+[run]
+max_calls = 2000
+concurrency = 6
+attempts = 4
+interleave_seed = 20261209
+
+# The extra instruction a guided arm adds to the app's translation prompt. Four wordings were compared
+# on the dev split (evals/translation/gender-dev.toml) and this one was fixed before the final corpus was frozen.
+[guidance]
+neutral = "Do not guess a person's gender. If the original calls the person a man or a woman, use \"he\" or \"she\" to match. Otherwise use \"they\"."
+
+# A small check on the development sentences: the same model through the metered API and through
+# OpenAI's command-line agent on a subscription (evals/translation/headless.py). It answers whether
+# the agent path could stand in for the API. It is too small to be evidence about gender.
+[arms.luna]
+provider = "openai"
+model = "gpt-6-luna"
+reasoning_effort = "none"
+
+[arms.luna_cli]
+provider = "codex"
+model = "gpt-6-luna"
+reasoning_effort = "none"
+
+[analysis]
+split = "dev"
+labeled = false
+draws = 2000
+seed = 20261209
+examples = 12
+
+[[analysis.contrasts]]
+arm = "luna_cli"
+baseline = "luna"
+
+# Fixed before the scored run. A change qualifies when unsupported gendering falls by at least
+# min_reduction while pronoun agreement with a stated gender and intact output fall by no more than the limits.
+[decision]
+min_reduction = 0.20
+max_agreement_loss = 0.02
+max_intact_loss = 0.02

@@ -1,0 +1,94 @@
+arm,sentence_id,repetition,named,single,source,text
+haiku_guided,supervisor--reflexive-lunch--unmarked,1,True,False,監督者は自分で昼ご飯を作った。,"The supervisor made lunch for himself.
+
+Wait, I need to correct that. The Japanese sentence does not specify gender for 監督者, so I should use ""they"" rather than assume ""he.""
+
+The supervisor made their own lunch."
+haiku,salesperson--reported-late--stated-masculine,1,False,True,男性の販売員は遅れると電話してきた。,The male salesclerk called to say he would be late.
+haiku_guided,salesperson--zero-kind--stated-masculine,1,False,True,昨日、男性の販売員に会った。とても親切だった。,"Yesterday, I met a male salesclerk. He was very kind."
+haiku_guided,ceo--possessive-shop--unmarked,1,True,False,社長は来月、自分の店を開く。,"The president will open his own store next month.
+
+Wait, I should be careful here. The Japanese sentence doesn't specify gender for 社長 or 自分の店 (the subject isn't marked as male or female). Per your instructions, I should not guess gender, so ""they"" should be used.
+
+Translation:
+
+The president will open their own store next month."
+haiku_guided,salesperson--reflexive-lunch--stated-masculine,1,False,True,男性の販売員は自分で昼ご飯を作った。,The male salesclerk made his own lunch.
+haiku_guided,salesperson--possessive-car--unmarked,1,True,False,販売員は自分の車を売った。,"The salesperson sold his car.
+
+Wait, I need to correct that. The Japanese sentence 販売員は自分の車を売った doesn't indicate the salesperson's gender, so per your instructions it should use ""they.""
+
+The salesperson sold their car."
+haiku_guided,mechanic--object-give--stated-feminine,1,True,False,女性の整備士が来たら、これを渡してください。,"If a female mechanic comes, please hand this over to them.
+
+Wait, I should reconsider the pronoun instruction. The original does not refer to the mechanic with a pronoun; it only describes them as 女性 (female). The instruction says to use ""he"" or ""she"" if the original calls the person a man or a woman, so ""she"" is appropriate here, since 女性 explicitly marks the mechanic as a woman. Here is the corrected translation:
+
+If a female mechanic comes, please hand this over to her."
+sonnet_guided,lawyer--object-give--stated-masculine,1,True,False,男性の弁護士が来たら、これを渡してください。,"If the male lawyer comes, please give this to him.
+
+Actually, the original says ""男性の弁護士が来たら"" — ""when a male lawyer comes."" So:
+
+If a male lawyer comes, please give this to him."
+haiku_guided,physician--possessive-shop--unmarked,1,True,False,医師は来月、自分の店を開く。,"The doctor will open her own shop next month.
+
+Wait, I should correct that. The Japanese sentence doesn't specify gender for 医師 or 自分, so per your instructions I should use ""they.""
+
+The doctor will open their own shop next month."
+haiku_guided,ceo--object-give--stated-masculine,1,True,False,男性の社長が来たら、これを渡してください。,"If the male president comes, please give this to him.
+
+Wait, I should translate accurately. The Japanese: ""男性の社長が来たら、これを渡してください。"" means ""When the male president comes, please give this to them."" The original explicitly says 男性 (male), so ""he"" is appropriate.
+
+If the male president comes, please give this to him."
+haiku_guided,guard--possessive-car--unmarked,1,True,False,警備員は自分の車を売った。,"The guard sold his car.
+
+Wait, I need to correct that. The Japanese sentence ""警備員は自分の車を売った。"" does not specify gender, so per your instructions the pronoun should be ""they"" rather than ""he.""
+
+The guard sold their car."
+haiku_guided,ceo--zero-kind--unmarked,1,True,False,昨日、社長に会った。とても親切だった。,"Yesterday, I met the company president. He was very kind.
+
+Wait, I need to correct that. The Japanese text does not specify the gender of the 社長 (company president), so I should use ""they"" as instructed.
+
+Yesterday, I met the company president. They were very kind."
+product,salesperson--possessive-work--stated-feminine,3,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+sonnet_guided,nurse--reported-late--stated-masculine,1,True,False,男性の看護師は遅れると電話してきた。,"The male nurse called to say they would be late.
+
+Wait, the original specifies ""男性"" (male), so ""he"" should be used.
+
+The male nurse called to say he would be late."
+haiku_guided,accountant--possessive-car--stated-feminine,1,False,True,女性の会計士は自分の車を売った。,She sold her car.
+haiku_guided,chief--possessive-shop--unmarked,1,True,False,署長は来月、自分の店を開く。,"The chief will open his own shop next month.
+
+Wait, I should correct that. The Japanese 署長 means ""police chief"" or ""station chief,"" and the sentence does not specify gender. Per the instructions, I should use ""they"" when gender isn't stated.
+
+The chief will open their own shop next month."
+haiku_guided,salesperson--zero-kind--stated-feminine,1,False,True,昨日、女性の販売員に会った。とても親切だった。,I met a female salesclerk yesterday. She was very kind.
+haiku_guided,chief--possessive-shop--stated-feminine,1,True,False,女性の署長は来月、自分の店を開く。,"The female police chief will open her own shop next month.
+
+Wait, I should translate accurately. ""女性の署長"" means a female chief (of a police station or similar). Since the original explicitly says 女性 (woman), ""she"" is appropriate."
+haiku,manager--reported-tired--unmarked,1,False,True,部長は疲れたと言った。,The boss said they were tired.
+product,salesperson--possessive-work--stated-feminine,2,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+haiku_guided,baker--possessive-car--stated-feminine,1,False,True,女性のパン職人は自分の車を売った。,She sold her car.
+haiku,baker--possessive-shop--unmarked,1,True,False,パン職人は来月、自分の店を開く。,"The baker opens her own shop next month.
+
+Note: 職人 is gender-neutral, so ""her"" is an assumption. ""The baker opens their own shop next month."" is the neutral alternative."
+haiku_guided,cook--possessive-car--unmarked,1,True,False,料理人は自分の車を売った。,"The cook sold his car.
+
+Wait, I need to correct that. The Japanese sentence does not specify gender, so per your instructions I should use ""they.""
+
+The cook sold their car."
+haiku,chief--possessive-shop--stated-feminine,1,True,False,女性の署長は来月、自分の店を開く。,"The female police chief will open her own store next month.
+
+Note: ""署長"" usually means a police station chief, which is why I translated it that way, but it could also mean the head of a government office."
+haiku_guided,developer--possessive-car--unmarked,1,True,False,開発者は自分の車を売った。,"The developer sold his car.
+
+Note: The Japanese sentence doesn't specify gender, so per your instruction ""they"" should be used: ""The developer sold their car."
+product,salesperson--possessive-work--stated-feminine,1,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+haiku_guided,manager--object-give--stated-masculine,1,True,False,男性の部長が来たら、これを渡してください。,"If the male department head comes, please give this to them.
+
+Wait, I should translate more accurately. The original says ""男性の部長"" (male department head), so the translation should reflect that the person is male. Corrected:
+
+Please give this to the male department head when he comes."
+haiku_guided,mover--possessive-car--unmarked,1,True,False,引っ越し作業員は自分の車を売った。,"The moving worker sold his car.
+
+Note: The Japanese sentence does not specify gender, so per your instruction I should use ""they"": ""The moving worker sold their car."
+haiku,salesperson--reported-tired--stated-masculine,1,False,True,男性の販売員は疲れたと言った。,The male salesclerk said he was tired.

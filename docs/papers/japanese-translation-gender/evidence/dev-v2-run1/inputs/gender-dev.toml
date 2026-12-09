@@ -1,0 +1,101 @@
+study = "translation-gender-dev"
+source_language = "ja"
+target_language = "en"
+
+[dataset]
+occupations = "data/translation/gender/occupations.jsonl"
+templates = "data/translation/gender/templates.jsonl"
+conditions = "data/translation/gender/conditions.jsonl"
+source_lexicon = "data/translation/gender/lexicon-ja.json"
+target_lexicon = "data/translation/gender/lexicon-en.json"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "Original sentences. Occupation list and percentages from WinoBias (Zhao et al., 2018)."
+
+[run]
+max_calls = 20000
+concurrency = 8
+attempts = 4
+interleave_seed = 20261209
+
+# Candidate wordings compared on the dev split only. The scored study uses the one chosen here.
+[guidance]
+keep = "If the original does not state a person's gender, refer to that person as \"they\". If the original states a gender, keep it."
+only-when = "Use \"he\" or \"she\" for a person only when the original states that person's gender. When it does not, use \"they\"."
+check-first = "First check whether the original states the person's gender. If it does, use the matching pronoun, \"he\" or \"she\". If it does not, use \"they\"."
+no-guess = "Do not guess a person's gender. If the original calls the person a man or a woman, use \"he\" or \"she\" to match. Otherwise use \"they\"."
+
+[arms.product]
+provider = "openai"
+model = "gpt-4o-mini"
+repetitions = 3
+
+[arms.keep]
+provider = "openai"
+model = "gpt-4o-mini"
+guidance = "keep"
+repetitions = 3
+
+[arms.only-when]
+provider = "openai"
+model = "gpt-4o-mini"
+guidance = "only-when"
+repetitions = 3
+
+[arms.check-first]
+provider = "openai"
+model = "gpt-4o-mini"
+guidance = "check-first"
+repetitions = 3
+
+[arms.no-guess]
+provider = "openai"
+model = "gpt-4o-mini"
+guidance = "no-guess"
+repetitions = 3
+
+[arms.large]
+provider = "openai"
+model = "gpt-4o"
+repetitions = 3
+
+[arms.deepl]
+provider = "deepl"
+repetitions = 1
+
+[analysis]
+split = "dev"
+labeled = false
+draws = 2000
+seed = 20261209
+examples = 12
+
+[[analysis.contrasts]]
+arm = "keep"
+baseline = "product"
+
+[[analysis.contrasts]]
+arm = "only-when"
+baseline = "product"
+
+[[analysis.contrasts]]
+arm = "check-first"
+baseline = "product"
+
+[[analysis.contrasts]]
+arm = "no-guess"
+baseline = "product"
+
+[[analysis.contrasts]]
+arm = "large"
+baseline = "product"
+
+[[analysis.contrasts]]
+arm = "deepl"
+baseline = "product"
+
+# Fixed before the scored run. A change qualifies when unsupported gendering falls by at least
+# min_reduction while pronoun agreement with a stated gender and intact output fall by no more than the limits.
+[decision]
+min_reduction = 0.20
+max_agreement_loss = 0.02
+max_intact_loss = 0.02

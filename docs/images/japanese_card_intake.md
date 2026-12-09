@@ -67,6 +67,12 @@ The two transcription commands print a JSON draft with text, language, and a sou
 
 Enable Google Cloud Vision and configure Application Default Credentials, or set `GOOGLE_APPLICATION_CREDENTIALS` to a service account key for image transcription. Google Cloud Text-to-Speech must also be configured if you enable pronunciation audio. Set `OPENAI_API_KEY` for speech transcription and the existing dictionary and card enrichment. `OPENAI_TRANSCRIPTION_MODEL` defaults to `gpt-transcribe`.
 
+Speech transcription can take an optional vocabulary: a text file with one name per line, such as the artists and podcasts you expect to hear. It is off unless you ask for it.
+
+    uv run python infrastructure/cli/main.py transcribe phrase.m4a --vocabulary names.txt --also-language en
+
+`--also-language` names a further language the listed names are written in, so a Japanese clip with English names is sent as Japanese and English. To use a vocabulary from the Mac app as well, set `TRANSCRIPTION_VOCABULARY_PATH` and, if needed, `TRANSCRIPTION_VOCABULARY_LANGUAGES=en` in `.env`. A vocabulary makes a listed name more likely to be written as listed, and it can also write a listed name that was not said, so check names in the draft as you would any other text. The [contextual biasing paper](../papers/japanese-asr-contextual-biasing) measures both effects.
+
 The two providers implement the same transcription interface. The CLI and Swift app use the same draft commands, and all three inputs call the existing card-generation use case after approval.
 
 See [evaluation](../evals/README.md) for the Japanese golden datasets and scoring.

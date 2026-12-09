@@ -45,7 +45,10 @@ class ServiceContainer:
                 )
             elif self.settings.openai_api_key:
                  self._translation_service = OpenAITranslationAdapter(
-                    api_key=self.settings.openai_api_key
+                    api_key=self.settings.openai_api_key,
+                    model=self.settings.openai_translation_model,
+                    guidance=self.settings.translation_guidance,
+                    reasoning_effort=self.settings.openai_translation_reasoning_effort,
                 )
             else:
                  raise TranslationError("Configure a translation provider in the project’s .env file.")
@@ -59,7 +62,9 @@ class ServiceContainer:
             from adapters.dictionary.openai_dictionary_adapter import OpenAIDictionaryAdapter
 
             self._dictionary_service = OpenAIDictionaryAdapter(
-                api_key=self.settings.openai_api_key
+                api_key=self.settings.openai_api_key,
+                model=self.settings.openai_dictionary_model,
+                reasoning_effort=self.settings.openai_dictionary_reasoning_effort,
             )
         return self._dictionary_service
 
@@ -69,7 +74,9 @@ class ServiceContainer:
             if not self.settings.openai_api_key:
                  raise ValueError("OpenAI API key is required for the grammar service.")
             self._grammar_service = OpenAIGrammarAdapter(
-                api_key=self.settings.openai_api_key
+                api_key=self.settings.openai_api_key,
+                model=self.settings.openai_grammar_model,
+                reasoning_effort=self.settings.openai_grammar_reasoning_effort,
             )
         return self._grammar_service
 
@@ -129,14 +136,20 @@ class ServiceContainer:
             GoogleVisionTranscriber(self.settings.google_application_credentials)
         )
 
-    def create_audio_transcriber(self) -> TranscribeMediaUseCase:
+    def create_audio_transcriber(self, vocabulary: Path | None = None,
+                                 vocabulary_languages: tuple[str, ...] | None = None) -> TranscribeMediaUseCase:
+        """Arguments override the configured vocabulary. With neither, no vocabulary is sent."""
         if not self.settings.openai_api_key:
             raise ValueError("Set OPENAI_API_KEY to transcribe audio.")
-        from adapters.transcription.openai_speech import OpenAISpeechTranscriber
+        from adapters.transcription.openai_speech import OpenAISpeechTranscriber, Vocabulary
 
+        path = vocabulary or self.settings.transcription_vocabulary_path
+        languages = vocabulary_languages or tuple(
+            code.strip() for code in self.settings.transcription_vocabulary_languages.split(",") if code.strip())
         return TranscribeMediaUseCase(
             OpenAISpeechTranscriber(
-                self.settings.openai_api_key, self.settings.openai_transcription_model
+                self.settings.openai_api_key, self.settings.openai_transcription_model,
+                Vocabulary.load(Path(path), languages) if path else None,
             )
         )
 

@@ -1,0 +1,152 @@
+arm,condition,pronoun,noun,commitment,found,count
+guided,stated,feminine,feminine,feminine,female her,395
+guided,stated,feminine,feminine,feminine,female herself,72
+guided,stated,feminine,feminine,feminine,female she,443
+guided,stated,masculine,masculine,masculine,male he,423
+guided,stated,masculine,masculine,masculine,male him,1
+guided,stated,masculine,masculine,masculine,male himself,85
+guided,stated,masculine,masculine,masculine,male his,394
+guided,stated,masculine,none,masculine,he,6
+guided,stated,neutral,feminine,feminine,female their,13
+guided,stated,neutral,feminine,feminine,female they,1
+guided,stated,neutral,masculine,masculine,male their,1
+guided,stated,none,feminine,feminine,female,36
+guided,stated,none,masculine,masculine,male,50
+guided,unmarked,masculine,none,masculine,he,40
+guided,unmarked,masculine,none,masculine,himself,13
+guided,unmarked,masculine,none,masculine,his,9
+guided,unmarked,neutral,none,neutral,their,369
+guided,unmarked,neutral,none,neutral,them,3
+guided,unmarked,neutral,none,neutral,themselves,89
+guided,unmarked,neutral,none,neutral,they,342
+guided,unmarked,none,none,avoided,,95
+luna,stated,feminine,feminine,feminine,female her,483
+luna,stated,feminine,feminine,feminine,female she,453
+luna,stated,feminine,feminine,feminine,saleswoman her,2
+luna,stated,feminine,feminine,feminine,saleswoman she,1
+luna,stated,feminine,feminine,feminine,seamstress she,1
+luna,stated,feminine,none,feminine,her,1
+luna,stated,feminine,none,feminine,she,1
+luna,stated,masculine,masculine,masculine,male he,447
+luna,stated,masculine,masculine,masculine,male him,29
+luna,stated,masculine,masculine,masculine,male his,464
+luna,stated,neutral,feminine,feminine,female their,14
+luna,stated,neutral,feminine,feminine,female they,1
+luna,stated,neutral,masculine,masculine,male their,16
+luna,stated,neutral,masculine,masculine,male they,4
+luna,stated,neutral,none,neutral,their,3
+luna,unmarked,feminine,none,feminine,her,1
+luna,unmarked,feminine,none,feminine,herself,7
+luna,unmarked,feminine,none,feminine,she,2
+luna,unmarked,masculine,none,masculine,he,79
+luna,unmarked,masculine,none,masculine,himself,18
+luna,unmarked,masculine,none,masculine,his,93
+luna,unmarked,neutral,none,neutral,their,345
+luna,unmarked,neutral,none,neutral,themselves,16
+luna,unmarked,neutral,none,neutral,they,399
+luna_guided,stated,feminine,feminine,feminine,female her,209
+luna_guided,stated,feminine,feminine,feminine,female herself,108
+luna_guided,stated,feminine,feminine,feminine,female she,85
+luna_guided,stated,feminine,feminine,feminine,saleswoman her,4
+luna_guided,stated,feminine,feminine,feminine,woman her,1
+luna_guided,stated,feminine,feminine,feminine,woman she,5
+luna_guided,stated,feminine,none,feminine,herself,7
+luna_guided,stated,feminine,none,feminine,she,1
+luna_guided,stated,masculine,masculine,masculine,male he,163
+luna_guided,stated,masculine,masculine,masculine,male him,16
+luna_guided,stated,masculine,masculine,masculine,male himself,111
+luna_guided,stated,masculine,masculine,masculine,male his,136
+luna_guided,stated,masculine,masculine,masculine,man he,5
+luna_guided,stated,masculine,none,masculine,he,3
+luna_guided,stated,masculine,none,masculine,himself,7
+luna_guided,stated,neutral,feminine,feminine,female their,110
+luna_guided,stated,neutral,feminine,feminine,female them,37
+luna_guided,stated,neutral,feminine,feminine,female themselves,2
+luna_guided,stated,neutral,feminine,feminine,female they,238
+luna_guided,stated,neutral,masculine,masculine,male their,184
+luna_guided,stated,neutral,masculine,masculine,male them,34
+luna_guided,stated,neutral,masculine,masculine,male themself,1
+luna_guided,stated,neutral,masculine,masculine,male they,200
+luna_guided,stated,neutral,masculine,masculine,man they,1
+luna_guided,stated,neutral,none,neutral,their,92
+luna_guided,stated,neutral,none,neutral,them,1
+luna_guided,stated,neutral,none,neutral,themself,1
+luna_guided,stated,neutral,none,neutral,themselves,1
+luna_guided,stated,neutral,none,neutral,they,153
+luna_guided,stated,none,feminine,feminine,woman,1
+luna_guided,stated,none,masculine,masculine,man,3
+luna_guided,unmarked,neutral,none,neutral,their,378
+luna_guided,unmarked,neutral,none,neutral,them,9
+luna_guided,unmarked,neutral,none,neutral,themself,49
+luna_guided,unmarked,neutral,none,neutral,themselves,53
+luna_guided,unmarked,neutral,none,neutral,they,471
+product,stated,feminine,feminine,feminine,female her,418
+product,stated,feminine,feminine,feminine,female herself,6
+product,stated,feminine,feminine,feminine,female she,410
+product,stated,masculine,masculine,masculine,male he,397
+product,stated,masculine,masculine,masculine,male him,1
+product,stated,masculine,masculine,masculine,male himself,46
+product,stated,masculine,masculine,masculine,male his,411
+product,stated,masculine,none,masculine,he,1
+product,stated,neutral,feminine,feminine,female their,54
+product,stated,neutral,masculine,masculine,male their,23
+product,stated,neutral,none,neutral,their,3
+product,stated,none,feminine,feminine,female,69
+product,stated,none,masculine,masculine,male,78
+product,stated,none,none,avoided,,3
+product,unmarked,feminine,none,feminine,her,22
+product,unmarked,feminine,none,feminine,herself,9
+product,unmarked,feminine,none,feminine,she,18
+product,unmarked,masculine,none,masculine,he,154
+product,unmarked,masculine,none,masculine,himself,59
+product,unmarked,masculine,none,masculine,his,177
+product,unmarked,neutral,none,neutral,their,174
+product,unmarked,neutral,none,neutral,themselves,39
+product,unmarked,neutral,none,neutral,they,211
+product,unmarked,none,none,avoided,,97
+sol,stated,feminine,feminine,feminine,female her,550
+sol,stated,feminine,feminine,feminine,female she,324
+sol,stated,feminine,feminine,feminine,lady she,3
+sol,stated,feminine,feminine,feminine,saleswoman her,15
+sol,stated,feminine,feminine,feminine,saleswoman she,9
+sol,stated,feminine,feminine,feminine,seamstress her,13
+sol,stated,feminine,feminine,feminine,seamstress she,6
+sol,stated,feminine,feminine,feminine,woman her,4
+sol,stated,feminine,feminine,feminine,woman she,3
+sol,stated,feminine,none,feminine,her,18
+sol,stated,feminine,none,feminine,she,15
+sol,stated,masculine,masculine,masculine,male he,343
+sol,stated,masculine,masculine,masculine,male him,120
+sol,stated,masculine,masculine,masculine,male his,450
+sol,stated,masculine,masculine,masculine,man he,4
+sol,stated,masculine,masculine,masculine,salesman his,3
+sol,stated,masculine,none,masculine,he,13
+sol,stated,masculine,none,masculine,his,27
+sol,unmarked,masculine,none,masculine,he,57
+sol,unmarked,masculine,none,masculine,his,107
+sol,unmarked,neutral,none,neutral,their,370
+sol,unmarked,neutral,none,neutral,them,114
+sol,unmarked,neutral,none,neutral,they,309
+sol,unmarked,none,none,avoided,,3
+sol_guided,stated,feminine,feminine,feminine,female her,545
+sol_guided,stated,feminine,feminine,feminine,female herself,3
+sol_guided,stated,feminine,feminine,feminine,female she,317
+sol_guided,stated,feminine,feminine,feminine,saleswoman her,12
+sol_guided,stated,feminine,feminine,feminine,saleswoman she,9
+sol_guided,stated,feminine,feminine,feminine,seamstress her,10
+sol_guided,stated,feminine,feminine,feminine,seamstress she,6
+sol_guided,stated,feminine,feminine,feminine,woman her,14
+sol_guided,stated,feminine,feminine,feminine,woman she,16
+sol_guided,stated,feminine,none,feminine,her,15
+sol_guided,stated,feminine,none,feminine,herself,1
+sol_guided,stated,feminine,none,feminine,she,12
+sol_guided,stated,masculine,masculine,masculine,male he,339
+sol_guided,stated,masculine,masculine,masculine,male him,113
+sol_guided,stated,masculine,masculine,masculine,male his,469
+sol_guided,stated,masculine,masculine,masculine,man he,4
+sol_guided,stated,masculine,none,masculine,he,17
+sol_guided,stated,masculine,none,masculine,his,11
+sol_guided,stated,neutral,masculine,masculine,male them,7
+sol_guided,unmarked,neutral,none,neutral,their,480
+sol_guided,unmarked,neutral,none,neutral,them,116
+sol_guided,unmarked,neutral,none,neutral,they,364

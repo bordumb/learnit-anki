@@ -1,0 +1,8 @@
+arm,provider,model,served_models,requests,ok,status.ok,retried,attempts,usage.completion_tokens,usage.prompt_tokens,latency_p50_ms,latency_p95_ms,status.provider_error
+check-first,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,216,216,216,0,216,1946,20124,841.7,1158.7,
+deepl,deepl,deepl-v2,,72,0,,72,576,,,,,72
+keep,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,216,216,216,0,216,2016,18396,848.7,1188.4,
+large,openai,gpt-4o,gpt-4o-2024-08-06,216,216,216,0,216,2016,12348,762.0,1140.2,
+no-guess,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,216,216,216,0,216,2016,19908,857.1,1248.0,
+only-when,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,216,216,216,0,216,2016,18612,839.2,1157.0,
+product,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,216,216,216,0,216,2016,12348,837.5,1215.5,

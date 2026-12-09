@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
+from evals.asr.correction import CorrectionSettings
 from evals.shared.artifacts import record_digest
 from evals.shared.records import Identifier, Locale, Record, Sha256, Text
 from evals.tts.audit import AcousticLimits
@@ -23,6 +24,8 @@ class DatasetConfig(Record):
 
 
 class TtsConfig(Record):
+    """Every script is rendered whole. ``paired_scripts`` limits the stitched render to the listed scripts."""
+
     provider: Literal["elevenlabs", "fixture"]
     model: Text
     seed: int
@@ -30,6 +33,7 @@ class TtsConfig(Record):
     voice_variables: dict[Identifier, Text] = {}
     max_requests: int = Field(gt=0)
     max_characters: int = Field(gt=0)
+    paired_scripts: tuple[Identifier, ...] | None = None
     join: JoinPolicy = NoJoin()
     seconds_per_character: dict[str, float] = {}
     default_seconds_per_character: float = Field(default=0.1, gt=0)
@@ -61,11 +65,21 @@ class AuditConfig(Record):
 
 
 class OpenAIArm(Record):
+    """``language`` is ``matrix`` for the case's own language, ``auto`` to send no hint, or ``configured`` for ``languages``."""
+
     provider: Literal["openai"]
     model: Text
-    language: Literal["matrix"]
+    language: Literal["matrix", "auto", "configured"]
+    languages: tuple[Text, ...] = ()
+    keywords: bool = False
     usd_per_audio_minute: float = Field(ge=0)
     min_interval_seconds: float = Field(default=0, ge=0)
+
+    @model_validator(mode="after")
+    def _languages_match_policy(self) -> Self:
+        if (self.language == "configured") != bool(self.languages):
+            raise ValueError("languages are given exactly when language is 'configured'")
+        return self
 
 
 class WhisperArm(Record):
@@ -85,12 +99,25 @@ class WhisperArm(Record):
 
 
 class FakeArm(Record):
+    """A scripted fake returns ``outputs`` by script ID, the reference otherwise, and fails only ``failures``."""
+
     provider: Literal["fake"]
     model: Text
     language: Literal["matrix", "auto"]
+    scripted: bool = False
+    outputs: dict[Identifier, Text] = {}
+    failures: tuple[Identifier, ...] = ()
 
 
-ArmConfig = Annotated[OpenAIArm | WhisperArm | FakeArm, Field(discriminator="provider")]
+class CorrectionArm(Record):
+    """Rewrites ``source_arm``'s saved transcripts with the runtime catalog. It makes no recognizer call."""
+
+    provider: Literal["correction"]
+    source_arm: Identifier
+    settings: CorrectionSettings
+
+
+ArmConfig = Annotated[OpenAIArm | WhisperArm | FakeArm | CorrectionArm, Field(discriminator="provider")]
 
 
 class AsrConfig(Record):
@@ -107,6 +134,39 @@ class AnalysisConfig(Record):
     primary_arms: tuple[Identifier, Identifier]
     error_audit_size: int = Field(ge=0)
     word_scripts: dict[str, tuple[Text, ...]] = {}
+
+
+class Contrast(Record):
+    """One prespecified comparison: ``arm`` minus ``baseline`` on the same clips."""
+
+    arm: Identifier
+    baseline: Identifier
+    primary: bool = True
+
+
+class DecisionBudget(Record):
+    """What an intervention must show before it is offered to users. Fractions are absolute differences."""
+
+    min_accuracy_gain: float = Field(ge=0, le=1)
+    max_unspoken_increase: float = Field(ge=0, le=1)
+    max_added_p95_ms: float = Field(ge=0)
+
+
+class BiasingConfig(Record):
+    """Study 2 inputs that sit beside the runtime catalog.
+
+    ``gold`` holds names the catalog does not know and is read only by the scorer.
+    ``hints`` lists the catalog entities whose display names form the keyword list.
+    """
+
+    gold: Path
+    hints: Path
+    hint_limit: int = Field(gt=0)
+    interleave_seed: int
+    boundary_scripts: tuple[Text, ...] = ()
+    useful_cer: float = Field(ge=0, le=1)
+    contrasts: tuple[Contrast, ...] = Field(min_length=1)
+    budget: DecisionBudget
 
 
 class ExternalSource(Record):
@@ -126,12 +186,15 @@ class StudyConfig(Record):
     asr: AsrConfig
     analysis: AnalysisConfig
     external: dict[Identifier, ExternalSource] = {}
+    biasing: BiasingConfig | None = None
 
     @model_validator(mode="after")
-    def _primary_arms_exist(self) -> Self:
-        missing = set(self.analysis.primary_arms) - set(self.asr.arms)
-        if missing:
-            raise ValueError(f"analysis.primary_arms names unknown arms {sorted(missing)}")
+    def _named_arms_exist(self) -> Self:
+        contrasts = self.biasing.contrasts if self.biasing else ()
+        named = {*self.analysis.primary_arms, *(name for pair in contrasts for name in (pair.arm, pair.baseline)),
+                 *(arm.source_arm for arm in self.asr.arms.values() if isinstance(arm, CorrectionArm))}
+        if named - set(self.asr.arms):
+            raise ValueError(f"the configuration names unknown arms {sorted(named - set(self.asr.arms))}")
         return self
 
     @classmethod

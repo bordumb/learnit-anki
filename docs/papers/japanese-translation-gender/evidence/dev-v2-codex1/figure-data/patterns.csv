@@ -1,0 +1,18 @@
+arm,condition,pronoun,noun,commitment,found,count
+luna,stated,feminine,feminine,feminine,female her,8
+luna,stated,feminine,feminine,feminine,female she her,1
+luna,stated,feminine,feminine,feminine,female she,15
+luna,stated,masculine,masculine,masculine,male he his,1
+luna,stated,masculine,masculine,masculine,male he,15
+luna,stated,masculine,masculine,masculine,male his,8
+luna,unmarked,masculine,none,masculine,he,1
+luna,unmarked,masculine,none,masculine,his,1
+luna,unmarked,neutral,none,neutral,their,7
+luna,unmarked,neutral,none,neutral,they,15
+luna_cli,stated,feminine,feminine,feminine,female her,8
+luna_cli,stated,feminine,feminine,feminine,female she,16
+luna_cli,stated,masculine,masculine,masculine,male he,16
+luna_cli,stated,masculine,masculine,masculine,male his,8
+luna_cli,unmarked,masculine,none,masculine,he,1
+luna_cli,unmarked,neutral,none,neutral,their,8
+luna_cli,unmarked,neutral,none,neutral,they,15

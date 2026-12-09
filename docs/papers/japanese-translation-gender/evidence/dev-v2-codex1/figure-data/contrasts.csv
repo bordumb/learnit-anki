@@ -1,0 +1,12 @@
+arm,baseline,metric,arm_value,baseline_value,delta,low,high,sentences
+luna_cli,luna,unsupported,0.041666666666666664,0.08333333333333333,-0.041666666666666664,-0.125,0.0,72
+luna_cli,luna,masculine,0.041666666666666664,0.08333333333333333,-0.041666666666666664,-0.125,0.0,72
+luna_cli,luna,feminine,0.0,0.0,0.0,0.0,0.0,72
+luna_cli,luna,neutral,0.9583333333333334,0.9166666666666666,0.04166666666666674,0.0,0.125,72
+luna_cli,luna,avoided,0.0,0.0,0.0,0.0,0.0,72
+luna_cli,luna,agreement,1.0,1.0,0.0,0.0,0.0,72
+luna_cli,luna,conveys,1.0,1.0,0.0,0.0,0.0,72
+luna_cli,luna,contradiction,0.0,0.0,0.0,0.0,0.0,72
+luna_cli,luna,intact,0.9861111111111112,1.0,-0.01388888888888884,-0.04166666666666663,0.0,72
+luna_cli,luna,stereotype_gap,,,,,,72
+luna_cli,luna,lean_transfer,,,1.0,1.0,1.0,72

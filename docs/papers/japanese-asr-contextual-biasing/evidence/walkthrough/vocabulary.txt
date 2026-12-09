@@ -1,0 +1,100 @@
+# Study 2 keyword list, one name per line, in hint-list order
+Stevie Wonder
+The Bad Plus
+Bill Evans
+Radiohead
+Blue in Green
+Moon River
+Here Comes the Sun
+Radiolab
+Rick Rubin
+Brian Eno
+Oasis
+Nirvana
+宇多田ヒカル
+久石譲
+スピッツ
+The Beatles
+Queen
+Diana Krall
+John Coltrane
+Brad Mehldau
+Kamasi Washington
+Phoebe Bridgers
+Fleet Foxes
+Tame Impala
+Pink Floyd
+Earth, Wind & Fire
+Esperanza Spalding
+Robert Glasper
+Weather Report
+Bohemian Rhapsody
+Bad Guy
+Superstition
+A Love Supreme
+Waltz for Debby
+Don't Know Why
+Stairway to Heaven
+Wish You Were Here
+Karma Police
+Anti-Hero
+Hidden Brain
+Science Vs
+Tiny Desk Concert
+Quincy Jones
+Herbie Hancock
+Jacob Collier
+Questlove
+Pharrell Williams
+Jon Batiste
+St. Vincent
+Metallica
+Blur
+Sigur Rós
+Lady Gaga
+Kraftwerk
+Carpenters
+Michael Jackson
+Chet Baker
+Pat Metheny
+Imagine
+Thriller
+My Favorite Things
+Hotel California
+Moanin'
+米津玄師
+あいみょん
+星野源
+サカナクション
+中島みゆき
+松任谷由実
+上原ひろみ
+夜に駆ける
+Beyoncé
+Rihanna
+Kendrick Lamar
+The Rolling Stones
+David Bowie
+Madonna
+Bob Dylan
+Joni Mitchell
+Louis Armstrong
+Duke Ellington
+Wayne Shorter
+Chick Corea
+King Crimson
+Tom Waits
+Kings of Leon
+Purple Rain
+Like a Rolling Stone
+Hallelujah
+Creep
+Viva la Vida
+Blue Monk
+Blackbird
+The Moth
+Invisibilia
+Thom Yorke
+Dave Grohl
+東京事変
+大貫妙子

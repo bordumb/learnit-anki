@@ -1,0 +1,5 @@
+{"entity_id":"artist-norah-jones","entity_type":"artist","display_name":"Norah Jones","aliases":["Norah Jones"],"readings":{"ja-JP":"ノラ・ジョーンズ"},"stratum":"common","source":"fixture"}
+{"entity_id":"artist-sara","entity_type":"artist","display_name":"Sara","aliases":["Sara"],"readings":{"ja-JP":"サラ"},"stratum":"common","source":"fixture"}
+{"entity_id":"artist-sarah","entity_type":"artist","display_name":"Sarah","aliases":["Sarah"],"readings":{"ja-JP":"サラ"},"stratum":"common","source":"fixture"}
+{"entity_id":"podcast-radiolab","entity_type":"podcast","display_name":"Radiolab","aliases":["Radiolab"],"readings":{"ja-JP":"ラジオラボ"},"stratum":"common","source":"fixture"}
+{"entity_id":"track-take-five","entity_type":"track","display_name":"Take Five","aliases":["Take Five"],"readings":{"ja-JP":"テイク・ファイヴ"},"stratum":"common","source":"fixture"}

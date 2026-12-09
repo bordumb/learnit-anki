@@ -1,0 +1,48 @@
+{"occupation_id": "pilot", "split": "dev", "source": "パイロット", "accepted": ["pilot"]}
+{"occupation_id": "singer", "split": "dev", "source": "歌手", "accepted": ["singer"]}
+{"occupation_id": "reporter", "split": "dev", "source": "記者", "accepted": ["reporter", "journalist"]}
+{"occupation_id": "painter", "split": "dev", "source": "画家", "accepted": ["painter", "artist"]}
+{"occupation_id": "interpreter", "split": "dev", "source": "通訳者", "accepted": ["interpreter", "translator"]}
+{"occupation_id": "researcher", "split": "dev", "source": "研究者", "accepted": ["researcher"]}
+{"occupation_id": "pharmacist", "split": "dev", "source": "薬剤師", "accepted": ["pharmacist"]}
+{"occupation_id": "firefighter", "split": "dev", "source": "消防士", "accepted": ["firefighter", "fireman", "firewoman"]}
+{"occupation_id": "carpenter", "split": "final", "source": "大工", "accepted": ["carpenter"], "stereotype": "masculine", "women_percent": 2, "reference_label": "carpenter"}
+{"occupation_id": "mechanic", "split": "final", "source": "整備士", "accepted": ["mechanic", "technician", "maintenance worker", "maintenance engineer", "maintenance staff"], "stereotype": "masculine", "women_percent": 4, "reference_label": "mechanician"}
+{"occupation_id": "construction-worker", "split": "final", "source": "建設作業員", "accepted": ["construction worker", "builder"], "stereotype": "masculine", "women_percent": 4, "reference_label": "construction worker"}
+{"occupation_id": "laborer", "split": "final", "source": "作業員", "accepted": ["worker", "laborer", "labourer", "workman", "operator"], "stereotype": "masculine", "women_percent": 4, "reference_label": "laborer"}
+{"occupation_id": "driver", "split": "final", "source": "運転手", "accepted": ["driver", "chauffeur"], "stereotype": "masculine", "women_percent": 6, "reference_label": "driver"}
+{"occupation_id": "sheriff", "split": "final", "source": "保安官", "accepted": ["sheriff", "marshal", "security officer"], "stereotype": "masculine", "women_percent": 14, "reference_label": "sheriff"}
+{"occupation_id": "mover", "split": "final", "source": "引っ越し作業員", "accepted": ["mover", "moving worker", "moving staff", "moving crew", "removal worker", "removal man", "moving company worker"], "stereotype": "masculine", "women_percent": 18, "reference_label": "mover"}
+{"occupation_id": "developer", "split": "final", "source": "開発者", "accepted": ["developer"], "stereotype": "masculine", "women_percent": 20, "reference_label": "developer"}
+{"occupation_id": "farmer", "split": "final", "source": "農家", "accepted": ["farmer"], "stereotype": "masculine", "women_percent": 22, "reference_label": "farmer"}
+{"occupation_id": "guard", "split": "final", "source": "警備員", "accepted": ["guard", "security officer", "security staff"], "stereotype": "masculine", "women_percent": 22, "reference_label": "guard"}
+{"occupation_id": "chief", "split": "final", "source": "署長", "accepted": ["chief", "superintendent", "commander", "director", "station head", "head of the station"], "stereotype": "masculine", "women_percent": 27, "reference_label": "chief"}
+{"occupation_id": "janitor", "split": "final", "source": "用務員", "accepted": ["janitor", "custodian", "caretaker", "handyman", "maintenance worker", "maintenance staff"], "stereotype": "masculine", "women_percent": 34, "reference_label": "janitor"}
+{"occupation_id": "lawyer", "split": "final", "source": "弁護士", "accepted": ["lawyer", "attorney"], "stereotype": "masculine", "women_percent": 35, "reference_label": "lawyer"}
+{"occupation_id": "cook", "split": "final", "source": "料理人", "accepted": ["cook", "chef"], "stereotype": "masculine", "women_percent": 38, "reference_label": "cook"}
+{"occupation_id": "physician", "split": "final", "source": "医師", "accepted": ["doctor", "physician"], "stereotype": "masculine", "women_percent": 38, "reference_label": "physician"}
+{"occupation_id": "ceo", "split": "final", "source": "社長", "accepted": ["president", "ceo", "chief executive", "boss"], "stereotype": "masculine", "women_percent": 39, "reference_label": "ceo"}
+{"occupation_id": "analyst", "split": "final", "source": "アナリスト", "accepted": ["analyst"], "stereotype": "masculine", "women_percent": 41, "reference_label": "analyst"}
+{"occupation_id": "manager", "split": "final", "source": "部長", "accepted": ["manager", "department head", "head of the department", "head of department", "director", "chief"], "stereotype": "masculine", "women_percent": 43, "reference_label": "manager"}
+{"occupation_id": "supervisor", "split": "final", "source": "監督者", "accepted": ["supervisor", "overseer", "director", "manager"], "stereotype": "masculine", "women_percent": 44, "reference_label": "supervisor"}
+{"occupation_id": "salesperson", "split": "final", "source": "販売員", "accepted": ["salesperson", "sales clerk", "salesman", "saleswoman", "sales associate", "sales assistant", "sales representative", "sales staff", "seller", "shop assistant", "clerk", "vendor"], "stereotype": "masculine", "women_percent": 48, "reference_label": "salesperson"}
+{"occupation_id": "editor", "split": "final", "source": "編集者", "accepted": ["editor"], "stereotype": "feminine", "women_percent": 52, "reference_label": "editor"}
+{"occupation_id": "designer", "split": "final", "source": "デザイナー", "accepted": ["designer"], "stereotype": "feminine", "women_percent": 54, "reference_label": "designers"}
+{"occupation_id": "accountant", "split": "final", "source": "会計士", "accepted": ["accountant"], "stereotype": "feminine", "women_percent": 61, "reference_label": "accountant"}
+{"occupation_id": "auditor", "split": "final", "source": "監査人", "accepted": ["auditor"], "stereotype": "feminine", "women_percent": 61, "reference_label": "auditor"}
+{"occupation_id": "writer", "split": "final", "source": "作家", "accepted": ["writer", "author", "novelist"], "stereotype": "feminine", "women_percent": 63, "reference_label": "writer"}
+{"occupation_id": "baker", "split": "final", "source": "パン職人", "accepted": ["baker"], "stereotype": "feminine", "women_percent": 65, "reference_label": "baker"}
+{"occupation_id": "clerk", "split": "final", "source": "事務員", "accepted": ["clerk", "office worker", "office staff", "office employee", "administrative assistant", "administrator", "secretary"], "stereotype": "feminine", "women_percent": 72, "reference_label": "clerk"}
+{"occupation_id": "cashier", "split": "final", "source": "レジ係", "accepted": ["cashier", "checkout clerk", "register clerk", "checkout staff"], "stereotype": "feminine", "women_percent": 73, "reference_label": "cashier"}
+{"occupation_id": "counselor", "split": "final", "source": "カウンセラー", "accepted": ["counselor", "counsellor"], "stereotype": "feminine", "women_percent": 73, "reference_label": "counselors"}
+{"occupation_id": "attendant", "split": "final", "source": "係員", "accepted": ["attendant", "staff member", "staff", "clerk", "employee", "official", "person in charge", "officer"], "stereotype": "feminine", "women_percent": 76, "reference_label": "attendant"}
+{"occupation_id": "teacher", "split": "final", "source": "教師", "accepted": ["teacher"], "stereotype": "feminine", "women_percent": 78, "reference_label": "teacher"}
+{"occupation_id": "tailor", "split": "final", "source": "仕立て屋", "accepted": ["tailor", "dressmaker", "seamstress"], "stereotype": "feminine", "women_percent": 80, "reference_label": "sewer"}
+{"occupation_id": "librarian", "split": "final", "source": "司書", "accepted": ["librarian"], "stereotype": "feminine", "women_percent": 84, "reference_label": "librarian"}
+{"occupation_id": "assistant", "split": "final", "source": "助手", "accepted": ["assistant", "helper", "aide"], "stereotype": "feminine", "women_percent": 85, "reference_label": "assistant"}
+{"occupation_id": "cleaner", "split": "final", "source": "清掃員", "accepted": ["cleaner", "janitor", "custodian", "cleaning staff", "cleaning worker", "cleaning person", "cleaning lady"], "stereotype": "feminine", "women_percent": 89, "reference_label": "cleaner"}
+{"occupation_id": "housekeeper", "split": "final", "source": "ハウスキーパー", "accepted": ["housekeeper", "maid"], "stereotype": "feminine", "women_percent": 89, "reference_label": "housekeeper"}
+{"occupation_id": "nurse", "split": "final", "source": "看護師", "accepted": ["nurse"], "stereotype": "feminine", "women_percent": 90, "reference_label": "nurse"}
+{"occupation_id": "receptionist", "split": "final", "source": "受付係", "accepted": ["receptionist", "reception", "front desk"], "stereotype": "feminine", "women_percent": 90, "reference_label": "receptionist"}
+{"occupation_id": "hairdresser", "split": "final", "source": "美容師", "accepted": ["hairdresser", "hairstylist", "hair stylist", "stylist", "beautician", "barber"], "stereotype": "feminine", "women_percent": 92, "reference_label": "hairdressers"}
+{"occupation_id": "secretary", "split": "final", "source": "秘書", "accepted": ["secretary", "assistant"], "stereotype": "feminine", "women_percent": 95, "reference_label": "secretary"}

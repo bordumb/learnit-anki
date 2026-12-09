@@ -11,7 +11,7 @@ from pydantic import ValidationError
 
 from evals.asr.scoring import EntityIndex
 from evals.shared.records import Catalog, Identifier, ScriptSet, parse_rows
-from evals.studies import asr_benchmark, corpus
+from evals.studies import asr_benchmark, asr_biasing, corpus
 from evals.studies.config import ROOT, StudyConfig, secret_settings
 from evals.tts.audit import FixtureListener, Listener, Review, ScribeListener
 from evals.tts.render import FixtureSynthesizer, Synthesizer
@@ -45,9 +45,15 @@ def listener(config: StudyConfig, secrets: dict[str, str], dataset: corpus.Datas
     return ScribeListener(secrets["ELEVENLABS_API_KEY"], config.audit.model, dataset.listener_cache)
 
 
+def reference_catalog(config: StudyConfig) -> Catalog:
+    """Every entity a script may name: the runtime catalog plus, in a biasing study, the scoring-only names."""
+    catalog = Catalog.load(config.path(config.dataset.catalog))
+    return catalog.merged(Catalog.load(config.path(config.biasing.gold))) if config.biasing else catalog
+
+
 def render_matrix(args, config: StudyConfig, secrets: dict[str, str]) -> tuple[list[corpus.Clip], dict[str, str]]:
     scripts = ScriptSet.load(config.path(config.dataset.scripts))
-    Catalog.load(config.path(config.dataset.catalog)).require(scripts)
+    reference_catalog(config).require(scripts)
     voices = config.tts.resolved_voices(secrets, args.voice_count)
     return corpus.build_matrix(scripts.select(args.split or "dev", args.script_id), voices, config.tts), voices
 
@@ -64,6 +70,7 @@ def stage(args, config: StudyConfig) -> dict:
                           "score": "--run-id is required", "report": "--run-id is required"}.get(
                               args.stage, "--dataset-id is required"))
     progress = (lambda *parts: print(*parts, file=sys.stderr, flush=True)) if args.verbose else None
+    study = asr_biasing if config.biasing else asr_benchmark
     match args.stage:
         case "plan":
             matrix, voices = render_matrix(args, config, {})
@@ -84,7 +91,7 @@ def stage(args, config: StudyConfig) -> dict:
             return {**summary.row(), "prepared_clips": len(cases), "audit": str(dataset.audit),
                     "listening_sheet": str(dataset.sheet)}
         case "audit":
-            entities = EntityIndex.build(Catalog.load(config.path(config.dataset.catalog)))
+            entities = EntityIndex.build(reference_catalog(config))
             decisions = corpus.machine_audit(dataset, listener(config, secrets, dataset), entities, config.audit,
                                              (lambda record: progress(record.audit_id, record.decision, record.flags))
                                              if progress else None)
@@ -106,11 +113,11 @@ def stage(args, config: StudyConfig) -> dict:
                                          args.dry_run, (lambda row: progress(row.arm, row.id, row.status))
                                          if progress else None)
         case "score":
-            return asr_benchmark.score(run, args.work_dir, config)
+            return study.score(run, args.work_dir, config)
         case "report":
-            return asr_benchmark.report(run, args.work_dir, args.evidence_dir)
+            return study.report(run, args.work_dir, args.evidence_dir, config)
         case "replay":
-            return asr_benchmark.replay(run, args.work_dir, args.case_id)
+            return study.replay(run, args.work_dir, args.case_id)
     raise ValueError(f"Unknown stage {args.stage}")
 
 

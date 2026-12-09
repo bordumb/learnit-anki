@@ -10,7 +10,7 @@ import XCTest
 final class learnit_deckUITests: XCTestCase {
 
     @MainActor
-    private func launch(_ extraArguments: [String] = []) throws -> XCUIApplication {
+    private func launch(_ extraArguments: [String] = [], environment: [String: String] = [:]) throws -> XCUIApplication {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
         addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
@@ -19,6 +19,7 @@ final class learnit_deckUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-projectPath", repository.path, "-studyTestDatabase", folder.appendingPathComponent("Study.sqlite3").path]
             + extraArguments
+        app.launchEnvironment.merge(environment) { _, added in added }
         app.launch()
         return app
     }
@@ -51,7 +52,7 @@ final class learnit_deckUITests: XCTestCase {
 
         let editor = app.textViews["Card text"]
         XCTAssertTrue(editor.waitForExistence(timeout: 5))
-        let sources = app.descendants(matching: .any).matching(identifier: "Add source").firstMatch
+        let sources = app.menuButtons["add-source"]
         XCTAssertTrue(sources.exists)
         XCTAssertTrue(app.checkBoxes["Pronunciation audio"].exists)
 
@@ -122,6 +123,77 @@ final class learnit_deckUITests: XCTestCase {
         app.buttons["Show answer"].click()
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Good'")).firstMatch.click()
         XCTAssertTrue(app.staticTexts["Session complete"].waitForExistence(timeout: 10))
+    }
+
+    /// The audio-to-draft path in the real app: choose a clip, transcribe it, then review the editable draft.
+    /// It sends the clip to the transcription provider, so it runs only when a clip is named:
+    /// `TEST_RUNNER_LEARNIT_WALKTHROUGH_CLIP=/path/clip.wav xcodebuild test -only-testing:…`.
+    /// `…_VOCABULARY` and `…_LANGUAGES` turn on the optional vocabulary through the app's environment.
+    @MainActor
+    func testAudioClipBecomesAnEditableDraftAndNothingIsExported() throws {
+        let environment = ProcessInfo.processInfo.environment
+        try XCTSkipUnless(environment["LEARNIT_WALKTHROUGH_CLIP"] != nil, "Name a clip to run the live walkthrough.")
+        let clip = environment["LEARNIT_WALKTHROUGH_CLIP"] ?? ""
+        let repetitions = environment["LEARNIT_WALKTHROUGH_REPETITIONS"].flatMap(Int.init) ?? 1
+        var vocabulary: [String: String] = [:]
+        if let path = environment["LEARNIT_WALKTHROUGH_VOCABULARY"] {
+            vocabulary = ["TRANSCRIPTION_VOCABULARY_PATH": path,
+                          "TRANSCRIPTION_VOCABULARY_LANGUAGES": environment["LEARNIT_WALKTHROUGH_LANGUAGES"] ?? ""]
+        }
+        let app = try launch(["-passageTemplatePath", "standard"], environment: vocabulary)
+        openAnkiExport(app)
+        let editor = app.textViews["Card text"]
+        XCTAssertTrue(editor.waitForExistence(timeout: 5))
+        let transcribe = app.buttons["Transcribe audio"]
+
+        for repetition in 1...repetitions {
+            app.menuButtons["add-source"].click()
+            app.menuItems["Open audio…"].click()
+            app.typeKey("g", modifierFlags: [.command, .shift])
+            app.typeText(clip)
+            app.typeKey(.return, modifierFlags: [])
+            if !transcribe.waitForExistence(timeout: 3) { app.typeKey(.return, modifierFlags: []) }
+            XCTAssertTrue(transcribe.waitForExistence(timeout: 10), "The chosen clip did not open.")
+
+            // The sheet closes when the draft is in the editor. The click itself takes time to
+            // synthesize, so both clocks are reported: one bounds the wait from above, one from below.
+            let clock = ContinuousClock()
+            let beforeClick = clock.now
+            transcribe.click()
+            let afterClick = clock.now
+            while transcribe.exists {
+                XCTAssertLessThan(clock.now - afterClick, .seconds(60),
+                                  "No draft: " + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | "))
+            }
+            let ready = clock.now
+            let draft = try XCTUnwrap(editor.value as? String)
+            XCTAssertFalse(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+            // The draft is a suggestion in an editable field. Nothing has been created or exported.
+            XCTAssertFalse(app.buttons["Open in Anki"].exists)
+            XCTAssertTrue(app.buttons["Create card"].isEnabled)
+            editor.click()
+            editor.typeText(" ")
+            XCTAssertNotEqual(editor.value as? String, draft)
+            XCTAssertFalse(app.buttons["Open in Anki"].exists)
+
+            let milliseconds = { (span: Duration) in Int((Double(span.components.seconds) * 1000
+                                                         + Double(span.components.attoseconds) / 1e15).rounded()) }
+            let record: [String: Any] = ["measure": "click_to_draft", "repetition": repetition,
+                                         "vocabulary": !vocabulary.isEmpty, "draft": draft,
+                                         "upper_ms": milliseconds(ready - beforeClick),
+                                         "lower_ms": milliseconds(ready - afterClick)]
+            let line = try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys]) + Data("\n".utf8)
+            print("WALKTHROUGH \(String(decoding: line, as: UTF8.self))", terminator: "")
+            // The test runner is sandboxed away from the repository, so the record goes to the test log
+            // (the line above) and the screenshot to the result bundle.
+            if repetition == 1 {
+                let screenshot = XCTAttachment(screenshot: app.windows.firstMatch.screenshot())
+                screenshot.name = vocabulary.isEmpty ? "draft-without-vocabulary" : "draft-with-vocabulary"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+            }
+        }
     }
 
     @MainActor

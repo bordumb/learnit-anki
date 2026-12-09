@@ -2,6 +2,7 @@
 import openai
 import json
 from typing import List, Optional
+from adapters.openai_chat import DEFAULT_MODEL, DEFAULT_REASONING_EFFORT, ChatModel
 from core.domain.interfaces import DictionaryService
 from core.domain.models import Word, WordBreakdown
 
@@ -24,22 +25,25 @@ if not logger.handlers:
 
 class OpenAIDictionaryAdapter(DictionaryService):
     """
-    Uses OpenAI's GPT models (specifically GPT-4o-mini by default)
+    Uses OpenAI's GPT models (GPT-6 Luna by default)
     for dictionary lookups and sentence analysis. Provides flexibility
     in handling different languages.
     """
 
-    def __init__(self, api_key: str, model: str = "gpt-4o-mini"):
+    def __init__(self, api_key: str, model: str = DEFAULT_MODEL,
+                 reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT):
         """
         Initializes the adapter with the OpenAI API key and desired model.
 
         Args:
             api_key: Your OpenAI API key.
-            model: The OpenAI model identifier (e.g., "gpt-4o-mini").
+            model: The OpenAI model identifier.
+            reasoning_effort: Sent only when set. See adapters/openai_chat.py.
         """
         # Use AsyncOpenAI for compatibility with async use cases
         self.client = openai.AsyncOpenAI(api_key=api_key)
-        self.model = model
+        self.chat = ChatModel(model, reasoning_effort)
+        self.model = self.chat.name
 
     async def lookup_word(
         self,
@@ -72,7 +76,7 @@ Provide JSON with:
 
         try:
             response = await self.client.chat.completions.create(
-                model=self.model,
+                **self.chat.request_fields(),
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
                 temperature=0.3 # Lower temperature for more factual responses
@@ -155,7 +159,7 @@ Skip punctuation marks like commas, periods, quotes, etc."""
 
         try:
             response = await self.client.chat.completions.create(
-                model=self.model,
+                **self.chat.request_fields(),
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
                 temperature=0.3 # Lower temperature for more consistent structure

@@ -1,0 +1,7 @@
+arm,provider,model,served_models,requests,ok,status.ok,retried,attempts,usage.completion_tokens,usage.prompt_tokens,latency_p50_ms,latency_p95_ms
+guided,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,2880,2880,2880,0,2880,27684,266853,969.0,2344.7
+luna,openai,gpt-6-luna,gpt-6-luna,2880,2880,2880,0,2880,36228,163173,1527.5,4369.3
+luna_guided,openai,gpt-6-luna,gpt-6-luna,2880,2880,2880,0,2880,36023,263973,1535.9,4270.7
+product,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,2880,2880,2880,0,2880,27959,166053,992.5,2143.2
+sol,openai,gpt-6-sol,gpt-6-sol,2880,2880,2880,0,2880,36425,163173,1317.5,3525.7
+sol_guided,openai,gpt-6-sol,gpt-6-sol,2880,2880,2880,0,2880,36656,263973,1343.9,3448.5

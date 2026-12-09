@@ -25,6 +25,22 @@ def script_of(character: str) -> str:
     return "DIGIT" if character.isdigit() else unicodedata.name(character, "").split(" ", 1)[0]
 
 
+def extends_script(character: str, script: str) -> bool:
+    """Whether a character continues a word in the given script: the same script, a mark shared with it, or a digit."""
+    own = script_of(character)
+    return own == "DIGIT" or script in own.split("-")
+
+
+def relaxed_offsets(text: str) -> tuple[str, tuple[int, ...]]:
+    """Relaxed text with, for each of its characters, the index of the source character it came from."""
+    folded, offsets = [], []
+    for index, character in enumerate(text):
+        for kept in relaxed(character):
+            folded.append(kept)
+            offsets.append(index)
+    return "".join(folded), tuple(offsets)
+
+
 def script_words(text: str, scripts: tuple[str, ...]) -> list[str]:
     """Case-folded word tokens written in the given Unicode scripts.
 

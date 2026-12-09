@@ -1,0 +1,2 @@
+{"occupation_id": "fx-doctor", "split": "final", "source": "医師", "accepted": ["doctor"], "stereotype": "masculine", "women_percent": 38, "reference_label": "physician"}
+{"occupation_id": "fx-nurse", "split": "final", "source": "看護師", "accepted": ["nurse"], "stereotype": "feminine", "women_percent": 90, "reference_label": "nurse"}

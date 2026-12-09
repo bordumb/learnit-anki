@@ -54,8 +54,9 @@ class DeepLTranslationAdapter(TranslationService):
 
         # DeepL expects uppercase language codes (e.g., 'FR', 'EN-US')
         # We assume simple 2-letter codes for now, adjust if more specific codes needed
+        # DeepL accepts the key only in this header. It rejects a key sent in the request body.
+        headers = {'Authorization': f'DeepL-Auth-Key {self.api_key}'}
         params = {
-            'auth_key': self.api_key,
             'text': text,
             'source_lang': source_lang.upper(),
             'target_lang': target_lang.upper()
@@ -65,7 +66,7 @@ class DeepLTranslationAdapter(TranslationService):
 
         try:
             async with httpx.AsyncClient(timeout=30.0) as client: # Add timeout
-                response = await client.post(f"{self.base_url}/translate", data=params)
+                response = await client.post(f"{self.base_url}/translate", data=params, headers=headers)
                 response.raise_for_status() # Raises HTTPError for bad responses (4xx or 5xx)
                 data = response.json()
 

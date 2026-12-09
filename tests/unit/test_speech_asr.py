@@ -156,7 +156,7 @@ class Scripted:
     def preflight(self):
         return {}
 
-    def recognize(self, audio, language):
+    def recognize(self, audio, hints):
         self.calls += 1
         return self.results.pop(0)
 

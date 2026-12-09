@@ -120,9 +120,11 @@ class FlowRow(Record):
 
 
 def build_matrix(scripts: tuple[Script, ...], voices: dict[str, str], tts: TtsConfig) -> list[Clip]:
+    paired = tts.paired_scripts
     return [
         Clip(script, label, mode, tuple(speech_requests(script, voice, tts.model, tts.seed, mode)))
         for script in scripts for label, voice in voices.items() for mode in RENDER_MODES
+        if mode == RENDER_MODES[0] or paired is None or script.script_id in paired
     ]
 
 

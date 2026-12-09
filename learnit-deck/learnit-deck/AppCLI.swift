@@ -50,6 +50,15 @@ enum AppCLI {
         throw CLIError(message: "The command did not return a result.")
     }
 
+    /// What the Transcribe and Recognize buttons run: one command that returns draft text for review.
+    static func draftText(project: String, command: String, input: URL, language: String) async throws -> String {
+        try await Task.detached(priority: .userInitiated) {
+            let output = try run(project, command: command,
+                                 arguments: ["--language", language, "--", input.path], accessing: input)
+            return try result(DraftText.self, from: output).text
+        }.value
+    }
+
     static func analyzePassage<Value: Decodable & Sendable>(_ type: Value.Type, project: String,
                                                             command: String, text: String) async throws -> Value {
         try await Task.detached(priority: .userInitiated) {
@@ -64,6 +73,10 @@ enum AppCLI {
             return try result(type, from: output)
         }.value
     }
+}
+
+private struct DraftText: Decodable {
+    let text: String
 }
 
 private struct CLIFailure: Decodable {

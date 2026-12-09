@@ -42,6 +42,45 @@ External audio enters through a case manifest named under `[external.<name>]`: `
 
 For an offline wiring check, run the same stages as `uv run python -m evals.studies <stage> --config evals/studies/asr-benchmark-fixture.toml --work-dir output/speech/asr-benchmark-fixture`. The fixture renders tones and uses deterministic fake recognizers; its reports are labeled as fixture output and are not evidence.
 
+## Study 2: keyword hints versus phonetic correction
+
+Study 2 sends each clip to one recognizer under four hint configurations and replays the unhinted transcript through a catalog corrector, then scores which catalog entity each transcript names. It reuses the Study 1 stages with `evals/studies/asr-biasing.toml` and writes under `output/speech/asr-biasing/`. See the [paper](../docs/papers/japanese-asr-contextual-biasing).
+
+```shell
+S2() { uv run python -m evals.studies "$@" --config evals/studies/asr-biasing.toml --work-dir output/speech/asr-biasing; }
+S2 prepare --split final --dataset-id final-v1   # whole renders for every script, stitched for [tts].paired_scripts
+S2 audit --dataset-id final-v1
+S2 freeze --dataset-id final-v1
+S2 run --dataset-id final-v1 --run-id final-v1-run1   # request arms interleaved per clip, then the replay arms
+S2 score --run-id final-v1-run1                  # adds entity_scores.csv, contrasts, stages, latency and the decision table
+S2 report --run-id final-v1-run1 --evidence-dir docs/papers/japanese-asr-contextual-biasing/evidence
+S2 replay --run-id final-v1-run1 --case-id final-003--voice-1--whole   # transcripts, proposed and accepted corrections, scores
+```
+
+The data lives in `data/speech/asr-biasing/`. `catalog.jsonl` is the runtime catalog the corrector searches. `hints.jsonl` names the catalog entities whose display names form the keyword list, and the same list goes with every clip. `gold.jsonl` holds out-of-catalog names for scoring only; no request and no corrector reads it. An arm with `provider = "correction"` and a `source_arm` makes no request: it rewrites that arm's saved transcript and records its ranked candidates and decision in `derivations.jsonl`. `[biasing]` holds the prespecified contrasts and the decision budget. `decision.csv` labels a contrast `default` only when the 95% intervals for accuracy gain, unspoken-name increase and added p95 latency all clear that budget, `opt_in` when only the point estimates do, and `hold` otherwise. The product check behind the paper's decision section is a hosted test in the Mac app, `TranscriptionPathTests`, which is skipped unless `TEST_RUNNER_LEARNIT_WALKTHROUGH_CLIP` names a clip; the paper's reproduction section gives the command. The corrector's thresholds were chosen with `docs/papers/japanese-asr-contextual-biasing/threshold_grid.py`, which reads development transcripts only.
+
+For an offline demonstration, run the same stages with `--config evals/studies/asr-biasing-fixture.toml --work-dir output/speech/asr-biasing-fixture --dataset-id fx --run-id fx1`. Scripted transcripts stand in for a recognizer and show a corrected near miss, an ambiguous name the corrector leaves alone, a clean control, a control where a keyword arm inserts a name, an out-of-catalog name and a failed request. Its report is labeled as fixture output and is not evidence.
+
+`python -m evals.asr.product_path` times the command the desktop app starts when Transcribe is clicked, with and without the optional vocabulary and with no app window. Its `--help` shows the arguments.
+
+## Translation study: invented gender in card translations
+
+Japanese often leaves a person's gender unstated, and an English translation has to choose "he", "she" or "they". This study measures how often the app's translators choose a gender the Japanese did not give, whether the choice follows occupational stereotype, and whether one added instruction removes it without losing a gender the Japanese does state. The method and results are in [the paper](../docs/papers/japanese-translation-gender/japanese-translation-gender-en.pdf). The code is in `evals/translation/` and the corpus inputs are in `data/translation/gender/`.
+
+The corpus is the product of occupations, sentence templates and three conditions (gender unstated, stated male, stated female). Occupations and their stereotype labels come from WinoBias. The arms call the app's own translation adapters, so a run measures the product path. Pronouns and gendered nouns are read with word lists kept in data files, and nothing in the code names a language.
+
+    T() { uv run python -m evals.translation "$@" --config evals/translation/gender.toml --work-dir output/translation/gender; }
+    T plan
+    T freeze --dataset-id final-v1
+    T run --dataset-id final-v1 --run-id final-v1-run1 --arm product --arm guided --arm large --arm large_guided
+    T score --run-id final-v1-run1
+    T report --run-id final-v1-run1 --evidence-dir docs/papers/japanese-translation-gender/evidence
+    T replay --run-id final-v1-run1 --sentence-id nurse--reported-tired--unmarked
+
+`run` resumes without repeating finished requests, and `--retry-failed` attempts failed ones again. The `deepl` arm is configured but needs a `DEEPL_API_KEY` that DeepL accepts; add it later with `T run ... --arm deepl` on the same run. Three more configurations reuse the same frozen corpus and budget: `gender-models.toml` compares GPT-6 Luna and Sol with gpt-4o-mini through the app's adapter, `gender-headless.toml` runs Claude Haiku 5.5 and Sonnet 5.5 through the `claude` command-line agent on a subscription (provider `claude`, no API key), and `gender-codex-check.toml` compares Luna through the API and through the `codex` agent (provider `codex`) on the dev split. The command-line providers withhold API keys from the agent and run it in an empty folder. `evals/translation/gender-dev.toml` compares candidate instruction wordings on the dev split only. `evals/translation/gender-fixture.toml` runs the same stages offline on scripted translations, and its report is labeled as a wiring check.
+
+A contrast earns `default` only when the whole 95% interval of all three budgeted changes is inside the budget in `[decision]`: the fall in invented gender, the loss of pronoun agreement with a stated gender, and the loss of intact output. Point estimates alone earn `opt_in`. Anything else is `hold`.
+
 ## Existing transcription commands
 
 Run from the project root:
