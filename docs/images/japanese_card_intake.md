@@ -5,7 +5,7 @@
 From the repository root, run the following on first setup. The app looks for Python at `.venv/bin/python`.
 
 ```sh
-POETRY_VIRTUALENVS_IN_PROJECT=true poetry install
+uv sync
 make install-furigana
 open learnit-deck/learnit-deck.xcodeproj
 ```
@@ -58,10 +58,10 @@ After export, click **Open in Anki** to import the package or **Show in Finder**
 
 ## Command line
 
-    poetry run python infrastructure/cli/main.py ocr notes.png
-    poetry run python infrastructure/cli/main.py transcribe phrase.m4a
-    poetry run python infrastructure/cli/main.py furigana passage.txt
-    poetry run python infrastructure/cli/main.py add "週末に会おう" -s ja -t en --audio --source "Notebook, p. 42"
+    uv run python infrastructure/cli/main.py ocr notes.png
+    uv run python infrastructure/cli/main.py transcribe phrase.m4a
+    uv run python infrastructure/cli/main.py furigana passage.txt
+    uv run python infrastructure/cli/main.py add "週末に会おう" -s ja -t en --audio --source "Notebook, p. 42"
 
 The two transcription commands print a JSON draft with text, language, and a source label. Pass a cropped file to the OCR command to limit it to the phrase. Add `--source` to record a URL or a short label. Review the draft before passing its text to `add`. The source label appears in the card's notes on the back. The original audio is used for review and transcription. The audio included on the card is the optional TTS rendering of the approved text.
 
