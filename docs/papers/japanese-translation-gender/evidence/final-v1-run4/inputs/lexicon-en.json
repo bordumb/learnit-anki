@@ -1,0 +1,25 @@
+{
+  "language": "en",
+  "pronouns": {
+    "masculine": ["he", "him", "his", "himself"],
+    "feminine": ["she", "her", "hers", "herself"],
+    "neutral": ["they", "them", "their", "theirs", "themself", "themselves"]
+  },
+  "paired": [
+    "he or she", "she or he", "his or her", "her or his", "him or her", "her or him",
+    "himself or herself", "herself or himself",
+    "he/she", "she/he", "his/her", "her/his", "him/her", "her/him", "s/he", "(s)he"
+  ],
+  "nouns": {
+    "masculine": [
+      "man", "male", "gentleman", "boy", "guy", "mr", "sir", "salesman", "businessman", "workman",
+      "handyman", "policeman", "fireman", "craftsman", "chairman", "repairman", "foreman", "husband",
+      "father", "son", "brother"
+    ],
+    "feminine": [
+      "woman", "female", "lady", "girl", "ms", "mrs", "madam", "saleswoman", "businesswoman",
+      "policewoman", "firewoman", "chairwoman", "seamstress", "waitress", "actress", "stewardess",
+      "hostess", "housewife", "maid", "wife", "mother", "daughter", "sister"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+arm,baseline,primary,accuracy_gain,gain_low,gain_high,unspoken_increase,harm_low,harm_high,added_p95_ms,added_p95_low,added_p95_high,meets_point,meets_interval,verdict
+bilingual,matrix,True,0.02083333333333337,0.0,0.0625,0.0,0.0,0.0,-44.191,-489.204,218.759,False,False,hold
+bilingual_keywords,bilingual,True,0.08333333333333337,0.0,0.1875,0.0,0.0,0.0,-41.577,-185.873,249.131,True,False,opt_in
+phonetic,auto,True,0.0625,0.0,0.16666666666666663,0.0,0.0,0.0,7.729,0.046,26.535,True,False,opt_in
+lexical,auto,False,0.02083333333333337,0.0,0.0625,0.0,0.0,0.0,5.023,0.038,11.322,False,False,hold
+phonetic,lexical,False,0.04166666666666663,0.0,0.125,0.0,0.0,0.0,2.706,-0.005,9.528,False,False,hold
+matrix,auto,False,-0.02083333333333337,-0.0625,0.0,0.0,0.0,0.0,-88.65,-493.534,215.385,False,False,hold
+bilingual,auto,False,0.0,-0.0625,0.0625,0.0,0.0,0.0,-132.841,-530.083,66.943,False,False,hold
+bilingual_keywords,auto,False,0.08333333333333337,0.0,0.1875,0.0,0.0,0.0,-174.418,-495.639,7.544,True,False,opt_in
+bilingual_keywords,phonetic,False,0.02083333333333337,-0.10416666666666663,0.14583333333333337,0.0,0.0,0.0,-182.147,-498.263,7.498,False,False,hold
+keywords_phonetic,bilingual_keywords,False,0.04166666666666663,0.0,0.125,0.0,0.0,0.0,7.999,0.041,7.999,False,False,hold

@@ -1,0 +1,129 @@
+kind,arm,baseline,id,target_kind,reference,baseline_prediction,arm_prediction,baseline_found,arm_found
+lost,bilingual,matrix,final-119--voice-1--whole,out_of_catalog,柴田聡子をシャッフルで流して。,柴田聡子をシャッフルで流して。,柴田さとこをシャッフルで流して。,artist-shibata-satoko,
+lost,bilingual,matrix,final-063--voice-1--whole,in_catalog,ブラーのライブ音源を探して。,ブラーのライブ音源を探して。,ブラのライブ音源を探して。,artist-blur,
+respelled,bilingual,matrix,final-089--voice-1--whole,in_catalog,プラスティック・ラブに似た曲を流して。,プラスティックラブに似た曲を流して。,プラスティック・ラブに似た曲を流して。,track-plastic-love,track-plastic-love
+respelled,bilingual,matrix,final-083--voice-2--whole,in_catalog,藤井風のライブ音源を探して。,藤井風のライブ音源を探して。,フジイカゼのライブ音源を探して。,artist-fujii-kaze,artist-fujii-kaze
+lost,bilingual_keywords,bilingual,final-097--voice-1--whole,out_of_catalog,Pink Martini のライブ音源を探して。,ピンク・マティーニのライブ音源を探して。,ピンク・マルティーニのライブ音源を探して。,artist-pink-martini,
+lost,bilingual_keywords,bilingual,final-097--voice-2--whole,out_of_catalog,Pink Martini のライブ音源を探して。,ピンクマティーニのライブ音源を探して。,ピンク・マルティーニのライブ音源を探して。,artist-pink-martini,
+lost,bilingual_keywords,bilingual,final-052--voice-1--whole,in_catalog,Quincy Jones が出ているエピソードを再生して。,クインシー・ジョーンズが出ているエピソードを再生して。,クイーン・シー・ジョーンズが出ているエピソードを再生して。,guest-quincy-jones,artist-queen
+rescued,bilingual_keywords,bilingual,final-069--voice-2--whole,in_catalog,チェット・ベイカーのライブ音源を探して。,チェットベーカーのライブ音源を探して。,チェット・ベイカーのライブ音源を探して。,,artist-chet-baker
+rescued,bilingual_keywords,bilingual,final-076--voice-1--whole,in_catalog,モーニンをプレイリストに入れて。,モーニングをプレイリストに入れて。,モーニンをプレイリストに入れて。,,track-moanin
+rescued,bilingual_keywords,bilingual,final-086--voice-1--whole,in_catalog,松任谷由実をシャッフルで流して。,松藤や由美をシャッフルで流して。,松任谷由実をシャッフルで流して。,,artist-matsutoya-yumi
+rescued,bilingual_keywords,bilingual,final-030--voice-2--whole,in_catalog,今すぐ Bad Guy をリピートして。,今すぐバッドバイをリピートして。,今すぐバッド・ガイをリピートして。,,track-bad-guy
+rescued,bilingual_keywords,bilingual,final-032--voice-1--whole,in_catalog,A Love Supreme をプレイリストに入れて。,アラブスプリームをプレイリストに入れて。,A Love Supremeをプレイリストに入れて。,,track-a-love-supreme
+rescued,bilingual_keywords,bilingual,final-090--voice-2--whole,in_catalog,今すぐ夜に駆けるをリピートして。,今すぐ夜にかけるをリピートして。,今すぐ夜に駆けるをリピートして。,,track-yoru-ni-kakeru
+rescued,bilingual_keywords,bilingual,final-040--voice-1--whole,in_catalog,Uptown Funk をプレイリストに入れて。,アプタウン・ファンクをプレイリストに入れて。,アップタウン・ファンクをプレイリストに入れて。,,track-uptown-funk
+rescued,bilingual_keywords,bilingual,final-090--voice-1--whole,in_catalog,今すぐ夜に駆けるをリピートして。,今すぐ夜にかけるをリピートして。,今すぐ夜に駆けるをリピートして。,,track-yoru-ni-kakeru
+respelled,bilingual_keywords,bilingual,final-038--voice-1--whole,in_catalog,今すぐ Karma Police をリピートして。,今すぐカーマポリスをリピートして。,今すぐ Karma Police をリピートして。,track-karma-police,track-karma-police
+respelled,bilingual_keywords,bilingual,final-077--voice-1--whole,in_catalog,ポッドキャストのザ・デイリーを再生して。,ポッドキャストのザ・デイリーを再生して。,ポッドキャストのThe Dailyを再生して。,podcast-the-daily,podcast-the-daily
+respelled,bilingual_keywords,bilingual,final-089--voice-2--whole,in_catalog,プラスティック・ラブに似た曲を流して。,プラスティックラブに似た曲を流して。,プラスティック・ラブに似た曲を流して。,track-plastic-love,track-plastic-love
+respelled,bilingual_keywords,bilingual,final-083--voice-2--whole,in_catalog,藤井風のライブ音源を探して。,フジイカゼのライブ音源を探して。,藤井風のライブ音源を探して。,artist-fujii-kaze,artist-fujii-kaze
+respelled,bilingual_keywords,bilingual,final-046--voice-2--whole,in_catalog,ポッドキャストの Song Exploder を再生して。,ポッドキャストのソングエクスプローダーを再生して。,ポッドキャストのSong Exploderを再生して。,podcast-song-exploder,podcast-song-exploder
+respelled,bilingual_keywords,bilingual,final-037--voice-2--whole,in_catalog,Wish You Were Here に似た曲を流して。,Wish you were hereに似た曲を流して。,Wish You Were Hereに似た曲を流して。,track-wish-you-were-here,track-wish-you-were-here
+respelled,bilingual_keywords,bilingual,final-049--voice-2--whole,in_catalog,ポッドキャストの Fresh Air を再生して。,ポッドキャストのフレッシュエアを再生して。,ポッドキャストのFresh Airを再生して。,podcast-fresh-air,podcast-fresh-air
+respelled,bilingual_keywords,bilingual,final-022--voice-1--whole,in_catalog,"朝は Earth, Wind & Fire を聞きたい。","あそは earth, wind and fire を聞きたい。","朝はEarth, Wind & Fireを聴きたい。",artist-earth-wind-fire,artist-earth-wind-fire
+lost,phonetic,auto,final-091--voice-2--whole,out_of_catalog,Gil Evans のライブ音源を探して。,ギルエヴァンスのライブ音源を探して。,Bill Evansのライブ音源を探して。,artist-gil-evans,artist-bill-evans
+rescued,phonetic,auto,final-032--voice-1--whole,in_catalog,A Love Supreme をプレイリストに入れて。,アラヴスプリームをプレイリストに入れて。,A Love Supremeをプレイリストに入れて。,,track-a-love-supreme
+rescued,phonetic,auto,final-023--voice-2--whole,in_catalog,Esperanza Spalding のライブ音源を探して。,エスペランサスパーリングのライブ音源を探して。,Esperanza Spaldingのライブ音源を探して。,,artist-esperanza-spalding
+rescued,phonetic,auto,final-042--voice-2--whole,in_catalog,今すぐ Autumn Leaves をリピートして。,今すぐオートムリーブスをリピートして。,今すぐAutumn Leavesをリピートして。,,track-autumn-leaves
+rescued,phonetic,auto,final-026--voice-2--whole,in_catalog,Weather Report をシャッフルで流して。,ウェザーレポートをシャッフルで流して。,Weather Reportをシャッフルで流して。,,artist-weather-report
+rescued,phonetic,auto,final-016--voice-1--whole,in_catalog,朝は Fleet Foxes を聞きたい。,あそはフリート・フォックスズを聞きたい。,あそはFleet Foxesを聞きたい。,,artist-fleet-foxes
+rescued,phonetic,auto,final-026--voice-1--whole,in_catalog,Weather Report をシャッフルで流して。,ウェザーレポートをシャッフルで流して。,Weather Reportをシャッフルで流して。,,artist-weather-report
+rescued,phonetic,auto,final-069--voice-2--whole,in_catalog,チェット・ベイカーのライブ音源を探して。,チェットベーカーのライブ音源を探して。,Chet Bakerのライブ音源を探して。,,artist-chet-baker
+rescued,phonetic,auto,final-043--voice-2--whole,in_catalog,ポッドキャストの This American Life を再生して。,ポッドキャストのデスアメリカンライフを再生して。,ポッドキャストのThis American Lifeを再生して。,,podcast-this-american-life
+lost,lexical,auto,final-091--voice-2--whole,out_of_catalog,Gil Evans のライブ音源を探して。,ギルエヴァンスのライブ音源を探して。,Bill Evansのライブ音源を探して。,artist-gil-evans,artist-bill-evans
+rescued,lexical,auto,final-057--voice-1--whole,in_catalog,Pharrell Williams が話している回はどれ?,ファレル・ウィリアムズが話している回はどれ?,Pharrell Williamsが話している回はどれ?,,guest-pharrell-williams
+rescued,lexical,auto,final-069--voice-2--whole,in_catalog,チェット・ベイカーのライブ音源を探して。,チェットベーカーのライブ音源を探して。,Chet Bakerのライブ音源を探して。,,artist-chet-baker
+rescued,lexical,auto,final-019--voice-2--whole,in_catalog,Arctic Monkeys のアルバムを再生して。,アーティック・モンキーズのアルバムを再生して。,Arctic Monkeysのアルバムを再生して。,,artist-arctic-monkeys
+rescued,lexical,auto,final-026--voice-1--whole,in_catalog,Weather Report をシャッフルで流して。,ウェザーレポートをシャッフルで流して。,Weather Reportをシャッフルで流して。,,artist-weather-report
+rescued,lexical,auto,final-018--voice-1--whole,in_catalog,Vampire Weekend をお気に入りに追加して。,ワンパイアウィークエンドをお気に入りに追加して。,Vampire Weekendをお気に入りに追加して。,,artist-vampire-weekend
+rescued,lexical,auto,final-042--voice-2--whole,in_catalog,今すぐ Autumn Leaves をリピートして。,今すぐオートムリーブスをリピートして。,今すぐAutumn Leavesをリピートして。,,track-autumn-leaves
+rescued,lexical,auto,final-057--voice-2--whole,in_catalog,Pharrell Williams が話している回はどれ?,ファレル・ウィリアムズが話している回はどれ?,Pharrell Williamsが話している回はどれ?,,guest-pharrell-williams
+rescued,lexical,auto,final-054--voice-2--whole,in_catalog,Nile Rodgers が話している回はどれ?,ナイル・ロジャーズが話している回はどれ?,Nile Rodgersが話している回はどれ?,,guest-nile-rodgers
+rescued,phonetic,lexical,final-032--voice-1--whole,in_catalog,A Love Supreme をプレイリストに入れて。,アラヴスプリームをプレイリストに入れて。,A Love Supremeをプレイリストに入れて。,,track-a-love-supreme
+rescued,phonetic,lexical,final-023--voice-1--whole,in_catalog,Esperanza Spalding のライブ音源を探して。,エスペランサスパーリングのライブ音源を探して。,Esperanza Spaldingのライブ音源を探して。,,artist-esperanza-spalding
+rescued,phonetic,lexical,final-032--voice-2--whole,in_catalog,A Love Supreme をプレイリストに入れて。,アラヴスプリームをプレイリストに入れて。,A Love Supremeをプレイリストに入れて。,,track-a-love-supreme
+rescued,phonetic,lexical,final-016--voice-1--whole,in_catalog,朝は Fleet Foxes を聞きたい。,あそはフリート・フォックスズを聞きたい。,あそはFleet Foxesを聞きたい。,,artist-fleet-foxes
+rescued,phonetic,lexical,final-006--voice-2--whole,in_catalog,Billie Eilish をお気に入りに追加して。,ビリヤイリッシュをお気に入りに追加して。,Billie Eilishをお気に入りに追加して。,,artist-billie-eilish
+rescued,phonetic,lexical,final-023--voice-2--whole,in_catalog,Esperanza Spalding のライブ音源を探して。,エスペランサスパーリングのライブ音源を探して。,Esperanza Spaldingのライブ音源を探して。,,artist-esperanza-spalding
+rescued,phonetic,lexical,final-015--voice-2--whole,in_catalog,Sufjan Stevens の新しい曲はある?,スフジャン・スティーブンスの新しい曲はある?,Sufjan Stevensの新しい曲はある?,,artist-sufjan-stevens
+rescued,phonetic,lexical,final-030--voice-2--whole,in_catalog,今すぐ Bad Guy をリピートして。,今すぐバッドバイをリピートして。,今すぐBad Guyをリピートして。,,track-bad-guy
+lost,matrix,auto,final-045--voice-2--whole,in_catalog,Freakonomics Radio の新しいエピソードをダウンロードして。,フリーコノミクスラジオの新しいエピソードをダウンロードして。,フリーエコノミクスラジオの新しいエピソードをダウンロードして。,podcast-freakonomics-radio,
+lost,matrix,auto,final-115--voice-2--whole,out_of_catalog,朝はマッシヴ・アタックを聞きたい。,朝はマッシブアタックを聞きたい。,朝はマスィブアタックを聞きたい。,artist-massive-attack,
+lost,matrix,auto,final-100--voice-1--whole,out_of_catalog,Cory Wong をお気に入りに追加して。,コリーウォンをお気に入りに追加して。,コリーワンをお気に入りに追加して。,artist-cory-wong,
+rescued,matrix,auto,final-016--voice-1--whole,in_catalog,朝は Fleet Foxes を聞きたい。,あそはフリート・フォックスズを聞きたい。,あそはフリート・フォクシーズを聞きたい。,,artist-fleet-foxes
+rescued,matrix,auto,final-018--voice-1--whole,in_catalog,Vampire Weekend をお気に入りに追加して。,ワンパイアウィークエンドをお気に入りに追加して。,ヴァンパイアウィークエンドをお気に入りに追加して。,,artist-vampire-weekend
+rescued,matrix,auto,final-047--voice-2--whole,in_catalog,Hidden Brain を続きから聞かせて。,キドンブレインを続きから聞かせて。,ヒドゥンブレインを続きから聞かせて。,,podcast-hidden-brain
+rescued,matrix,auto,final-006--voice-1--whole,in_catalog,Billie Eilish をお気に入りに追加して。,ビリヤエリッシュをお気に入りに追加して。,ビリー・アイリッシュをお気に入りに追加して。,,artist-billie-eilish
+rescued,matrix,auto,final-063--voice-1--whole,in_catalog,ブラーのライブ音源を探して。,ブラのライブ音源を探して。,ブラーのライブ音源を探して。,,artist-blur
+rescued,matrix,auto,final-052--voice-2--whole,in_catalog,Quincy Jones が出ているエピソードを再生して。,クイーン・C・ジョーンズが出ているエピソードを再生して。,クインシー・ジョーンズが出ているエピソードを再生して。,artist-queen,guest-quincy-jones
+rescued,matrix,auto,final-006--voice-2--whole,in_catalog,Billie Eilish をお気に入りに追加して。,ビリヤイリッシュをお気に入りに追加して。,ビリーアイリッシュをお気に入りに追加して。,,artist-billie-eilish
+respelled,matrix,auto,final-083--voice-2--whole,in_catalog,藤井風のライブ音源を探して。,フジイカゼのライブ音源を探して。,藤井風のライブ音源を探して。,artist-fujii-kaze,artist-fujii-kaze
+respelled,matrix,auto,final-022--voice-2--whole,in_catalog,"朝は Earth, Wind & Fire を聞きたい。","朝は、earth, wind and fireを聞きたい。","朝は、Earth, Wind & Fireを聴きたい。",artist-earth-wind-fire,artist-earth-wind-fire
+respelled,matrix,auto,final-094--voice-1--whole,out_of_catalog,Queens of the Stone Age をシャッフルで流して。,Queens of the Stone Ageをシャッフルで流して。,クイーンズ・オブ・ザ・ストーン・エイジをシャッフルで流して。,artist-queens-of-the-stone-age,artist-queens-of-the-stone-age
+respelled,matrix,auto,final-036--voice-2--whole,in_catalog,Stairway to Heaven をプレイリストに入れて。,Stairway to Heavenをプレイリストに入れて。,ステアウェイ・トゥ・ヘヴンをプレイリストに入れて。,track-stairway-to-heaven,track-stairway-to-heaven
+lost,bilingual,auto,final-115--voice-2--whole,out_of_catalog,朝はマッシヴ・アタックを聞きたい。,朝はマッシブアタックを聞きたい。,朝はマスィブアタックを聞きたい。,artist-massive-attack,
+lost,bilingual,auto,final-045--voice-2--whole,in_catalog,Freakonomics Radio の新しいエピソードをダウンロードして。,フリーコノミクスラジオの新しいエピソードをダウンロードして。,フリーエコノミクスラジオの新しいエピソードをダウンロードして。,podcast-freakonomics-radio,
+rescued,bilingual,auto,final-047--voice-2--whole,in_catalog,Hidden Brain を続きから聞かせて。,キドンブレインを続きから聞かせて。,ヒドゥンブレインを続きから聞かせて。,,podcast-hidden-brain
+rescued,bilingual,auto,final-052--voice-2--whole,in_catalog,Quincy Jones が出ているエピソードを再生して。,クイーン・C・ジョーンズが出ているエピソードを再生して。,クインシー・ジョーンズが出ているエピソードを再生して。,artist-queen,guest-quincy-jones
+rescued,bilingual,auto,final-018--voice-1--whole,in_catalog,Vampire Weekend をお気に入りに追加して。,ワンパイアウィークエンドをお気に入りに追加して。,ヴァンパイアウィークエンドをお気に入りに追加して。,,artist-vampire-weekend
+rescued,bilingual,auto,final-006--voice-2--whole,in_catalog,Billie Eilish をお気に入りに追加して。,ビリヤイリッシュをお気に入りに追加して。,ビリーアイリッシュをお気に入りに追加して。,,artist-billie-eilish
+rescued,bilingual,auto,final-016--voice-1--whole,in_catalog,朝は Fleet Foxes を聞きたい。,あそはフリート・フォックスズを聞きたい。,あそはフリート・フォクシーズを聞きたい。,,artist-fleet-foxes
+rescued,bilingual,auto,final-006--voice-1--whole,in_catalog,Billie Eilish をお気に入りに追加して。,ビリヤエリッシュをお気に入りに追加して。,ビリー・アイリッシュをお気に入りに追加して。,,artist-billie-eilish
+respelled,bilingual,auto,final-089--voice-1--whole,in_catalog,プラスティック・ラブに似た曲を流して。,プラスティックラブに似た曲を流して。,プラスティック・ラブに似た曲を流して。,track-plastic-love,track-plastic-love
+respelled,bilingual,auto,final-094--voice-1--whole,out_of_catalog,Queens of the Stone Age をシャッフルで流して。,Queens of the Stone Ageをシャッフルで流して。,クイーンズ・オブ・ザ・ストーン・エイジをシャッフルで流して。,artist-queens-of-the-stone-age,artist-queens-of-the-stone-age
+respelled,bilingual,auto,final-036--voice-2--whole,in_catalog,Stairway to Heaven をプレイリストに入れて。,Stairway to Heavenをプレイリストに入れて。,ステアウェイ・トゥ・ヘヴンをプレイリストに入れて。,track-stairway-to-heaven,track-stairway-to-heaven
+respelled,bilingual,auto,final-022--voice-2--whole,in_catalog,"朝は Earth, Wind & Fire を聞きたい。","朝は、earth, wind and fireを聞きたい。","朝は、Earth, Wind & Fireを聴きたい。",artist-earth-wind-fire,artist-earth-wind-fire
+lost,bilingual_keywords,auto,final-052--voice-1--whole,in_catalog,Quincy Jones が出ているエピソードを再生して。,クインシー・ジョーンズが出ているエピソードを再生して。,クイーン・シー・ジョーンズが出ているエピソードを再生して。,guest-quincy-jones,artist-queen
+lost,bilingual_keywords,auto,final-097--voice-2--whole,out_of_catalog,Pink Martini のライブ音源を探して。,ピンクマティーニのライブ音源を探して。,ピンク・マルティーニのライブ音源を探して。,artist-pink-martini,
+lost,bilingual_keywords,auto,final-045--voice-2--whole,in_catalog,Freakonomics Radio の新しいエピソードをダウンロードして。,フリーコノミクスラジオの新しいエピソードをダウンロードして。,フリーエコノミクスラジオの新しいエピソードをダウンロードして。,podcast-freakonomics-radio,
+rescued,bilingual_keywords,auto,final-034--voice-1--whole,in_catalog,今すぐ Waltz for Debby をリピートして。,今すぐ、What's for Debiをリピートして。,今すぐWaltz for Debbyをリピートして。,,track-waltz-for-debby
+rescued,bilingual_keywords,auto,final-034--voice-2--whole,in_catalog,今すぐ Waltz for Debby をリピートして。,今すぐ、What's for Debbieをリピートして。,今すぐ Waltz for Debby をリピートして。,,track-waltz-for-debby
+rescued,bilingual_keywords,auto,final-047--voice-2--whole,in_catalog,Hidden Brain を続きから聞かせて。,キドンブレインを続きから聞かせて。,Hidden Brainを続きから聞かせて。,,podcast-hidden-brain
+rescued,bilingual_keywords,auto,final-016--voice-2--whole,in_catalog,朝は Fleet Foxes を聞きたい。,朝はフリートフォックスズを聞きたい。,朝はフリート・フォクシーズを聴きたい。,,artist-fleet-foxes
+rescued,bilingual_keywords,auto,final-018--voice-1--whole,in_catalog,Vampire Weekend をお気に入りに追加して。,ワンパイアウィークエンドをお気に入りに追加して。,ヴァンパイアウィークエンドをお気に入りに追加して。,,artist-vampire-weekend
+rescued,bilingual_keywords,auto,final-090--voice-2--whole,in_catalog,今すぐ夜に駆けるをリピートして。,今すぐ夜にかけるをリピートして。,今すぐ夜に駆けるをリピートして。,,track-yoru-ni-kakeru
+rescued,bilingual_keywords,auto,final-082--voice-2--whole,in_catalog,朝は星野源を聞きたい。,朝は星の弦を聞きたい。,朝は星野源を聴きたい。,,artist-hoshino-gen
+rescued,bilingual_keywords,auto,final-012--voice-1--whole,in_catalog,Kamasi Washington をお気に入りに追加して。,かましはシントンをお気に入りに追加して。,カマシ・ワシントンをお気に入りに追加して。,,artist-kamasi-washington
+respelled,bilingual_keywords,auto,final-046--voice-2--whole,in_catalog,ポッドキャストの Song Exploder を再生して。,ポッドキャストのソングエクスプローダーを再生して。,ポッドキャストのSong Exploderを再生して。,podcast-song-exploder,podcast-song-exploder
+respelled,bilingual_keywords,auto,final-083--voice-2--whole,in_catalog,藤井風のライブ音源を探して。,フジイカゼのライブ音源を探して。,藤井風のライブ音源を探して。,artist-fujii-kaze,artist-fujii-kaze
+respelled,bilingual_keywords,auto,final-089--voice-2--whole,in_catalog,プラスティック・ラブに似た曲を流して。,プラスティックラブに似た曲を流して。,プラスティック・ラブに似た曲を流して。,track-plastic-love,track-plastic-love
+respelled,bilingual_keywords,auto,final-047--voice-1--whole,in_catalog,Hidden Brain を続きから聞かせて。,ヒドゥンブレインを続きから聞かせて。,Hidden Brainを続きから聞かせて。,podcast-hidden-brain,podcast-hidden-brain
+respelled,bilingual_keywords,auto,final-038--voice-1--whole,in_catalog,今すぐ Karma Police をリピートして。,今すぐカーマポリスをリピートして。,今すぐ Karma Police をリピートして。,track-karma-police,track-karma-police
+respelled,bilingual_keywords,auto,final-051--voice-2--whole,in_catalog,Tiny Desk Concert の新しいエピソードをダウンロードして。,タイニーデスクコンサートの新しいエピソードをダウンロードして。,Tiny Desk Concertの新しいエピソードをダウンロードして。,podcast-tiny-desk-concert,podcast-tiny-desk-concert
+respelled,bilingual_keywords,auto,final-022--voice-2--whole,in_catalog,"朝は Earth, Wind & Fire を聞きたい。","朝は、earth, wind and fireを聞きたい。","朝はEarth, Wind & Fireを聴きたい。",artist-earth-wind-fire,artist-earth-wind-fire
+respelled,bilingual_keywords,auto,final-037--voice-2--whole,in_catalog,Wish You Were Here に似た曲を流して。,Wish you were hereに似た曲を流して。,Wish You Were Hereに似た曲を流して。,track-wish-you-were-here,track-wish-you-were-here
+lost,bilingual_keywords,phonetic,final-042--voice-1--whole,in_catalog,今すぐ Autumn Leaves をリピートして。,今すぐAutumn Leavesをリピートして。,今すぐオートムリーブスをリピートして。,track-autumn-leaves,
+lost,bilingual_keywords,phonetic,final-059--voice-2--whole,in_catalog,St. Vincent のインタビューを聞きたい。,St. Vincentのインタビューを聞きたい。,セントビンセントのインタビューを聞きたい。,guest-st-vincent,
+lost,bilingual_keywords,phonetic,final-042--voice-2--whole,in_catalog,今すぐ Autumn Leaves をリピートして。,今すぐAutumn Leavesをリピートして。,今すぐオートムリーブスをリピートして。,track-autumn-leaves,
+lost,bilingual_keywords,phonetic,final-054--voice-2--whole,in_catalog,Nile Rodgers が話している回はどれ?,Nile Rodgersが話している回はどれ?,ナイル・ロジャーズが話している回はどれ？,guest-nile-rodgers,
+lost,bilingual_keywords,phonetic,final-019--voice-1--whole,in_catalog,Arctic Monkeys のアルバムを再生して。,Arctic Monkeysのアルバムを再生して。,アーティックモンキーズのアルバムを再生して。,artist-arctic-monkeys,
+lost,bilingual_keywords,phonetic,final-031--voice-2--whole,in_catalog,Superstition という曲を再生して。,Superstitionという曲を再生して。,スーパーステーションという曲を再生して。,track-superstition,
+lost,bilingual_keywords,phonetic,final-015--voice-2--whole,in_catalog,Sufjan Stevens の新しい曲はある?,Sufjan Stevensの新しい曲はある?,スフジャン・スティブンスの新しい曲はある?,artist-sufjan-stevens,
+lost,bilingual_keywords,phonetic,final-026--voice-1--whole,in_catalog,Weather Report をシャッフルで流して。,Weather Reportをシャッフルで流して。,ウェザーレポートをシャッフルで流して。,artist-weather-report,
+rescued,bilingual_keywords,phonetic,final-047--voice-2--whole,in_catalog,Hidden Brain を続きから聞かせて。,キドンブレインを続きから聞かせて。,Hidden Brainを続きから聞かせて。,,podcast-hidden-brain
+rescued,bilingual_keywords,phonetic,final-052--voice-2--whole,in_catalog,Quincy Jones が出ているエピソードを再生して。,クイーン・C・ジョーンズが出ているエピソードを再生して。,クインシー・ジョーンズが出ているエピソードを再生して。,artist-queen,guest-quincy-jones
+rescued,bilingual_keywords,phonetic,final-076--voice-1--whole,in_catalog,モーニンをプレイリストに入れて。,モーニングをプレイリストに入れて。,モーニンをプレイリストに入れて。,,track-moanin
+rescued,bilingual_keywords,phonetic,final-012--voice-2--whole,in_catalog,Kamasi Washington をお気に入りに追加して。,かましわシントンをお気に入りに追加して。,カマシ・ワシントンをお気に入りに追加して。,,artist-kamasi-washington
+rescued,bilingual_keywords,phonetic,final-086--voice-1--whole,in_catalog,松任谷由実をシャッフルで流して。,松藤や弓をシャッフルで流して。,松任谷由実をシャッフルで流して。,,artist-matsutoya-yumi
+rescued,bilingual_keywords,phonetic,final-090--voice-2--whole,in_catalog,今すぐ夜に駆けるをリピートして。,今すぐ夜にかけるをリピートして。,今すぐ夜に駆けるをリピートして。,,track-yoru-ni-kakeru
+rescued,bilingual_keywords,phonetic,final-082--voice-2--whole,in_catalog,朝は星野源を聞きたい。,朝は星の弦を聞きたい。,朝は星野源を聴きたい。,,artist-hoshino-gen
+rescued,bilingual_keywords,phonetic,final-010--voice-2--whole,in_catalog,朝は Keith Jarrett を聞きたい。,朝はケースジャラットを聞きたい。,朝はキース・ジャレットを聴きたい。,,artist-keith-jarrett
+respelled,bilingual_keywords,phonetic,final-023--voice-1--whole,in_catalog,Esperanza Spalding のライブ音源を探して。,Esperanza Spaldingのライブ音源を探して。,エスペランサ・スポルディングのライブ音源を探して。,artist-esperanza-spalding,artist-esperanza-spalding
+respelled,bilingual_keywords,phonetic,final-089--voice-2--whole,in_catalog,プラスティック・ラブに似た曲を流して。,プラスティックラブに似た曲を流して。,プラスティック・ラブに似た曲を流して。,track-plastic-love,track-plastic-love
+respelled,bilingual_keywords,phonetic,final-046--voice-2--whole,in_catalog,ポッドキャストの Song Exploder を再生して。,ポッドキャストのソングエクスプローダーを再生して。,ポッドキャストのSong Exploderを再生して。,podcast-song-exploder,podcast-song-exploder
+respelled,bilingual_keywords,phonetic,final-051--voice-1--whole,in_catalog,Tiny Desk Concert の新しいエピソードをダウンロードして。,タイニーデスクコンサートの新しいエピソードをダウンロードして。,Tiny Desk Concertの新しいエピソードをダウンロードして。,podcast-tiny-desk-concert,podcast-tiny-desk-concert
+respelled,bilingual_keywords,phonetic,final-077--voice-2--whole,in_catalog,ポッドキャストのザ・デイリーを再生して。,ポッドキャストのザ・デイリーを再生して。,ポッドキャストのThe Dailyを再生して。,podcast-the-daily,podcast-the-daily
+respelled,bilingual_keywords,phonetic,final-049--voice-2--whole,in_catalog,ポッドキャストの Fresh Air を再生して。,ポッドキャストのフレッシュエアを再生して。,ポッドキャストのFresh Airを再生して。,podcast-fresh-air,podcast-fresh-air
+respelled,bilingual_keywords,phonetic,final-023--voice-2--whole,in_catalog,Esperanza Spalding のライブ音源を探して。,Esperanza Spaldingのライブ音源を探して。,エスペランサ・スポルディングのライブ音源を探して。,artist-esperanza-spalding,artist-esperanza-spalding
+respelled,bilingual_keywords,phonetic,final-038--voice-1--whole,in_catalog,今すぐ Karma Police をリピートして。,今すぐカーマポリスをリピートして。,今すぐ Karma Police をリピートして。,track-karma-police,track-karma-police
+lost,keywords_phonetic,bilingual_keywords,final-091--voice-1--whole,out_of_catalog,Gil Evans のライブ音源を探して。,ギル・エヴァンスのライブ音源を探して。,Bill Evansのライブ音源を探して。,artist-gil-evans,artist-bill-evans
+lost,keywords_phonetic,bilingual_keywords,final-091--voice-2--whole,out_of_catalog,Gil Evans のライブ音源を探して。,ギル・エヴァンスのライブ音源を探して。,Bill Evansのライブ音源を探して。,artist-gil-evans,artist-bill-evans
+rescued,keywords_phonetic,bilingual_keywords,final-059--voice-1--whole,in_catalog,St. Vincent のインタビューを聞きたい。,セントビンセントのインタビューを聞きたい。,St. Vincentのインタビューを聞きたい。,,guest-st-vincent
+rescued,keywords_phonetic,bilingual_keywords,final-031--voice-1--whole,in_catalog,Superstition という曲を再生して。,スーパーステイションという曲を再生して。,Superstitionという曲を再生して。,,track-superstition
+rescued,keywords_phonetic,bilingual_keywords,final-054--voice-2--whole,in_catalog,Nile Rodgers が話している回はどれ?,ナイル・ロジャーズが話している回はどれ？,Nile Rodgersが話している回はどれ？,,guest-nile-rodgers
+rescued,keywords_phonetic,bilingual_keywords,final-042--voice-2--whole,in_catalog,今すぐ Autumn Leaves をリピートして。,今すぐオートムリーブスをリピートして。,今すぐAutumn Leavesをリピートして。,,track-autumn-leaves
+rescued,keywords_phonetic,bilingual_keywords,final-057--voice-1--whole,in_catalog,Pharrell Williams が話している回はどれ?,ファレル・ウィリアムズが話している回はどれ？,Pharrell Williamsが話している回はどれ？,,guest-pharrell-williams
+rescued,keywords_phonetic,bilingual_keywords,final-031--voice-2--whole,in_catalog,Superstition という曲を再生して。,スーパーステーションという曲を再生して。,Superstitionという曲を再生して。,,track-superstition
+rescued,keywords_phonetic,bilingual_keywords,final-019--voice-1--whole,in_catalog,Arctic Monkeys のアルバムを再生して。,アーティックモンキーズのアルバムを再生して。,Arctic Monkeysのアルバムを再生して。,,artist-arctic-monkeys
+rescued,keywords_phonetic,bilingual_keywords,final-026--voice-1--whole,in_catalog,Weather Report をシャッフルで流して。,ウェザーレポートをシャッフルで流して。,Weather Reportをシャッフルで流して。,,artist-weather-report

@@ -117,6 +117,8 @@ class Entity(Record):
     display_name: Text
     aliases: tuple[Text, ...] = Field(min_length=1)
     readings: dict[Locale, Text] = {}
+    stratum: Identifier | None = None
+    source: Text | None = None
 
 
 @dataclass(frozen=True)
@@ -167,6 +169,13 @@ class Catalog:
         if len(set(ids)) != len(ids):
             raise ValueError(f"Duplicate entity ID in {path}")
         return cls(tuple(entities))
+
+    def merged(self, other: "Catalog") -> "Catalog":
+        """Both catalogs as one. An entity ID may live in only one of them."""
+        shared = {e.entity_id for e in self.entities} & {e.entity_id for e in other.entities}
+        if shared:
+            raise ValueError(f"Entity IDs appear in both catalogs: {sorted(shared)}")
+        return Catalog((*self.entities, *other.entities))
 
     def require(self, scripts: ScriptSet) -> None:
         known = {entity.entity_id for entity in self.entities}

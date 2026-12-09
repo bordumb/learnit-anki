@@ -1,0 +1,158 @@
+{"entity_id":"artist-norah-jones","entity_type":"artist","display_name":"Norah Jones","aliases":["Norah Jones"],"readings":{"ja-JP":"ノラ・ジョーンズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-stevie-wonder","entity_type":"artist","display_name":"Stevie Wonder","aliases":["Stevie Wonder","スティービー・ワンダー"],"readings":{"ja-JP":"スティーヴィー・ワンダー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-the-bad-plus","entity_type":"artist","display_name":"The Bad Plus","aliases":["The Bad Plus"],"readings":{"ja-JP":"ザ・バッド・プラス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-bill-evans","entity_type":"artist","display_name":"Bill Evans","aliases":["Bill Evans","ビル・エバンス"],"readings":{"ja-JP":"ビル・エヴァンス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-daft-punk","entity_type":"artist","display_name":"Daft Punk","aliases":["Daft Punk"],"readings":{"ja-JP":"ダフト・パンク"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-radiohead","entity_type":"artist","display_name":"Radiohead","aliases":["Radiohead"],"readings":{"ja-JP":"レディオヘッド"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-coldplay","entity_type":"artist","display_name":"Coldplay","aliases":["Coldplay"],"readings":{"ja-JP":"コールドプレイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-khruangbin","entity_type":"artist","display_name":"Khruangbin","aliases":["Khruangbin"],"readings":{"ja-JP":"クルアンビン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-take-five","entity_type":"track","display_name":"Take Five","aliases":["Take Five","テイク・ファイブ","Take 5"],"readings":{"ja-JP":"テイク・ファイヴ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-blue-in-green","entity_type":"track","display_name":"Blue in Green","aliases":["Blue in Green"],"readings":{"ja-JP":"ブルー・イン・グリーン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-moon-river","entity_type":"track","display_name":"Moon River","aliases":["Moon River","ムーン・リヴァー"],"readings":{"ja-JP":"ムーン・リバー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-here-comes-the-sun","entity_type":"track","display_name":"Here Comes the Sun","aliases":["Here Comes the Sun"],"readings":{"ja-JP":"ヒア・カムズ・ザ・サン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-radiolab","entity_type":"podcast","display_name":"Radiolab","aliases":["Radiolab"],"readings":{"ja-JP":"ラジオラボ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-planet-money","entity_type":"podcast","display_name":"Planet Money","aliases":["Planet Money"],"readings":{"ja-JP":"プラネット・マネー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-rick-rubin","entity_type":"guest","display_name":"Rick Rubin","aliases":["Rick Rubin"],"readings":{"ja-JP":"リック・ルービン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-brian-eno","entity_type":"guest","display_name":"Brian Eno","aliases":["Brian Eno"],"readings":{"ja-JP":"ブライアン・イーノ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-oasis","entity_type":"artist","display_name":"Oasis","aliases":["Oasis"],"readings":{"ja-JP":"オアシス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-nirvana","entity_type":"artist","display_name":"Nirvana","aliases":["Nirvana","ニルバーナ"],"readings":{"ja-JP":"ニルヴァーナ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-let-it-be","entity_type":"track","display_name":"Let It Be","aliases":["Let It Be"],"readings":{"ja-JP":"レット・イット・ビー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-bjork","entity_type":"artist","display_name":"Björk","aliases":["Björk","Bjork"],"readings":{"ja-JP":"ビョーク"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-utada-hikaru","entity_type":"artist","display_name":"宇多田ヒカル","aliases":["宇多田ヒカル","Hikaru Utada","Utada Hikaru"],"readings":{"ja-JP":"ウタダヒカル"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-hisaishi-joe","entity_type":"artist","display_name":"久石譲","aliases":["久石譲","Joe Hisaishi"],"readings":{"ja-JP":"ヒサイシジョウ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-sakamoto-ryuichi","entity_type":"artist","display_name":"坂本龍一","aliases":["坂本龍一","Ryuichi Sakamoto"],"readings":{"ja-JP":"サカモトリュウイチ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-spitz","entity_type":"artist","display_name":"スピッツ","aliases":["スピッツ","Spitz"],"readings":{"ja-JP":"スピッツ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-the-beatles","entity_type":"artist","display_name":"The Beatles","aliases":["The Beatles","ビートルズ"],"readings":{"ja-JP":"ザ・ビートルズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-queen","entity_type":"artist","display_name":"Queen","aliases":["Queen"],"readings":{"ja-JP":"クイーン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-diana-krall","entity_type":"artist","display_name":"Diana Krall","aliases":["Diana Krall"],"readings":{"ja-JP":"ダイアナ・クラール"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-john-coltrane","entity_type":"artist","display_name":"John Coltrane","aliases":["John Coltrane"],"readings":{"ja-JP":"ジョン・コルトレーン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-taylor-swift","entity_type":"artist","display_name":"Taylor Swift","aliases":["Taylor Swift","テイラー・スイフト"],"readings":{"ja-JP":"テイラー・スウィフト"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-billie-eilish","entity_type":"artist","display_name":"Billie Eilish","aliases":["Billie Eilish"],"readings":{"ja-JP":"ビリー・アイリッシュ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-bruno-mars","entity_type":"artist","display_name":"Bruno Mars","aliases":["Bruno Mars"],"readings":{"ja-JP":"ブルーノ・マーズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-ed-sheeran","entity_type":"artist","display_name":"Ed Sheeran","aliases":["Ed Sheeran"],"readings":{"ja-JP":"エド・シーラン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-miles-davis","entity_type":"artist","display_name":"Miles Davis","aliases":["Miles Davis","マイルス・デイビス"],"readings":{"ja-JP":"マイルス・デイヴィス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-keith-jarrett","entity_type":"artist","display_name":"Keith Jarrett","aliases":["Keith Jarrett"],"readings":{"ja-JP":"キース・ジャレット"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-brad-mehldau","entity_type":"artist","display_name":"Brad Mehldau","aliases":["Brad Mehldau"],"readings":{"ja-JP":"ブラッド・メルドー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-kamasi-washington","entity_type":"artist","display_name":"Kamasi Washington","aliases":["Kamasi Washington"],"readings":{"ja-JP":"カマシ・ワシントン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-thundercat","entity_type":"artist","display_name":"Thundercat","aliases":["Thundercat"],"readings":{"ja-JP":"サンダーキャット"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-phoebe-bridgers","entity_type":"artist","display_name":"Phoebe Bridgers","aliases":["Phoebe Bridgers"],"readings":{"ja-JP":"フィービー・ブリジャーズ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-sufjan-stevens","entity_type":"artist","display_name":"Sufjan Stevens","aliases":["Sufjan Stevens","スフィアン・スティーブンス"],"readings":{"ja-JP":"スフィアン・スティーヴンス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-fleet-foxes","entity_type":"artist","display_name":"Fleet Foxes","aliases":["Fleet Foxes"],"readings":{"ja-JP":"フリート・フォクシーズ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-tame-impala","entity_type":"artist","display_name":"Tame Impala","aliases":["Tame Impala","テイム・インパラ"],"readings":{"ja-JP":"テーム・インパラ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-vampire-weekend","entity_type":"artist","display_name":"Vampire Weekend","aliases":["Vampire Weekend","バンパイア・ウィークエンド"],"readings":{"ja-JP":"ヴァンパイア・ウィークエンド"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-arctic-monkeys","entity_type":"artist","display_name":"Arctic Monkeys","aliases":["Arctic Monkeys"],"readings":{"ja-JP":"アークティック・モンキーズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-led-zeppelin","entity_type":"artist","display_name":"Led Zeppelin","aliases":["Led Zeppelin"],"readings":{"ja-JP":"レッド・ツェッペリン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-pink-floyd","entity_type":"artist","display_name":"Pink Floyd","aliases":["Pink Floyd"],"readings":{"ja-JP":"ピンク・フロイド"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-earth-wind-fire","entity_type":"artist","display_name":"Earth, Wind & Fire","aliases":["Earth, Wind & Fire","Earth Wind and Fire","アース・ウィンド&ファイアー"],"readings":{"ja-JP":"アース・ウィンド・アンド・ファイアー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-esperanza-spalding","entity_type":"artist","display_name":"Esperanza Spalding","aliases":["Esperanza Spalding"],"readings":{"ja-JP":"エスペランサ・スポルディング"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-robert-glasper","entity_type":"artist","display_name":"Robert Glasper","aliases":["Robert Glasper"],"readings":{"ja-JP":"ロバート・グラスパー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-big-thief","entity_type":"artist","display_name":"Big Thief","aliases":["Big Thief"],"readings":{"ja-JP":"ビッグ・シーフ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-weather-report","entity_type":"artist","display_name":"Weather Report","aliases":["Weather Report"],"readings":{"ja-JP":"ウェザー・リポート"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-bohemian-rhapsody","entity_type":"track","display_name":"Bohemian Rhapsody","aliases":["Bohemian Rhapsody"],"readings":{"ja-JP":"ボヘミアン・ラプソディ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-hey-jude","entity_type":"track","display_name":"Hey Jude","aliases":["Hey Jude"],"readings":{"ja-JP":"ヘイ・ジュード"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-shape-of-you","entity_type":"track","display_name":"Shape of You","aliases":["Shape of You"],"readings":{"ja-JP":"シェイプ・オブ・ユー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-bad-guy","entity_type":"track","display_name":"Bad Guy","aliases":["Bad Guy"],"readings":{"ja-JP":"バッド・ガイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-superstition","entity_type":"track","display_name":"Superstition","aliases":["Superstition","迷信"],"readings":{"ja-JP":"スーパースティション"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-a-love-supreme","entity_type":"track","display_name":"A Love Supreme","aliases":["A Love Supreme","至上の愛","ア・ラブ・シュプリーム"],"readings":{"ja-JP":"ア・ラヴ・シュプリーム"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-round-midnight","entity_type":"track","display_name":"Round Midnight","aliases":["Round Midnight","'Round Midnight"],"readings":{"ja-JP":"ラウンド・ミッドナイト"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-waltz-for-debby","entity_type":"track","display_name":"Waltz for Debby","aliases":["Waltz for Debby","ワルツ・フォー・デビー"],"readings":{"ja-JP":"ワルツ・フォー・デビイ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-don-t-know-why","entity_type":"track","display_name":"Don't Know Why","aliases":["Don't Know Why"],"readings":{"ja-JP":"ドント・ノー・ホワイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-stairway-to-heaven","entity_type":"track","display_name":"Stairway to Heaven","aliases":["Stairway to Heaven","天国への階段"],"readings":{"ja-JP":"ステアウェイ・トゥ・ヘヴン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-wish-you-were-here","entity_type":"track","display_name":"Wish You Were Here","aliases":["Wish You Were Here"],"readings":{"ja-JP":"ウィッシュ・ユー・ワー・ヒア"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-karma-police","entity_type":"track","display_name":"Karma Police","aliases":["Karma Police"],"readings":{"ja-JP":"カーマ・ポリス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-holocene","entity_type":"track","display_name":"Holocene","aliases":["Holocene"],"readings":{"ja-JP":"ホロシーン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-uptown-funk","entity_type":"track","display_name":"Uptown Funk","aliases":["Uptown Funk"],"readings":{"ja-JP":"アップタウン・ファンク"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-anti-hero","entity_type":"track","display_name":"Anti-Hero","aliases":["Anti-Hero","Anti Hero"],"readings":{"ja-JP":"アンチ・ヒーロー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-autumn-leaves","entity_type":"track","display_name":"Autumn Leaves","aliases":["Autumn Leaves","枯葉","オータム・リーブス"],"readings":{"ja-JP":"オータム・リーヴス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-this-american-life","entity_type":"podcast","display_name":"This American Life","aliases":["This American Life"],"readings":{"ja-JP":"ディス・アメリカン・ライフ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-hardcore-history","entity_type":"podcast","display_name":"Hardcore History","aliases":["Hardcore History"],"readings":{"ja-JP":"ハードコア・ヒストリー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-freakonomics-radio","entity_type":"podcast","display_name":"Freakonomics Radio","aliases":["Freakonomics Radio"],"readings":{"ja-JP":"フリーコノミクス・ラジオ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-song-exploder","entity_type":"podcast","display_name":"Song Exploder","aliases":["Song Exploder"],"readings":{"ja-JP":"ソング・エクスプローダー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-hidden-brain","entity_type":"podcast","display_name":"Hidden Brain","aliases":["Hidden Brain"],"readings":{"ja-JP":"ヒドゥン・ブレイン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-darknet-diaries","entity_type":"podcast","display_name":"Darknet Diaries","aliases":["Darknet Diaries"],"readings":{"ja-JP":"ダークネット・ダイアリーズ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-fresh-air","entity_type":"podcast","display_name":"Fresh Air","aliases":["Fresh Air"],"readings":{"ja-JP":"フレッシュ・エア"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-science-vs","entity_type":"podcast","display_name":"Science Vs","aliases":["Science Vs","Science Versus"],"readings":{"ja-JP":"サイエンス・バーサス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-tiny-desk-concert","entity_type":"podcast","display_name":"Tiny Desk Concert","aliases":["Tiny Desk Concert"],"readings":{"ja-JP":"タイニー・デスク・コンサート"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-quincy-jones","entity_type":"guest","display_name":"Quincy Jones","aliases":["Quincy Jones"],"readings":{"ja-JP":"クインシー・ジョーンズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-herbie-hancock","entity_type":"guest","display_name":"Herbie Hancock","aliases":["Herbie Hancock"],"readings":{"ja-JP":"ハービー・ハンコック"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-nile-rodgers","entity_type":"guest","display_name":"Nile Rodgers","aliases":["Nile Rodgers"],"readings":{"ja-JP":"ナイル・ロジャース"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-jacob-collier","entity_type":"guest","display_name":"Jacob Collier","aliases":["Jacob Collier"],"readings":{"ja-JP":"ジェイコブ・コリアー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-questlove","entity_type":"guest","display_name":"Questlove","aliases":["Questlove","クエストラブ"],"readings":{"ja-JP":"クエストラヴ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-pharrell-williams","entity_type":"guest","display_name":"Pharrell Williams","aliases":["Pharrell Williams"],"readings":{"ja-JP":"ファレル・ウィリアムス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-jon-batiste","entity_type":"guest","display_name":"Jon Batiste","aliases":["Jon Batiste"],"readings":{"ja-JP":"ジョン・バティステ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-st-vincent","entity_type":"guest","display_name":"St. Vincent","aliases":["St. Vincent","Saint Vincent","セイント・ビンセント"],"readings":{"ja-JP":"セイント・ヴィンセント"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-finneas","entity_type":"guest","display_name":"Finneas","aliases":["Finneas"],"readings":{"ja-JP":"フィニアス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-green-day","entity_type":"artist","display_name":"Green Day","aliases":["Green Day"],"readings":{"ja-JP":"グリーン・デイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-metallica","entity_type":"artist","display_name":"Metallica","aliases":["Metallica"],"readings":{"ja-JP":"メタリカ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-blur","entity_type":"artist","display_name":"Blur","aliases":["Blur"],"readings":{"ja-JP":"ブラー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-sigur-ros","entity_type":"artist","display_name":"Sigur Rós","aliases":["Sigur Rós","Sigur Ros"],"readings":{"ja-JP":"シガー・ロス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-lady-gaga","entity_type":"artist","display_name":"Lady Gaga","aliases":["Lady Gaga","レディ・ガガ"],"readings":{"ja-JP":"レディー・ガガ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-kraftwerk","entity_type":"artist","display_name":"Kraftwerk","aliases":["Kraftwerk"],"readings":{"ja-JP":"クラフトワーク"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-carpenters","entity_type":"artist","display_name":"Carpenters","aliases":["Carpenters","The Carpenters"],"readings":{"ja-JP":"カーペンターズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-michael-jackson","entity_type":"artist","display_name":"Michael Jackson","aliases":["Michael Jackson"],"readings":{"ja-JP":"マイケル・ジャクソン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-chet-baker","entity_type":"artist","display_name":"Chet Baker","aliases":["Chet Baker"],"readings":{"ja-JP":"チェット・ベイカー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-pat-metheny","entity_type":"artist","display_name":"Pat Metheny","aliases":["Pat Metheny"],"readings":{"ja-JP":"パット・メセニー"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-imagine","entity_type":"track","display_name":"Imagine","aliases":["Imagine"],"readings":{"ja-JP":"イマジン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-thriller","entity_type":"track","display_name":"Thriller","aliases":["Thriller"],"readings":{"ja-JP":"スリラー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-smells-like-teen-spirit","entity_type":"track","display_name":"Smells Like Teen Spirit","aliases":["Smells Like Teen Spirit"],"readings":{"ja-JP":"スメルズ・ライク・ティーン・スピリット"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-my-favorite-things","entity_type":"track","display_name":"My Favorite Things","aliases":["My Favorite Things","マイ・フェイバリット・シングス"],"readings":{"ja-JP":"マイ・フェイヴァリット・シングス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-hotel-california","entity_type":"track","display_name":"Hotel California","aliases":["Hotel California"],"readings":{"ja-JP":"ホテル・カリフォルニア"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-moanin","entity_type":"track","display_name":"Moanin'","aliases":["Moanin'","Moanin"],"readings":{"ja-JP":"モーニン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-the-daily","entity_type":"podcast","display_name":"The Daily","aliases":["The Daily"],"readings":{"ja-JP":"ザ・デイリー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-paul-mccartney","entity_type":"guest","display_name":"Paul McCartney","aliases":["Paul McCartney"],"readings":{"ja-JP":"ポール・マッカートニー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-yonezu-kenshi","entity_type":"artist","display_name":"米津玄師","aliases":["米津玄師","Kenshi Yonezu"],"readings":{"ja-JP":"ヨネヅケンシ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-sheena-ringo","entity_type":"artist","display_name":"椎名林檎","aliases":["椎名林檎","Ringo Sheena"],"readings":{"ja-JP":"シイナリンゴ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-aimyon","entity_type":"artist","display_name":"あいみょん","aliases":["あいみょん","Aimyon"],"readings":{"ja-JP":"アイミョン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-hoshino-gen","entity_type":"artist","display_name":"星野源","aliases":["星野源","Gen Hoshino"],"readings":{"ja-JP":"ホシノゲン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-fujii-kaze","entity_type":"artist","display_name":"藤井風","aliases":["藤井風","Fujii Kaze"],"readings":{"ja-JP":"フジイカゼ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-sakanaction","entity_type":"artist","display_name":"サカナクション","aliases":["サカナクション","Sakanaction"],"readings":{"ja-JP":"サカナクション"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-nakajima-miyuki","entity_type":"artist","display_name":"中島みゆき","aliases":["中島みゆき","Miyuki Nakajima"],"readings":{"ja-JP":"ナカジマミユキ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-matsutoya-yumi","entity_type":"artist","display_name":"松任谷由実","aliases":["松任谷由実","Yumi Matsutoya","ユーミン"],"readings":{"ja-JP":"マツトウヤユミ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-yamashita-tatsuro","entity_type":"artist","display_name":"山下達郎","aliases":["山下達郎","Tatsuro Yamashita"],"readings":{"ja-JP":"ヤマシタタツロウ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-uehara-hiromi","entity_type":"artist","display_name":"上原ひろみ","aliases":["上原ひろみ","Hiromi Uehara"],"readings":{"ja-JP":"ウエハラヒロミ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-plastic-love","entity_type":"track","display_name":"プラスティック・ラブ","aliases":["プラスティック・ラブ","Plastic Love","プラスチック・ラブ"],"readings":{"ja-JP":"プラスティック・ラブ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-yoru-ni-kakeru","entity_type":"track","display_name":"夜に駆ける","aliases":["夜に駆ける","Yoru ni Kakeru"],"readings":{"ja-JP":"ヨルニカケル"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-beyonce","entity_type":"artist","display_name":"Beyoncé","aliases":["Beyoncé","Beyonce"],"readings":{"ja-JP":"ビヨンセ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-rihanna","entity_type":"artist","display_name":"Rihanna","aliases":["Rihanna"],"readings":{"ja-JP":"リアーナ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-kendrick-lamar","entity_type":"artist","display_name":"Kendrick Lamar","aliases":["Kendrick Lamar"],"readings":{"ja-JP":"ケンドリック・ラマー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-the-rolling-stones","entity_type":"artist","display_name":"The Rolling Stones","aliases":["The Rolling Stones","ローリング・ストーンズ"],"readings":{"ja-JP":"ザ・ローリング・ストーンズ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-david-bowie","entity_type":"artist","display_name":"David Bowie","aliases":["David Bowie","デビッド・ボウイ"],"readings":{"ja-JP":"デヴィッド・ボウイ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-prince","entity_type":"artist","display_name":"Prince","aliases":["Prince"],"readings":{"ja-JP":"プリンス"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-madonna","entity_type":"artist","display_name":"Madonna","aliases":["Madonna"],"readings":{"ja-JP":"マドンナ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-elton-john","entity_type":"artist","display_name":"Elton John","aliases":["Elton John"],"readings":{"ja-JP":"エルトン・ジョン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-bob-dylan","entity_type":"artist","display_name":"Bob Dylan","aliases":["Bob Dylan"],"readings":{"ja-JP":"ボブ・ディラン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-joni-mitchell","entity_type":"artist","display_name":"Joni Mitchell","aliases":["Joni Mitchell"],"readings":{"ja-JP":"ジョニ・ミッチェル"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-nina-simone","entity_type":"artist","display_name":"Nina Simone","aliases":["Nina Simone"],"readings":{"ja-JP":"ニーナ・シモン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-ella-fitzgerald","entity_type":"artist","display_name":"Ella Fitzgerald","aliases":["Ella Fitzgerald"],"readings":{"ja-JP":"エラ・フィッツジェラルド"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-louis-armstrong","entity_type":"artist","display_name":"Louis Armstrong","aliases":["Louis Armstrong"],"readings":{"ja-JP":"ルイ・アームストロング"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-duke-ellington","entity_type":"artist","display_name":"Duke Ellington","aliases":["Duke Ellington"],"readings":{"ja-JP":"デューク・エリントン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-charles-mingus","entity_type":"artist","display_name":"Charles Mingus","aliases":["Charles Mingus"],"readings":{"ja-JP":"チャールズ・ミンガス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-thelonious-monk","entity_type":"artist","display_name":"Thelonious Monk","aliases":["Thelonious Monk"],"readings":{"ja-JP":"セロニアス・モンク"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-wayne-shorter","entity_type":"artist","display_name":"Wayne Shorter","aliases":["Wayne Shorter"],"readings":{"ja-JP":"ウェイン・ショーター"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-chick-corea","entity_type":"artist","display_name":"Chick Corea","aliases":["Chick Corea"],"readings":{"ja-JP":"チック・コリア"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-sade","entity_type":"artist","display_name":"Sade","aliases":["Sade"],"readings":{"ja-JP":"シャーデー"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-james-brown","entity_type":"artist","display_name":"James Brown","aliases":["James Brown","ジェームズ・ブラウン"],"readings":{"ja-JP":"ジェームス・ブラウン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-king-crimson","entity_type":"artist","display_name":"King Crimson","aliases":["King Crimson"],"readings":{"ja-JP":"キング・クリムゾン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-tom-waits","entity_type":"artist","display_name":"Tom Waits","aliases":["Tom Waits"],"readings":{"ja-JP":"トム・ウェイツ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-kings-of-leon","entity_type":"artist","display_name":"Kings of Leon","aliases":["Kings of Leon"],"readings":{"ja-JP":"キングス・オブ・レオン"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-purple-rain","entity_type":"track","display_name":"Purple Rain","aliases":["Purple Rain"],"readings":{"ja-JP":"パープル・レイン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-billie-jean","entity_type":"track","display_name":"Billie Jean","aliases":["Billie Jean"],"readings":{"ja-JP":"ビリー・ジーン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-like-a-rolling-stone","entity_type":"track","display_name":"Like a Rolling Stone","aliases":["Like a Rolling Stone"],"readings":{"ja-JP":"ライク・ア・ローリング・ストーン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-hallelujah","entity_type":"track","display_name":"Hallelujah","aliases":["Hallelujah"],"readings":{"ja-JP":"ハレルヤ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-creep","entity_type":"track","display_name":"Creep","aliases":["Creep"],"readings":{"ja-JP":"クリープ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-viva-la-vida","entity_type":"track","display_name":"Viva la Vida","aliases":["Viva la Vida","美しき生命"],"readings":{"ja-JP":"ビバ・ラ・ビダ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-dancing-queen","entity_type":"track","display_name":"Dancing Queen","aliases":["Dancing Queen"],"readings":{"ja-JP":"ダンシング・クイーン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"track-blue-monk","entity_type":"track","display_name":"Blue Monk","aliases":["Blue Monk"],"readings":{"ja-JP":"ブルー・モンク"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"track-blackbird","entity_type":"track","display_name":"Blackbird","aliases":["Blackbird"],"readings":{"ja-JP":"ブラックバード"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-the-moth","entity_type":"podcast","display_name":"The Moth","aliases":["The Moth"],"readings":{"ja-JP":"ザ・モス"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-reply-all","entity_type":"podcast","display_name":"Reply All","aliases":["Reply All"],"readings":{"ja-JP":"リプライ・オール"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"podcast-stuff-you-should-know","entity_type":"podcast","display_name":"Stuff You Should Know","aliases":["Stuff You Should Know"],"readings":{"ja-JP":"スタッフ・ユー・シュッド・ノウ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"podcast-invisibilia","entity_type":"podcast","display_name":"Invisibilia","aliases":["Invisibilia"],"readings":{"ja-JP":"インビジビリア"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-thom-yorke","entity_type":"guest","display_name":"Thom Yorke","aliases":["Thom Yorke"],"readings":{"ja-JP":"トム・ヨーク"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-dave-grohl","entity_type":"guest","display_name":"Dave Grohl","aliases":["Dave Grohl","デイブ・グロール"],"readings":{"ja-JP":"デイヴ・グロール"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"guest-jack-antonoff","entity_type":"guest","display_name":"Jack Antonoff","aliases":["Jack Antonoff"],"readings":{"ja-JP":"ジャック・アントノフ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"guest-billy-joel","entity_type":"guest","display_name":"Billy Joel","aliases":["Billy Joel"],"readings":{"ja-JP":"ビリー・ジョエル"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-tokyo-jihen","entity_type":"artist","display_name":"東京事変","aliases":["東京事変","Tokyo Jihen","Tokyo Incidents"],"readings":{"ja-JP":"トウキョウジヘン"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-onuki-taeko","entity_type":"artist","display_name":"大貫妙子","aliases":["大貫妙子","Taeko Onuki"],"readings":{"ja-JP":"オオヌキタエコ"},"stratum":"uncommon","source":"curated-2026-12-09"}
+{"entity_id":"artist-hosono-haruomi","entity_type":"artist","display_name":"細野晴臣","aliases":["細野晴臣","Haruomi Hosono"],"readings":{"ja-JP":"ホソノハルオミ"},"stratum":"common","source":"curated-2026-12-09"}
+{"entity_id":"artist-takeuchi-mariya","entity_type":"artist","display_name":"竹内まりや","aliases":["竹内まりや","Mariya Takeuchi"],"readings":{"ja-JP":"タケウチマリヤ"},"stratum":"common","source":"curated-2026-12-09"}

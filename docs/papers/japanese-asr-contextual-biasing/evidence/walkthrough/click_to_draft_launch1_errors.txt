@@ -1,0 +1,4 @@
+learnit-deck/learnit-deckUITests/learnit_deckUITests.swift:156: error: -[learnit_deckUITests.learnit_deckUITests testAudioClipBecomesAnEditableDraftAndNothingIsExported] : Failed to get matching snapshots: Lost connection to the application (pid 62296). (Underlying Error: Couldn’t communicate with a helper application. Try your operation again. If that fails, quit and relaunch the application and try again. connection to service created from an endpoint)
+	 Executed 1 test, with 1 failure (0 unexpected) in 110.219 (110.219) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 110.219 (110.220) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 110.219 (110.220) seconds

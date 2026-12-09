@@ -150,6 +150,9 @@ struct MediaCardView: View {
                 } label: {
                     Label("Add source", systemImage: "paperclip")
                 }
+                // An icon-only toolbar menu is otherwise announced by its symbol ("Attachments").
+                .accessibilityLabel("Add source")
+                .accessibilityIdentifier("add-source")
                 .disabled(busy || recorder != nil)
             }
             ToolbarItem(placement: .primaryAction) {
@@ -869,11 +872,7 @@ struct MediaCardView: View {
     }
 
     private func transcribe(_ project: String, _ command: String, _ input: URL, _ language: String) async throws -> String {
-        try await Task.detached(priority: .userInitiated) {
-            let output = try AppCLI.run(project, command: command,
-                                       arguments: ["--language", language, "--", input.path], accessing: input)
-            return try AppCLI.result(TranscriptionDraft.self, from: output).text
-        }.value
+        try await AppCLI.draftText(project: project, command: command, input: input, language: language)
     }
 
     private func selectedImage(from image: NSImage) throws -> CGImage {

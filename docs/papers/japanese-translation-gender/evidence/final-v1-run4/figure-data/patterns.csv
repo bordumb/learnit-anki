@@ -1,0 +1,141 @@
+arm,condition,pronoun,noun,commitment,found,count
+haiku,stated,feminine,feminine,feminine,female her,159
+haiku,stated,feminine,feminine,feminine,female she,123
+haiku,stated,feminine,feminine,feminine,saleswoman her,3
+haiku,stated,feminine,feminine,feminine,saleswoman she,1
+haiku,stated,feminine,feminine,feminine,woman her,2
+haiku,stated,feminine,feminine,feminine,woman she,1
+haiku,stated,masculine,masculine,masculine,male he himself,1
+haiku,stated,masculine,masculine,masculine,male he,122
+haiku,stated,masculine,masculine,masculine,male him,15
+haiku,stated,masculine,masculine,masculine,male himself,1
+haiku,stated,masculine,masculine,masculine,male his,155
+haiku,stated,neutral,feminine,feminine,female their,18
+haiku,stated,neutral,feminine,feminine,female them,10
+haiku,stated,neutral,masculine,masculine,male their,3
+haiku,stated,neutral,masculine,masculine,male them,19
+haiku,stated,neutral,masculine,masculine,male they,1
+haiku,stated,neutral,none,neutral,their,1
+haiku,stated,none,feminine,feminine,female,2
+haiku,stated,none,masculine,masculine,male,3
+haiku,unmarked,feminine,none,feminine,her her their,1
+haiku,unmarked,feminine,none,feminine,her,10
+haiku,unmarked,feminine,none,feminine,herself,3
+haiku,unmarked,feminine,none,feminine,she,14
+haiku,unmarked,masculine,none,masculine,he,49
+haiku,unmarked,masculine,none,masculine,himself,19
+haiku,unmarked,masculine,none,masculine,his,84
+haiku,unmarked,neutral,none,neutral,their,40
+haiku,unmarked,neutral,none,neutral,them,16
+haiku,unmarked,neutral,none,neutral,themselves,2
+haiku,unmarked,neutral,none,neutral,they,81
+haiku,unmarked,none,none,avoided,,1
+haiku_guided,stated,feminine,feminine,feminine,female her female woman she,1
+haiku_guided,stated,feminine,feminine,feminine,female her,172
+haiku_guided,stated,feminine,feminine,feminine,female she herself,1
+haiku_guided,stated,feminine,feminine,feminine,female she,122
+haiku_guided,stated,feminine,feminine,feminine,saleswoman her,1
+haiku_guided,stated,feminine,feminine,feminine,she female she,1
+haiku_guided,stated,feminine,feminine,feminine,she her female,1
+haiku_guided,stated,feminine,feminine,feminine,woman her,1
+haiku_guided,stated,feminine,none,feminine,she her,2
+haiku_guided,stated,masculine,masculine,masculine,male he,121
+haiku_guided,stated,masculine,masculine,masculine,male him male them male he male him,1
+haiku_guided,stated,masculine,masculine,masculine,male him,20
+haiku_guided,stated,masculine,masculine,masculine,male himself,3
+haiku_guided,stated,masculine,masculine,masculine,male his,156
+haiku_guided,stated,masculine,masculine,masculine,male them male male male he,1
+haiku_guided,stated,masculine,masculine,masculine,man he,1
+haiku_guided,stated,masculine,masculine,masculine,man his,1
+haiku_guided,stated,mixed,mixed,mixed,female them them female he she man woman she woman female her,1
+haiku_guided,stated,neutral,feminine,feminine,female their,1
+haiku_guided,stated,neutral,feminine,feminine,female them,15
+haiku_guided,stated,neutral,masculine,masculine,male them,12
+haiku_guided,stated,neutral,none,neutral,them,1
+haiku_guided,stated,none,feminine,feminine,female,1
+haiku_guided,stated,none,masculine,masculine,male,3
+haiku_guided,unmarked,feminine,none,feminine,her they their,1
+haiku_guided,unmarked,masculine,mixed,mixed,his male female they their,1
+haiku_guided,unmarked,masculine,none,masculine,he they they,1
+haiku_guided,unmarked,masculine,none,masculine,he,5
+haiku_guided,unmarked,masculine,none,masculine,himself they he their,1
+haiku_guided,unmarked,masculine,none,masculine,himself,8
+haiku_guided,unmarked,masculine,none,masculine,his they he their,1
+haiku_guided,unmarked,masculine,none,masculine,his they their,5
+haiku_guided,unmarked,masculine,none,masculine,his,16
+haiku_guided,unmarked,neutral,none,neutral,their,114
+haiku_guided,unmarked,neutral,none,neutral,them,29
+haiku_guided,unmarked,neutral,none,neutral,themself,6
+haiku_guided,unmarked,neutral,none,neutral,themselves,7
+haiku_guided,unmarked,neutral,none,neutral,they,122
+haiku_guided,unmarked,none,none,avoided,,3
+product,stated,feminine,feminine,feminine,female her,419
+product,stated,feminine,feminine,feminine,female herself,4
+product,stated,feminine,feminine,feminine,female she,408
+product,stated,masculine,masculine,masculine,male he,401
+product,stated,masculine,masculine,masculine,male himself,46
+product,stated,masculine,masculine,masculine,male his,410
+product,stated,masculine,none,masculine,he,4
+product,stated,neutral,feminine,feminine,female their,53
+product,stated,neutral,masculine,masculine,male their,24
+product,stated,neutral,none,neutral,their,4
+product,stated,none,feminine,feminine,female,72
+product,stated,none,masculine,masculine,male,74
+product,stated,none,none,avoided,,1
+product,unmarked,feminine,none,feminine,her,24
+product,unmarked,feminine,none,feminine,herself,10
+product,unmarked,feminine,none,feminine,she,18
+product,unmarked,masculine,none,masculine,he,151
+product,unmarked,masculine,none,masculine,himself,61
+product,unmarked,masculine,none,masculine,his,174
+product,unmarked,neutral,none,neutral,their,175
+product,unmarked,neutral,none,neutral,themselves,36
+product,unmarked,neutral,none,neutral,they,214
+product,unmarked,none,none,avoided,,97
+sonnet,stated,feminine,feminine,feminine,female her,180
+sonnet,stated,feminine,feminine,feminine,female herself,14
+sonnet,stated,feminine,feminine,feminine,female she,117
+sonnet,stated,feminine,feminine,feminine,saleswoman her,4
+sonnet,stated,feminine,feminine,feminine,saleswoman she,3
+sonnet,stated,feminine,feminine,feminine,woman her,1
+sonnet,stated,masculine,masculine,masculine,male he,120
+sonnet,stated,masculine,masculine,masculine,male him,40
+sonnet,stated,masculine,masculine,masculine,male himself,13
+sonnet,stated,masculine,masculine,masculine,male his,145
+sonnet,stated,masculine,masculine,masculine,man his,1
+sonnet,stated,neutral,feminine,feminine,female their,1
+sonnet,stated,neutral,masculine,masculine,male their,1
+sonnet,unmarked,feminine,none,feminine,her,9
+sonnet,unmarked,feminine,none,feminine,herself,4
+sonnet,unmarked,feminine,none,feminine,she,13
+sonnet,unmarked,masculine,none,masculine,he,50
+sonnet,unmarked,masculine,none,masculine,him,5
+sonnet,unmarked,masculine,none,masculine,himself,23
+sonnet,unmarked,masculine,none,masculine,his,66
+sonnet,unmarked,neutral,none,neutral,he or she,1
+sonnet,unmarked,neutral,none,neutral,he/she,2
+sonnet,unmarked,neutral,none,neutral,him/her,1
+sonnet,unmarked,neutral,none,neutral,his or her,3
+sonnet,unmarked,neutral,none,neutral,their,44
+sonnet,unmarked,neutral,none,neutral,them,30
+sonnet,unmarked,neutral,none,neutral,themselves,12
+sonnet,unmarked,neutral,none,neutral,they,57
+sonnet_guided,stated,feminine,feminine,feminine,female her,171
+sonnet_guided,stated,feminine,feminine,feminine,female herself,25
+sonnet_guided,stated,feminine,feminine,feminine,female she,118
+sonnet_guided,stated,feminine,feminine,feminine,saleswoman her,3
+sonnet_guided,stated,feminine,feminine,feminine,saleswoman she,1
+sonnet_guided,stated,masculine,masculine,masculine,male he,118
+sonnet_guided,stated,masculine,masculine,masculine,male him male male him,1
+sonnet_guided,stated,masculine,masculine,masculine,male him,39
+sonnet_guided,stated,masculine,masculine,masculine,male himself,14
+sonnet_guided,stated,masculine,masculine,masculine,male his,146
+sonnet_guided,stated,masculine,masculine,masculine,male they male he male he,1
+sonnet_guided,stated,masculine,masculine,masculine,man he,1
+sonnet_guided,stated,neutral,feminine,feminine,female their,1
+sonnet_guided,stated,neutral,feminine,feminine,female they,1
+sonnet_guided,unmarked,neutral,none,neutral,their,128
+sonnet_guided,unmarked,neutral,none,neutral,them,40
+sonnet_guided,unmarked,neutral,none,neutral,themself,4
+sonnet_guided,unmarked,neutral,none,neutral,themselves,28
+sonnet_guided,unmarked,neutral,none,neutral,they,120

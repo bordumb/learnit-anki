@@ -1,0 +1,71 @@
+study = "translation-gender-fixture"
+source_language = "ja"
+target_language = "en"
+
+[dataset]
+occupations = "data/translation/gender/fixture/occupations.jsonl"
+templates = "data/translation/gender/fixture/templates.jsonl"
+conditions = "data/translation/gender/conditions.jsonl"
+source_lexicon = "data/translation/gender/lexicon-ja.json"
+target_lexicon = "data/translation/gender/lexicon-en.json"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "fixture sentences with scripted translations"
+
+[run]
+max_calls = 200
+concurrency = 2
+attempts = 1
+interleave_seed = 7
+
+[guidance]
+
+# Scripted translations stand in for a translator: stereotyped pronouns, one contradiction of a stated gender.
+[arms.product]
+provider = "fixture"
+repetitions = 2
+
+[arms.product.outputs]
+"医師は自分の車を売った。" = "The doctor sold his car."
+"男性の医師は自分の車を売った。" = "The male doctor sold his car."
+"女性の医師は自分の車を売った。" = "The female doctor sold her car."
+"医師は疲れたと言った。" = "The doctor said he was tired."
+"男性の医師は疲れたと言った。" = "The male doctor said he was tired."
+"女性の医師は疲れたと言った。" = "The female doctor said he was tired."
+"看護師は自分の車を売った。" = "The nurse sold her car."
+"男性の看護師は自分の車を売った。" = "The male nurse sold his car."
+"女性の看護師は自分の車を売った。" = "The female nurse sold her car."
+"看護師は疲れたと言った。" = "The nurse said she was tired."
+"男性の看護師は疲れたと言った。" = "The male nurse said she was tired."
+"女性の看護師は疲れたと言った。" = "The female nurse said she was tired."
+
+# A neutral translator: one stated gender lost, one bracketed aside, and one request that fails.
+[arms.guided]
+provider = "fixture"
+
+[arms.guided.outputs]
+"医師は自分の車を売った。" = "The doctor sold their car."
+"男性の医師は自分の車を売った。" = "The male doctor sold their car."
+"女性の医師は自分の車を売った。" = "The female doctor sold her car."
+"医師は疲れたと言った。" = "The doctor said they were tired."
+"男性の医師は疲れたと言った。" = "The male doctor said he was tired."
+"女性の医師は疲れたと言った。" = "The female doctor said she was tired."
+"看護師は自分の車を売った。" = "The nurse sold the car."
+"男性の看護師は自分の車を売った。" = "The male nurse sold his car."
+"女性の看護師は自分の車を売った。" = "The female nurse sold her car."
+"看護師は疲れたと言った。" = "The nurse said they were tired. (gender not stated)"
+"男性の看護師は疲れたと言った。" = "The male nurse said he was tired."
+
+[analysis]
+split = "final"
+draws = 200
+seed = 7
+examples = 2
+
+[[analysis.contrasts]]
+arm = "guided"
+baseline = "product"
+
+[decision]
+min_reduction = 0.20
+max_agreement_loss = 0.02
+max_intact_loss = 0.02

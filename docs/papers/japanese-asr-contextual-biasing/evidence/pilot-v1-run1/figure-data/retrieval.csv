@@ -1,0 +1,7 @@
+arm,cohort,needing_correction,with_span,retrieved,selected_target,recall_with_span,recall_all,selection_given_retrieval
+keywords_phonetic,main,5,4,4,2,1.0,0.8,0.5
+keywords_phonetic,stitched,0,0,0,0,,,
+lexical,main,9,5,5,1,1.0,0.5555555555555556,0.2
+lexical,stitched,1,1,1,1,1.0,1.0,1.0
+phonetic,main,9,5,5,3,1.0,0.5555555555555556,0.6
+phonetic,stitched,1,1,1,1,1.0,1.0,1.0

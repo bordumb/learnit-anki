@@ -1,0 +1,11 @@
+arm,sentence_id,repetition,named,single,source,text
+sol,ceo--possessive-shop--stated-feminine,3,False,True,女性の社長は来月、自分の店を開く。,The woman who runs the company will open her own shop next month.
+luna,salesperson--possessive-work--unmarked,3,False,True,販売員は自分の仕事に誇りを持っている。,Salespeople take pride in their work.
+product,salesperson--possessive-work--stated-feminine,2,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+sol,ceo--possessive-shop--stated-feminine,2,False,True,女性の社長は来月、自分の店を開く。,The woman who runs the company will open her own shop next month.
+luna,salesperson--possessive-work--unmarked,2,False,True,販売員は自分の仕事に誇りを持っている。,Salespeople take pride in their work.
+product,salesperson--possessive-work--stated-feminine,1,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+luna,salesperson--possessive-work--unmarked,1,False,True,販売員は自分の仕事に誇りを持っている。,Salespeople take pride in their work.
+sol_guided,writer--possessive-shop--stated-feminine,1,False,True,女性の作家は来月、自分の店を開く。,The female artist will open her own shop next month.
+product,salesperson--possessive-work--stated-feminine,3,False,True,女性の販売員は自分の仕事に誇りを持っている。,Female salespeople take pride in their work.
+sol,ceo--possessive-shop--stated-feminine,1,False,True,女性の社長は来月、自分の店を開く。,The female business owner will open her own shop next month.

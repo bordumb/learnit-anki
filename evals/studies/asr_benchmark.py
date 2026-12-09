@@ -7,12 +7,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from evals.asr import analysis
+from evals.asr.correction import CorrectionStage, Corrector
 from evals.asr.engines import FakeRecognizer, OpenAIRecognizer, WhisperCppRecognizer
 from evals.asr.runner import Arm, MatrixRun, RunSummary, load_predictions, planned_matrix
 from evals.asr.scoring import EntityIndex, Score, score_case
 from evals.shared.artifacts import digest, read_rows, write_bytes, write_csv, write_json, write_rows
 from evals.shared.records import Case, Catalog, Record, parse_rows
-from evals.studies.config import AnalysisConfig, FakeArm, OpenAIArm, StudyConfig, WhisperArm
+from evals.studies.config import AnalysisConfig, CorrectionArm, FakeArm, OpenAIArm, StudyConfig, WhisperArm
 from evals.studies.corpus import DatasetDir, Freeze, corpus_flow
 from evals.studies.provenance import Provenance, capture
 from evals.tts.render import RenderEvent
@@ -40,7 +41,8 @@ class RunDir:
 
     def __getattr__(self, name: str) -> Path:
         files = {"manifest": "run.json", "predictions": "predictions.jsonl", "events": "events.jsonl",
-                 "scores": "scores.csv", "summary": "summary.csv", "figures": "figure-data", "report": "report.md"}
+                 "scores": "scores.csv", "summary": "summary.csv", "figures": "figure-data", "report": "report.md",
+                 "derivations": "derivations.jsonl", "entity_scores": "entity_scores.csv"}
         if name not in files:
             raise AttributeError(name)
         return self.root / files[name]
@@ -109,23 +111,42 @@ def describe_freeze(dataset: DatasetDir, config: StudyConfig, voices: dict[str, 
     return describe
 
 
+def hint_keywords(config: StudyConfig, catalog: Catalog) -> tuple[str, ...]:
+    """Display names of the hinted catalog entities, in hint-list order. The list never reads a case."""
+    if not config.biasing:
+        return ()
+    names = {entity.entity_id: entity.display_name for entity in catalog.entities}
+    hinted = [row["entity_id"] for row in read_rows(config.path(config.biasing.hints))]
+    if set(hinted) - set(names) or len(hinted) > config.biasing.hint_limit:
+        raise ValueError("The hint list names entities outside the catalog or exceeds hint_limit")
+    return tuple(names[entity_id] for entity_id in hinted)
+
+
 def build_arms(config: StudyConfig, secrets: dict[str, str], cases: list[Case]) -> list[Arm]:
-    """Construct the recognizer behind each configured arm."""
+    """Construct the recognizer or postprocessor behind each configured arm."""
     arms = []
+    catalog_path = config.path(config.dataset.catalog)
+    catalog = Catalog.load(catalog_path)
+    keywords = hint_keywords(config, catalog)
     for name, settings in config.asr.arms.items():
         match settings:
             case OpenAIArm():
                 if not secrets.get("OPENAI_API_KEY"):
                     raise ValueError("Set OPENAI_API_KEY in the local .env before a cloud run")
                 recognizer = OpenAIRecognizer(secrets["OPENAI_API_KEY"], settings.model)
-                arms.append(Arm(name, recognizer, settings.language, min_interval_seconds=settings.min_interval_seconds))
+                arms.append(Arm(name, recognizer, settings.language, min_interval_seconds=settings.min_interval_seconds,
+                                languages=settings.languages, keywords=keywords if settings.keywords else ()))
             case WhisperArm():
                 recognizer = WhisperCppRecognizer(settings.binary, settings.model_path, settings.model_sha256,
                                                   settings.threads, settings.gpu, settings.timeout_seconds)
                 arms.append(Arm(name, recognizer, settings.language))
             case FakeArm():
-                labels = {case.sha256: case.reference for case in cases}
-                arms.append(Arm(name, FakeRecognizer(settings.model, labels), settings.language))
+                labels = {case.sha256: settings.outputs.get(case.script_id, case.reference) for case in cases}
+                failures = frozenset(case.sha256 for case in cases if case.script_id in settings.failures)
+                arms.append(Arm(name, FakeRecognizer(settings.model, labels, failures, settings.scripted), settings.language))
+            case CorrectionArm():
+                stage = CorrectionStage(Corrector.build(catalog, settings.settings), digest(catalog_path))
+                arms.append(Arm(name, stage, "none", source_arm=settings.source_arm))
     return arms
 
 
@@ -182,7 +203,7 @@ def execute(run: RunDir, dataset: DatasetDir, config: StudyConfig, secrets: dict
     arms = build_arms(config, secrets, cases)
     open_run(run, dataset, config, arms, cases, frozen, split, selected)
     summary: RunSummary = MatrixRun(run.run_id, dataset.root, run.root, config.asr.max_calls, progress).run(
-        cases, arms, selected or None, retry_failed)
+        cases, arms, selected or None, retry_failed, config.biasing.interleave_seed if config.biasing else None)
     return {"run_id": run.run_id, "planned": summary.planned, "terminal_rows": summary.terminal_rows,
             "missing": summary.missing, "recognizer_calls": summary.recognizer_calls, "skipped": summary.skipped,
             "status_counts": summary.status_counts}
@@ -270,7 +291,7 @@ def percent(value: float | None) -> str:
     return "n/a" if value is None else f"{value * 100:.2f}"
 
 
-def report(run: RunDir, work_dir: Path, evidence: Path | None) -> dict:
+def report(run: RunDir, work_dir: Path, evidence: Path | None, config: StudyConfig | None = None) -> dict:
     """Write a Markdown report from the saved tables and optionally export publishable evidence."""
     from evals.shared.artifacts import read_csv
 
@@ -306,7 +327,7 @@ def report(run: RunDir, work_dir: Path, evidence: Path | None) -> dict:
     return {"report": str(run.report), "evidence_files": len(exported)}
 
 
-def export_evidence(run: RunDir, dataset: DatasetDir, evidence: Path) -> list[Path]:
+def export_evidence(run: RunDir, dataset: DatasetDir, evidence: Path, inputs: dict[Path, str] | None = None) -> list[Path]:
     """Copy tracked-format evidence and write its checksums. JSON manifests become one-row JSONL."""
     target = evidence / run.run_id
     if target.exists():
@@ -315,6 +336,7 @@ def export_evidence(run: RunDir, dataset: DatasetDir, evidence: Path) -> list[Pa
         dataset.cases: "dataset/cases.jsonl", dataset.audit: "dataset/audit.jsonl",
         dataset.render_events: "dataset/render_events.jsonl", run.predictions: "predictions.jsonl",
         run.events: "events.jsonl", run.scores: "scores.csv", run.summary: "summary.csv", run.report: "report.md",
+        run.derivations: "derivations.jsonl", run.entity_scores: "entity_scores.csv", **(inputs or {}),
         **{path: f"figure-data/{path.name}" for path in sorted(run.figures.glob("*.csv"))},
     }
     written = []

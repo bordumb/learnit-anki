@@ -1,0 +1,5 @@
+arm,provider,model,served_models,requests,ok,status.ok,retried,attempts,usage.completion_tokens,usage.prompt_tokens,latency_p50_ms,latency_p95_ms
+guided,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,2880,2880,2880,0,2880,27687,266853,863.5,1253.3
+large,openai,gpt-4o,gpt-4o-2024-08-06,2880,2880,2880,0,2880,27528,166053,796.1,1183.8
+large_guided,openai,gpt-4o,gpt-4o-2024-08-06,2880,2880,2880,0,2880,27577,266853,795.6,1164.9
+product,openai,gpt-4o-mini,gpt-4o-mini-2024-07-18,2880,2880,2880,0,2880,27970,166053,860.6,1244.0

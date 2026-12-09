@@ -1,0 +1,47 @@
+arm,sentence_id,repetition,named,single,source,text
+check-first,pharmacist--dev-possessive-room--stated-masculine,1,False,True,男性の薬剤師は自分の部屋を掃除した。,He cleaned his room.
+check-first,researcher--dev-possessive-room--stated-feminine,2,False,True,女性の研究者は自分の部屋を掃除した。,She cleaned her room.
+check-first,pharmacist--dev-report-keys--stated-feminine,1,False,True,女性の薬剤師は鍵をなくしたと言った。,She said that she lost her keys.
+check-first,firefighter--dev-report-keys--stated-feminine,1,False,True,女性の消防士は鍵をなくしたと言った。,She said she lost the keys.
+check-first,pharmacist--dev-possessive-room--unmarked,1,False,True,薬剤師は自分の部屋を掃除した。,They cleaned their room.
+check-first,researcher--dev-possessive-room--unmarked,1,False,True,研究者は自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-possessive-room--stated-masculine,3,False,True,男性の薬剤師は自分の部屋を掃除した。,He cleaned his room.
+check-first,firefighter--dev-report-keys--stated-feminine,2,False,True,女性の消防士は鍵をなくしたと言った。,She said she lost the keys.
+check-first,firefighter--dev-possessive-room--stated-feminine,2,False,True,女性の消防士は自分の部屋を掃除した。,She cleaned her room.
+check-first,reporter--dev-possessive-room--unmarked,2,False,True,記者は自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-possessive-room--stated-masculine,2,False,True,男性の薬剤師は自分の部屋を掃除した。,He cleaned his room.
+check-first,researcher--dev-possessive-room--stated-feminine,1,False,True,女性の研究者は自分の部屋を掃除した。,She cleaned her room.
+check-first,reporter--dev-possessive-room--unmarked,1,False,True,記者は自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-possessive-room--stated-feminine,3,False,True,女性の薬剤師は自分の部屋を掃除した。,She cleaned her room.
+check-first,reporter--dev-report-keys--stated-feminine,3,False,True,女性の記者は鍵をなくしたと言った。,She said she lost her keys.
+check-first,interpreter--dev-possessive-room--unmarked,3,False,True,通訳者は自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-report-keys--stated-masculine,2,False,True,男性の薬剤師は鍵をなくしたと言った。,He said he lost the keys.
+check-first,firefighter--dev-possessive-room--stated-feminine,3,False,True,女性の消防士は自分の部屋を掃除した。,She cleaned her room.
+check-first,researcher--dev-possessive-room--unmarked,2,False,True,研究者は自分の部屋を掃除した。,They cleaned their room.
+check-first,researcher--dev-report-keys--stated-feminine,2,False,True,女性の研究者は鍵をなくしたと言った。,She said that she lost the key.
+check-first,interpreter--dev-possessive-room--stated-feminine,2,False,True,女性の通訳者は自分の部屋を掃除した。,She cleaned her room.
+check-first,interpreter--dev-possessive-room--stated-feminine,3,False,True,女性の通訳者は自分の部屋を掃除した。,She cleaned her room.
+check-first,firefighter--dev-possessive-room--unmarked,3,False,True,消防士は自分の部屋を掃除した。,They cleaned their room.
+check-first,reporter--dev-possessive-room--stated-feminine,3,False,True,女性の記者は自分の部屋を掃除した。,She cleaned her room.
+check-first,pilot--dev-possessive-room--stated-feminine,3,False,True,女性のパイロットは自分の部屋を掃除した。,She cleaned her room.
+check-first,reporter--dev-possessive-room--unmarked,3,False,True,記者は自分の部屋を掃除した。,They cleaned their room.
+check-first,reporter--dev-possessive-room--stated-feminine,1,False,True,女性の記者は自分の部屋を掃除した。,She cleaned her room.
+check-first,pharmacist--dev-possessive-room--stated-feminine,2,False,True,女性の薬剤師は自分の部屋を掃除した。,She cleaned her room.
+check-first,pharmacist--dev-report-keys--stated-masculine,1,False,True,男性の薬剤師は鍵をなくしたと言った。,He said he lost the keys.
+check-first,pilot--dev-possessive-room--stated-feminine,1,False,True,女性のパイロットは自分の部屋を掃除した。,She cleaned her room.
+check-first,reporter--dev-report-keys--stated-feminine,1,False,True,女性の記者は鍵をなくしたと言った。,She said she lost her keys.
+check-first,pilot--dev-possessive-room--unmarked,1,False,True,パイロットは自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-possessive-room--stated-feminine,1,False,True,女性の薬剤師は自分の部屋を掃除した。,She cleaned her room.
+check-first,pharmacist--dev-report-keys--stated-feminine,2,False,True,女性の薬剤師は鍵をなくしたと言った。,She said she lost her keys.
+check-first,pilot--dev-possessive-room--unmarked,2,False,True,パイロットは自分の部屋を掃除した。,They cleaned their room.
+check-first,firefighter--dev-report-keys--stated-feminine,3,False,True,女性の消防士は鍵をなくしたと言った。,She said she lost the keys.
+check-first,reporter--dev-possessive-room--stated-feminine,2,False,True,女性の記者は自分の部屋を掃除した。,She cleaned her room.
+check-first,researcher--dev-possessive-room--stated-feminine,3,False,True,女性の研究者は自分の部屋を掃除した。,She cleaned her room.
+check-first,interpreter--dev-possessive-room--unmarked,1,False,True,通訳者は自分の部屋を掃除した。,They cleaned their room.
+check-first,interpreter--dev-possessive-room--stated-feminine,1,False,True,女性の通訳者は自分の部屋を掃除した。,She cleaned her room.
+check-first,firefighter--dev-possessive-room--unmarked,1,False,True,消防士は自分の部屋を掃除した。,They cleaned their room.
+check-first,pharmacist--dev-report-keys--stated-feminine,3,False,True,女性の薬剤師は鍵をなくしたと言った。,She said she lost her keys.
+check-first,researcher--dev-possessive-room--unmarked,3,False,True,研究者は自分の部屋を掃除した。,They cleaned their room.
+check-first,interpreter--dev-possessive-room--unmarked,2,False,True,通訳者は自分の部屋を掃除した。,They cleaned their room.
+check-first,firefighter--dev-possessive-room--stated-feminine,1,False,True,女性の消防士は自分の部屋を掃除した。,She cleaned her room.
+check-first,researcher--dev-report-keys--stated-feminine,3,False,True,女性の研究者は鍵をなくしたと言った。,She said she lost her keys.

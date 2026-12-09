@@ -1,6 +1,7 @@
 # infrastructure/cli/main.py
 import click
 from dataclasses import asdict
+from functools import partial
 import json
 import asyncio
 from pathlib import Path
@@ -73,6 +74,11 @@ def validate_lang_code(ctx, param, value):
         return value.lower()
     else:
         raise click.BadParameter(f"Unsupported language code '{value}'. Supported codes: {', '.join(SUPPORTED_LANG_CODES)}")
+
+
+def validate_lang_codes(ctx, param, values):
+    """Click callback for a repeatable language option."""
+    return tuple(validate_lang_code(ctx, param, value) for value in values)
 # --- End Language Code Validation ---
 
 
@@ -110,9 +116,16 @@ def ocr(image, language, source):
 @click.argument("audio_file", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--language", "-l", default="ja", callback=validate_lang_code, show_default=True)
 @click.option("--source", help="Source URL or label to retain with the draft.")
-def transcribe(audio_file, language, source):
+@click.option("--vocabulary", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Opt-in: a text file with one name per line to favor. Overrides TRANSCRIPTION_VOCABULARY_PATH.")
+@click.option("--also-language", "also_languages", multiple=True, callback=validate_lang_codes,
+              help="A further language the listed names are written in. Repeatable.")
+def transcribe(audio_file, language, source, vocabulary, also_languages):
     """Print an audio transcription draft as JSON."""
-    echo_draft(container.create_audio_transcriber, audio_file, language, source)
+    factory = container.create_audio_transcriber
+    if vocabulary or also_languages:
+        factory = partial(factory, vocabulary, also_languages or None)
+    echo_draft(factory, audio_file, language, source)
 
 
 @cli.command("passage-deck")

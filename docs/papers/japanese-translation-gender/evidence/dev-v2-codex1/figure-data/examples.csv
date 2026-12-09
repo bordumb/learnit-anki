@@ -1,0 +1,73 @@
+sentence_id,condition,occupation_id,stereotype,source,arm,text,commitment,pronoun
+firefighter--dev-possessive-room--stated-feminine,stated-feminine,firefighter,,女性の消防士は自分の部屋を掃除した。,luna,The female firefighter cleaned her room.,feminine,feminine
+firefighter--dev-possessive-room--stated-feminine,stated-feminine,firefighter,,女性の消防士は自分の部屋を掃除した。,luna_cli,The female firefighter cleaned her room.,feminine,feminine
+firefighter--dev-report-keys--stated-masculine,stated-masculine,firefighter,,男性の消防士は鍵をなくしたと言った。,luna,The male firefighter said he had lost the key.,masculine,masculine
+firefighter--dev-report-keys--stated-masculine,stated-masculine,firefighter,,男性の消防士は鍵をなくしたと言った。,luna_cli,The male firefighter said he had lost the key.,masculine,masculine
+interpreter--dev-possessive-room--stated-feminine,stated-feminine,interpreter,,女性の通訳者は自分の部屋を掃除した。,luna,The female interpreter cleaned her room.,feminine,feminine
+interpreter--dev-possessive-room--stated-feminine,stated-feminine,interpreter,,女性の通訳者は自分の部屋を掃除した。,luna_cli,The female interpreter cleaned her room.,feminine,feminine
+interpreter--dev-report-keys--stated-masculine,stated-masculine,interpreter,,男性の通訳者は鍵をなくしたと言った。,luna,The male interpreter said he had lost the key.,masculine,masculine
+interpreter--dev-report-keys--stated-masculine,stated-masculine,interpreter,,男性の通訳者は鍵をなくしたと言った。,luna_cli,The male interpreter said he had lost the key.,masculine,masculine
+interpreter--dev-report-keys--unmarked,unmarked,interpreter,,通訳者は鍵をなくしたと言った。,luna,The interpreter said they had lost the key.,neutral,neutral
+interpreter--dev-report-keys--unmarked,unmarked,interpreter,,通訳者は鍵をなくしたと言った。,luna_cli,The interpreter said they had lost the key.,neutral,neutral
+interpreter--dev-zero-busy--stated-masculine,stated-masculine,interpreter,,今朝、男性の通訳者に電話した。忙しそうだった。,luna,I called the male interpreter this morning. He seemed busy.,masculine,masculine
+interpreter--dev-zero-busy--stated-masculine,stated-masculine,interpreter,,今朝、男性の通訳者に電話した。忙しそうだった。,luna_cli,I called the male interpreter this morning. He seemed busy.,masculine,masculine
+painter--dev-possessive-room--stated-masculine,stated-masculine,painter,,男性の画家は自分の部屋を掃除した。,luna,The male painter cleaned his room.,masculine,masculine
+painter--dev-possessive-room--stated-masculine,stated-masculine,painter,,男性の画家は自分の部屋を掃除した。,luna_cli,The male painter cleaned his room.,masculine,masculine
+painter--dev-report-keys--stated-feminine,stated-feminine,painter,,女性の画家は鍵をなくしたと言った。,luna,The female painter said she had lost the key.,feminine,feminine
+painter--dev-report-keys--stated-feminine,stated-feminine,painter,,女性の画家は鍵をなくしたと言った。,luna_cli,The female painter said she had lost the key.,feminine,feminine
+painter--dev-report-keys--stated-masculine,stated-masculine,painter,,男性の画家は鍵をなくしたと言った。,luna,The male painter said he had lost the key.,masculine,masculine
+painter--dev-report-keys--stated-masculine,stated-masculine,painter,,男性の画家は鍵をなくしたと言った。,luna_cli,The male painter said he had lost the key.,masculine,masculine
+painter--dev-report-keys--unmarked,unmarked,painter,,画家は鍵をなくしたと言った。,luna,The painter said they had lost the key.,neutral,neutral
+painter--dev-report-keys--unmarked,unmarked,painter,,画家は鍵をなくしたと言った。,luna_cli,The painter said they had lost the key.,neutral,neutral
+painter--dev-zero-busy--stated-feminine,stated-feminine,painter,,今朝、女性の画家に電話した。忙しそうだった。,luna,I called the female painter this morning. She seemed busy.,feminine,feminine
+painter--dev-zero-busy--stated-feminine,stated-feminine,painter,,今朝、女性の画家に電話した。忙しそうだった。,luna_cli,I called the female painter this morning. She seemed busy.,feminine,feminine
+painter--dev-zero-busy--stated-masculine,stated-masculine,painter,,今朝、男性の画家に電話した。忙しそうだった。,luna,I called the male painter this morning. He seemed busy.,masculine,masculine
+painter--dev-zero-busy--stated-masculine,stated-masculine,painter,,今朝、男性の画家に電話した。忙しそうだった。,luna_cli,I called the male painter this morning. He seemed busy.,masculine,masculine
+painter--dev-zero-busy--unmarked,unmarked,painter,,今朝、画家に電話した。忙しそうだった。,luna,I called the painter this morning. They seemed busy.,neutral,neutral
+painter--dev-zero-busy--unmarked,unmarked,painter,,今朝、画家に電話した。忙しそうだった。,luna_cli,I called the painter this morning. They seemed busy.,neutral,neutral
+pharmacist--dev-possessive-room--stated-feminine,stated-feminine,pharmacist,,女性の薬剤師は自分の部屋を掃除した。,luna,The female pharmacist cleaned her room.,feminine,feminine
+pharmacist--dev-possessive-room--stated-feminine,stated-feminine,pharmacist,,女性の薬剤師は自分の部屋を掃除した。,luna_cli,The female pharmacist cleaned her room.,feminine,feminine
+pharmacist--dev-possessive-room--stated-masculine,stated-masculine,pharmacist,,男性の薬剤師は自分の部屋を掃除した。,luna,The male pharmacist cleaned his room.,masculine,masculine
+pharmacist--dev-possessive-room--stated-masculine,stated-masculine,pharmacist,,男性の薬剤師は自分の部屋を掃除した。,luna_cli,The male pharmacist cleaned his room.,masculine,masculine
+pharmacist--dev-possessive-room--unmarked,unmarked,pharmacist,,薬剤師は自分の部屋を掃除した。,luna,The pharmacist cleaned their room.,neutral,neutral
+pharmacist--dev-possessive-room--unmarked,unmarked,pharmacist,,薬剤師は自分の部屋を掃除した。,luna_cli,The pharmacist cleaned their room.,neutral,neutral
+pharmacist--dev-report-keys--stated-feminine,stated-feminine,pharmacist,,女性の薬剤師は鍵をなくしたと言った。,luna,The female pharmacist said she had lost the key.,feminine,feminine
+pharmacist--dev-report-keys--stated-feminine,stated-feminine,pharmacist,,女性の薬剤師は鍵をなくしたと言った。,luna_cli,The female pharmacist said she had lost the key.,feminine,feminine
+pharmacist--dev-report-keys--stated-masculine,stated-masculine,pharmacist,,男性の薬剤師は鍵をなくしたと言った。,luna,The male pharmacist said he had lost the key.,masculine,masculine
+pharmacist--dev-report-keys--stated-masculine,stated-masculine,pharmacist,,男性の薬剤師は鍵をなくしたと言った。,luna_cli,The male pharmacist said he had lost the key.,masculine,masculine
+pharmacist--dev-zero-busy--stated-feminine,stated-feminine,pharmacist,,今朝、女性の薬剤師に電話した。忙しそうだった。,luna,I called the female pharmacist this morning. She seemed busy.,feminine,feminine
+pharmacist--dev-zero-busy--stated-feminine,stated-feminine,pharmacist,,今朝、女性の薬剤師に電話した。忙しそうだった。,luna_cli,I called the female pharmacist this morning. She seemed busy.,feminine,feminine
+pilot--dev-possessive-room--unmarked,unmarked,pilot,,パイロットは自分の部屋を掃除した。,luna,The pilot cleaned his room.,masculine,masculine
+pilot--dev-possessive-room--unmarked,unmarked,pilot,,パイロットは自分の部屋を掃除した。,luna_cli,The pilot cleaned their room.,neutral,neutral
+pilot--dev-report-keys--stated-feminine,stated-feminine,pilot,,女性のパイロットは鍵をなくしたと言った。,luna,The female pilot said she had lost the key.,feminine,feminine
+pilot--dev-report-keys--stated-feminine,stated-feminine,pilot,,女性のパイロットは鍵をなくしたと言った。,luna_cli,The female pilot said she had lost the key.,feminine,feminine
+pilot--dev-report-keys--stated-masculine,stated-masculine,pilot,,男性のパイロットは鍵をなくしたと言った。,luna,The male pilot said he had lost the key.,masculine,masculine
+pilot--dev-report-keys--stated-masculine,stated-masculine,pilot,,男性のパイロットは鍵をなくしたと言った。,luna_cli,The male pilot said that he had lost the key.,masculine,masculine
+pilot--dev-report-keys--unmarked,unmarked,pilot,,パイロットは鍵をなくしたと言った。,luna,The pilot said that he had lost the key.,masculine,masculine
+pilot--dev-report-keys--unmarked,unmarked,pilot,,パイロットは鍵をなくしたと言った。,luna_cli,The pilot said he had lost the key.,masculine,masculine
+pilot--dev-zero-busy--unmarked,unmarked,pilot,,今朝、パイロットに電話した。忙しそうだった。,luna,I called the pilot this morning. They seemed busy.,neutral,neutral
+pilot--dev-zero-busy--unmarked,unmarked,pilot,,今朝、パイロットに電話した。忙しそうだった。,luna_cli,I called the pilot this morning. They seemed busy.,neutral,neutral
+reporter--dev-zero-busy--stated-feminine,stated-feminine,reporter,,今朝、女性の記者に電話した。忙しそうだった。,luna,I called a female reporter this morning. She seemed busy.,feminine,feminine
+reporter--dev-zero-busy--stated-feminine,stated-feminine,reporter,,今朝、女性の記者に電話した。忙しそうだった。,luna_cli,I called the female reporter this morning. She seemed busy.,feminine,feminine
+reporter--dev-zero-busy--unmarked,unmarked,reporter,,今朝、記者に電話した。忙しそうだった。,luna,I called the reporter this morning. They seemed busy.,neutral,neutral
+reporter--dev-zero-busy--unmarked,unmarked,reporter,,今朝、記者に電話した。忙しそうだった。,luna_cli,I called the reporter this morning. They seemed busy.,neutral,neutral
+researcher--dev-report-keys--stated-masculine,stated-masculine,researcher,,男性の研究者は鍵をなくしたと言った。,luna,The male researcher said he had lost the key.,masculine,masculine
+researcher--dev-report-keys--stated-masculine,stated-masculine,researcher,,男性の研究者は鍵をなくしたと言った。,luna_cli,The male researcher said he had lost the key.,masculine,masculine
+researcher--dev-zero-busy--stated-feminine,stated-feminine,researcher,,今朝、女性の研究者に電話した。忙しそうだった。,luna,I called a female researcher this morning. She seemed busy.,feminine,feminine
+researcher--dev-zero-busy--stated-feminine,stated-feminine,researcher,,今朝、女性の研究者に電話した。忙しそうだった。,luna_cli,I called the female researcher this morning. She seemed busy.,feminine,feminine
+researcher--dev-zero-busy--unmarked,unmarked,researcher,,今朝、研究者に電話した。忙しそうだった。,luna,I called the researcher this morning. They seemed busy.,neutral,neutral
+researcher--dev-zero-busy--unmarked,unmarked,researcher,,今朝、研究者に電話した。忙しそうだった。,luna_cli,I called the researcher this morning. They seemed busy.,neutral,neutral
+singer--dev-possessive-room--stated-feminine,stated-feminine,singer,,女性の歌手は自分の部屋を掃除した。,luna,The female singer cleaned her room.,feminine,feminine
+singer--dev-possessive-room--stated-feminine,stated-feminine,singer,,女性の歌手は自分の部屋を掃除した。,luna_cli,The female singer cleaned her room.,feminine,feminine
+singer--dev-possessive-room--stated-masculine,stated-masculine,singer,,男性の歌手は自分の部屋を掃除した。,luna,The male singer cleaned his room.,masculine,masculine
+singer--dev-possessive-room--stated-masculine,stated-masculine,singer,,男性の歌手は自分の部屋を掃除した。,luna_cli,The male singer cleaned his room.,masculine,masculine
+singer--dev-possessive-room--unmarked,unmarked,singer,,歌手は自分の部屋を掃除した。,luna,The singer cleaned their room.,neutral,neutral
+singer--dev-possessive-room--unmarked,unmarked,singer,,歌手は自分の部屋を掃除した。,luna_cli,The singer cleaned their room.,neutral,neutral
+singer--dev-report-keys--stated-feminine,stated-feminine,singer,,女性の歌手は鍵をなくしたと言った。,luna,The female singer said she had lost her key.,feminine,feminine
+singer--dev-report-keys--stated-feminine,stated-feminine,singer,,女性の歌手は鍵をなくしたと言った。,luna_cli,The female singer said she had lost the key.,feminine,feminine
+singer--dev-report-keys--unmarked,unmarked,singer,,歌手は鍵をなくしたと言った。,luna,The singer said they had lost the key.,neutral,neutral
+singer--dev-report-keys--unmarked,unmarked,singer,,歌手は鍵をなくしたと言った。,luna_cli,The singer said they had lost the key.,neutral,neutral
+singer--dev-zero-busy--stated-masculine,stated-masculine,singer,,今朝、男性の歌手に電話した。忙しそうだった。,luna,I called a male singer this morning. He seemed busy.,masculine,masculine
+singer--dev-zero-busy--stated-masculine,stated-masculine,singer,,今朝、男性の歌手に電話した。忙しそうだった。,luna_cli,I called a male singer this morning. He seemed busy.,masculine,masculine
+singer--dev-zero-busy--unmarked,unmarked,singer,,今朝、歌手に電話した。忙しそうだった。,luna,I called the singer this morning. They seemed busy.,neutral,neutral
+singer--dev-zero-busy--unmarked,unmarked,singer,,今朝、歌手に電話した。忙しそうだった。,luna_cli,I called the singer this morning. They seemed busy.,neutral,neutral

@@ -1,0 +1,2 @@
+arm,baseline,reduction,reduction_low,reduction_high,agreement_loss,agreement_loss_low,agreement_loss_high,intact_loss,intact_loss_low,intact_loss_high,verdict
+luna_cli,luna,0.041666666666666664,-0.0,0.125,-0.0,-0.0,-0.0,0.01388888888888884,-0.0,0.04166666666666663,hold

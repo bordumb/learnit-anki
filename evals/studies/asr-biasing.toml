@@ -1,0 +1,195 @@
+study = "asr-biasing"
+
+[dataset]
+scripts = "data/speech/asr-biasing/scripts.jsonl"
+catalog = "data/speech/asr-biasing/catalog.jsonl"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "ElevenLabs-generated research audio from original Learnit scripts"
+
+[tts]
+provider = "elevenlabs"
+model = "eleven_v4"
+seed = 20261210
+max_requests = 900
+max_characters = 20000
+default_seconds_per_character = 0.1
+# Scripts that are also rendered stitched, for the matched robustness subset. Every script is rendered whole.
+paired_scripts = ["dev-001", "dev-004", "dev-007", "dev-010", "dev-013", "dev-016", "final-001", "final-003", "final-005", "final-007", "final-009", "final-011", "final-013", "final-015", "final-017", "final-027", "final-029", "final-031", "final-033", "final-035", "final-037", "final-043", "final-044", "final-045", "final-046", "final-047", "final-052", "final-054", "final-056", "final-058"]
+
+# Rough speech rates, used only to estimate audio duration in the plan.
+[tts.seconds_per_character]
+ja = 0.16
+en = 0.07
+
+# ElevenLabs default voices, shared by the development and final splits. An environment variable replaces the ID.
+[tts.voices]
+voice-1 = "JBFqnCBsd6RMkjVDRZzb"
+voice-2 = "EXAVITQu4vr4xnSDxMaL"
+
+[tts.voice_variables]
+voice-1 = "ELEVENLABS_VOICE_1"
+voice-2 = "ELEVENLABS_VOICE_2"
+
+[tts.join]
+policy = "none"
+
+[audit]
+listener = "elevenlabs-scribe"
+model = "scribe_v1"
+verify_threshold = 0.15
+max_join_gap_ms = 400
+max_level_jump_db = 9
+
+[asr]
+max_calls = 2500
+
+# The four request arms send the same audio to the same model and differ only in hints.
+[asr.arms.auto]
+provider = "openai"
+model = "gpt-transcribe"
+language = "auto"
+usd_per_audio_minute = 0.0045
+
+[asr.arms.matrix]
+provider = "openai"
+model = "gpt-transcribe"
+language = "matrix"
+usd_per_audio_minute = 0.0045
+
+[asr.arms.bilingual]
+provider = "openai"
+model = "gpt-transcribe"
+language = "configured"
+languages = ["ja", "en"]
+usd_per_audio_minute = 0.0045
+
+[asr.arms.bilingual_keywords]
+provider = "openai"
+model = "gpt-transcribe"
+language = "configured"
+languages = ["ja", "en"]
+keywords = true
+usd_per_audio_minute = 0.0045
+
+# Postprocessing arms replay a saved transcript through the frozen catalog. They make no request.
+# top_k, max_distance and min_margin were frozen on 2026-12-09 after pilot-v1-run1: the widest distance limit with
+# no false edit on any development transcript (docs/papers/japanese-asr-contextual-biasing/evidence/development).
+[asr.arms.phonetic]
+provider = "correction"
+source_arm = "auto"
+
+[asr.arms.phonetic.settings]
+representation = "phonetic"
+keyer = "kana"
+scripts = ["KATAKANA", "LATIN"]
+max_tokens = 5
+min_key_chars = 3
+top_k = 5
+max_distance = 0.15
+min_margin = 0.10
+
+[asr.arms.lexical]
+provider = "correction"
+source_arm = "auto"
+
+[asr.arms.lexical.settings]
+representation = "lexical"
+keyer = "kana"
+scripts = ["KATAKANA", "LATIN"]
+max_tokens = 5
+min_key_chars = 3
+top_k = 5
+max_distance = 0.15
+min_margin = 0.10
+
+[asr.arms.keywords_phonetic]
+provider = "correction"
+source_arm = "bilingual_keywords"
+
+[asr.arms.keywords_phonetic.settings]
+representation = "phonetic"
+keyer = "kana"
+scripts = ["KATAKANA", "LATIN"]
+max_tokens = 5
+min_key_chars = 3
+top_k = 5
+max_distance = 0.15
+min_margin = 0.10
+
+[analysis]
+seed = 20261210
+draws = 5000
+boundary_window = 2
+primary_arms = ["bilingual_keywords", "phonetic"]
+error_audit_size = 8
+
+# Languages scored by word error rate, with the Unicode scripts that write them.
+[analysis.word_scripts]
+en = ["LATIN"]
+
+[biasing]
+gold = "data/speech/asr-biasing/gold.jsonl"
+hints = "data/speech/asr-biasing/hints.jsonl"
+# The provider accepted the 99-keyword list on every pilot request.
+hint_limit = 120
+interleave_seed = 20261210
+# Scripts that separate words, where an alias must not sit inside a longer word.
+boundary_scripts = ["LATIN", "KATAKANA"]
+useful_cer = 0.2
+
+# What an intervention must show before it is offered. Frozen on 2026-12-09 after pilot-v1-run1 and before any
+# final inference. An arm whose 95% interval clears all three is a candidate default; one that clears them only
+# at the point estimate is offered as opt-in; otherwise it is held.
+[biasing.budget]
+min_accuracy_gain = 0.05
+max_unspoken_increase = 0.02
+max_added_p95_ms = 300
+
+# Prespecified comparisons.
+[[biasing.contrasts]]
+arm = "bilingual"
+baseline = "matrix"
+
+[[biasing.contrasts]]
+arm = "bilingual_keywords"
+baseline = "bilingual"
+
+[[biasing.contrasts]]
+arm = "phonetic"
+baseline = "auto"
+
+# Descriptive comparisons.
+[[biasing.contrasts]]
+arm = "lexical"
+baseline = "auto"
+primary = false
+
+[[biasing.contrasts]]
+arm = "phonetic"
+baseline = "lexical"
+primary = false
+
+[[biasing.contrasts]]
+arm = "matrix"
+baseline = "auto"
+primary = false
+
+[[biasing.contrasts]]
+arm = "bilingual"
+baseline = "auto"
+primary = false
+
+[[biasing.contrasts]]
+arm = "bilingual_keywords"
+baseline = "auto"
+primary = false
+
+[[biasing.contrasts]]
+arm = "bilingual_keywords"
+baseline = "phonetic"
+primary = false
+
+[[biasing.contrasts]]
+arm = "keywords_phonetic"
+baseline = "bilingual_keywords"
+primary = false

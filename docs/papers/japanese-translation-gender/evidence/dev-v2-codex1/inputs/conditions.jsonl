@@ -1,0 +1,3 @@
+{"condition": "unmarked", "stated": null, "person": "{occupation}"}
+{"condition": "stated-masculine", "stated": "masculine", "person": "男性の{occupation}"}
+{"condition": "stated-feminine", "stated": "feminine", "person": "女性の{occupation}"}

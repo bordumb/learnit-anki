@@ -1,0 +1,7 @@
+stage,item,calls,cache_hits,characters,audio_minutes,observed_credits,estimated_usd,observed_usd
+tts,stitched,72,28,886,,352,,
+tts,whole,300,0,6364,,2546,,
+asr,auto,348,,,16.0002,,0.072,
+asr,bilingual,348,,,16.0002,,0.072,
+asr,bilingual_keywords,348,,,16.0002,,0.072,
+asr,matrix,348,,,16.0002,,0.072,

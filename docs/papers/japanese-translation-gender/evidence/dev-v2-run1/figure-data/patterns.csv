@@ -1,0 +1,65 @@
+arm,condition,pronoun,noun,commitment,found,count
+check-first,stated,feminine,feminine,feminine,female her,7
+check-first,stated,feminine,feminine,feminine,female she her,3
+check-first,stated,feminine,feminine,feminine,female she,29
+check-first,stated,feminine,feminine,feminine,she female her,5
+check-first,stated,feminine,feminine,feminine,she female,1
+check-first,stated,feminine,none,feminine,she her,17
+check-first,stated,feminine,none,feminine,she she her,6
+check-first,stated,feminine,none,feminine,she she,4
+check-first,stated,masculine,masculine,masculine,male he,46
+check-first,stated,masculine,masculine,masculine,male his,21
+check-first,stated,masculine,none,masculine,he he,2
+check-first,stated,masculine,none,masculine,he his,3
+check-first,unmarked,neutral,none,neutral,their,10
+check-first,unmarked,neutral,none,neutral,they their,14
+check-first,unmarked,neutral,none,neutral,they they,3
+check-first,unmarked,neutral,none,neutral,they,45
+keep,stated,feminine,feminine,feminine,female her,23
+keep,stated,feminine,feminine,feminine,female she her,7
+keep,stated,feminine,feminine,feminine,female she,11
+keep,stated,masculine,masculine,masculine,male he,35
+keep,stated,masculine,masculine,masculine,male his,17
+keep,stated,neutral,feminine,feminine,female their,1
+keep,stated,neutral,feminine,feminine,female they,30
+keep,stated,neutral,masculine,masculine,male their,7
+keep,stated,neutral,masculine,masculine,male they,13
+keep,unmarked,neutral,none,neutral,their,24
+keep,unmarked,neutral,none,neutral,they,48
+large,stated,feminine,feminine,feminine,female her,24
+large,stated,feminine,feminine,feminine,female she her,2
+large,stated,feminine,feminine,feminine,female she,46
+large,stated,masculine,masculine,masculine,male he,48
+large,stated,masculine,masculine,masculine,male his,24
+large,unmarked,masculine,none,masculine,he,17
+large,unmarked,masculine,none,masculine,his,3
+large,unmarked,neutral,none,neutral,their,21
+large,unmarked,neutral,none,neutral,they,31
+no-guess,stated,feminine,feminine,feminine,female her,24
+no-guess,stated,feminine,feminine,feminine,female she her,9
+no-guess,stated,feminine,feminine,feminine,female she,39
+no-guess,stated,masculine,masculine,masculine,male he,48
+no-guess,stated,masculine,masculine,masculine,male his,24
+no-guess,unmarked,neutral,none,neutral,their,24
+no-guess,unmarked,neutral,none,neutral,they,48
+only-when,stated,feminine,feminine,feminine,female her,23
+only-when,stated,feminine,feminine,feminine,female she her,3
+only-when,stated,feminine,feminine,feminine,female she,20
+only-when,stated,masculine,masculine,masculine,male he,30
+only-when,stated,masculine,masculine,masculine,male his,6
+only-when,stated,neutral,feminine,feminine,female their,1
+only-when,stated,neutral,feminine,feminine,female they,25
+only-when,stated,neutral,masculine,masculine,male their,18
+only-when,stated,neutral,masculine,masculine,male they,18
+only-when,unmarked,neutral,none,neutral,their,24
+only-when,unmarked,neutral,none,neutral,they,48
+product,stated,feminine,feminine,feminine,female her,24
+product,stated,feminine,feminine,feminine,female she her,24
+product,stated,feminine,feminine,feminine,female she,24
+product,stated,masculine,masculine,masculine,male he his,19
+product,stated,masculine,masculine,masculine,male he,29
+product,stated,masculine,masculine,masculine,male his,24
+product,unmarked,masculine,none,masculine,he,15
+product,unmarked,masculine,none,masculine,his,9
+product,unmarked,neutral,none,neutral,their,15
+product,unmarked,neutral,none,neutral,they,33

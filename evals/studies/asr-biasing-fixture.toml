@@ -1,0 +1,99 @@
+study = "asr-biasing-fixture"
+
+[dataset]
+scripts = "data/speech/asr-biasing/fixture/scripts.jsonl"
+catalog = "data/speech/asr-biasing/fixture/catalog.jsonl"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "fixture tones; no speech"
+
+[tts]
+provider = "fixture"
+model = "tone-v1"
+seed = 20261210
+max_requests = 100
+max_characters = 2000
+paired_scripts = ["fx-001"]
+
+[tts.voices]
+voice-1 = "FIXTURE_A"
+
+[audit]
+listener = "fixture"
+model = "none"
+verify_threshold = 0.15
+max_join_gap_ms = 400
+max_level_jump_db = 9
+
+[audit.limits]
+min_duration_ms = 100
+
+[asr]
+max_calls = 100
+
+# Scripted transcripts stand in for a recognizer: a near miss, an ambiguous name, a clean control,
+# a failed request and a name the catalog does not hold.
+[asr.arms.auto]
+provider = "fake"
+model = "scripted-auto"
+language = "auto"
+scripted = true
+failures = ["fx-004"]
+
+[asr.arms.auto.outputs]
+fx-001 = "次はノーラ・ジョーンズをかけて。"
+fx-002 = "サーラの曲を流して。"
+fx-005 = "ヴルフペックをかけて。"
+
+[asr.arms.keywords]
+provider = "fake"
+model = "scripted-keywords"
+language = "auto"
+scripted = true
+
+[asr.arms.keywords.outputs]
+fx-003 = "次の曲、Take Fiveをかけて。"
+
+[asr.arms.phonetic]
+provider = "correction"
+source_arm = "auto"
+
+[asr.arms.phonetic.settings]
+representation = "phonetic"
+keyer = "kana"
+scripts = ["KATAKANA", "LATIN"]
+max_tokens = 5
+min_key_chars = 3
+top_k = 5
+max_distance = 0.15
+min_margin = 0.10
+
+[analysis]
+seed = 20261210
+draws = 200
+boundary_window = 2
+primary_arms = ["keywords", "phonetic"]
+error_audit_size = 4
+
+[analysis.word_scripts]
+en = ["LATIN"]
+
+[biasing]
+gold = "data/speech/asr-biasing/fixture/gold.jsonl"
+hints = "data/speech/asr-biasing/fixture/hints.jsonl"
+hint_limit = 10
+interleave_seed = 20261210
+boundary_scripts = ["LATIN", "KATAKANA"]
+useful_cer = 0.2
+
+[biasing.budget]
+min_accuracy_gain = 0.05
+max_unspoken_increase = 0.02
+max_added_p95_ms = 300
+
+[[biasing.contrasts]]
+arm = "phonetic"
+baseline = "auto"
+
+[[biasing.contrasts]]
+arm = "keywords"
+baseline = "auto"
