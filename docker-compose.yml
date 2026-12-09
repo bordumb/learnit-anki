@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.prod
-    command: poetry run celery -A infrastructure.jobs.celery_app worker --loglevel=info
+    command: uv run --no-sync celery -A infrastructure.jobs.celery_app worker --loglevel=info
     environment:
       - DEEPL_API_KEY=${DEEPL_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}

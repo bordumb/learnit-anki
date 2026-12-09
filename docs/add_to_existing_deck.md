@@ -18,7 +18,7 @@ First, generate and import your starting set of cards. The most important part o
 
 ```bash
 # Process your first file
-poetry run python infrastructure/cli/main.py batch chapter_1.txt --deck-name "My Master French Deck"
+uv run python infrastructure/cli/main.py batch chapter_1.txt --deck-name "My Master French Deck"
 ```
 
 This creates `output/My Master French Deck.apkg`.
@@ -33,7 +33,7 @@ Run the `batch` command on this new file only, but use the exact same `--deck-na
 
 ```bash
 # Process ONLY the new file
-poetry run python infrastructure/cli/main.py batch article_on_philosophy.txt --deck-name "My Master French Deck"
+uv run python infrastructure/cli/main.py batch article_on_philosophy.txt --deck-name "My Master French Deck"
 ```
 
 This command will overwrite the old `.apkg` file in your `output/` folder with a new one that contains only the cards from `article_on_philosophy.txt`. This is the correct and intended behavior.

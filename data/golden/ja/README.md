@@ -1,6 +1,6 @@
 # Japanese transcription benchmarks
 
-Run `python -m evals.transcription --validate-only` from the repository root to check the manifests and local media without calling a model. Run `poetry run python -m evals.transcription --suite passages` to measure transcription quality with the configured adapters.
+Run `python -m evals.transcription --validate-only` from the repository root to check the manifests and local media without calling a model. Run `uv run python -m evals.transcription --suite passages` to measure transcription quality with the configured adapters.
 
 | Input | Passage samples | Smoke samples |
 | --- | --- | --- |

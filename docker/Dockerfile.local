@@ -1,6 +1,8 @@
 # docker/Dockerfile.local
 FROM python:3.11-slim
 
+COPY --from=ghcr.io/astral-sh/uv:0.9.15 /uv /usr/local/bin/uv
+
 WORKDIR /app
 
 # Install system dependencies
@@ -8,12 +10,9 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements
-COPY pyproject.toml poetry.lock ./
-RUN pip install poetry && poetry install --no-root
-
-# Copy application
+# Copy application and install its dependencies
 COPY . .
+RUN uv sync
 
 # Run CLI
-ENTRYPOINT ["poetry", "run", "python", "infrastructure/cli/main.py"]
+ENTRYPOINT ["uv", "run", "--no-sync", "python", "infrastructure/cli/main.py"]
