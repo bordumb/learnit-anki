@@ -1,0 +1,4 @@
+source_type,language_set,prepared,excluded,accepted,flagged,verified
+human,mixed,80,0,80,0,80
+human,mono-en,80,0,80,0,80
+human,mono-ja,80,0,80,0,80

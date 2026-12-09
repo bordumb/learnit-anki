@@ -1,0 +1,9 @@
+arm,language_set,source_type,detected_language,cases
+whisper-auto,mixed,stitched,en,2
+whisper-auto,mixed,stitched,ja,14
+whisper-auto,mixed,whole,en,2
+whisper-auto,mixed,whole,ja,14
+whisper-auto,mono-en,stitched,en,4
+whisper-auto,mono-en,whole,en,4
+whisper-auto,mono-ja,stitched,ja,4
+whisper-auto,mono-ja,whole,ja,4

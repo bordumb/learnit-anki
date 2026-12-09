@@ -8,22 +8,17 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from evals.asr import whisper
 from evals.transcription import Case, GOLDEN, SUITES, load_cases
 
 
 def whisper_prediction(case: Case, binary: str, model: Path, folder: Path) -> str:
     audio = folder / "input.wav"
-    prefix = folder / "prediction"
-    prefix.with_suffix(".txt").unlink(missing_ok=True)
     subprocess.run([
         "ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(case.media),
         "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(audio),
     ], check=True, capture_output=True, text=True)
-    subprocess.run([
-        binary, "--no-gpu", "--threads", "4", "--language", case.language, "--model", str(model),
-        "--no-timestamps", "--output-txt", "--output-file", str(prefix), str(audio),
-    ], check=True, capture_output=True, text=True)
-    return prefix.with_suffix(".txt").read_text(encoding="utf-8")
+    return whisper.transcribe(binary, model, audio, case.language, threads=4, gpu=False)["text"]
 
 
 def tesseract_prediction(case: Case, tessdata: Path) -> str:

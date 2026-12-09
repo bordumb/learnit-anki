@@ -1,0 +1,58 @@
+study = "asr-benchmark-fixture"
+
+[dataset]
+scripts = "data/speech/asr-benchmark/scripts.jsonl"
+catalog = "data/speech/asr-benchmark/catalog.jsonl"
+source_url = "https://github.com/bordumb/learnit-anki"
+license = "fixture tones; no speech"
+
+[tts]
+provider = "fixture"
+model = "tone-v1"
+seed = 20261209
+max_requests = 800
+max_characters = 16000
+default_seconds_per_character = 0.1
+
+# Rough speech rates, used only to estimate audio duration in the plan.
+[tts.seconds_per_character]
+ja = 0.16
+en = 0.07
+
+[tts.voices]
+voice-1 = "FIXTURE_A"
+voice-2 = "FIXTURE_B"
+
+[audit]
+listener = "fixture"
+model = "none"
+verify_threshold = 0.15
+max_join_gap_ms = 400
+max_level_jump_db = 9
+
+[audit.limits]
+min_duration_ms = 100
+
+[asr]
+max_calls = 1500
+
+[asr.arms.fake-a]
+provider = "fake"
+model = "fake-a"
+language = "matrix"
+
+[asr.arms.fake-b]
+provider = "fake"
+model = "fake-b"
+language = "auto"
+
+[analysis]
+seed = 20261209
+draws = 200
+boundary_window = 2
+primary_arms = ["fake-a", "fake-b"]
+error_audit_size = 4
+
+# Languages scored by word error rate, with the Unicode scripts that write them.
+[analysis.word_scripts]
+en = ["LATIN"]

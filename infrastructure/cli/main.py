@@ -490,7 +490,7 @@ def test():
         import genanki
         click.echo("    ✅ Genanki library is installed.")
     except ImportError:
-        click.echo("    ❌ Genanki library not found. Please run 'poetry install'.")
+        click.echo("    ❌ Genanki library not found. Please run 'uv sync'.")
         success = False
 
 
@@ -514,6 +514,6 @@ if __name__ == '__main__':
     if not Path(__file__).resolve() == expected_cli_path.resolve():
          logger.warning(f"CLI is being run from an unexpected location: {Path(__file__).resolve()}")
          logger.warning(f"Expected location: {expected_cli_path.resolve()}")
-         logger.warning("Ensure you run commands from the project root directory or using 'poetry run'.")
+         logger.warning("Ensure you run commands from the project root directory or using 'uv run'.")
 
     cli()

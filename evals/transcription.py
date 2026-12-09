@@ -8,7 +8,8 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import median
 from time import perf_counter
-import unicodedata
+
+from evals.shared.text import edit_distance, normalize  # noqa: F401  (re-exported for OCR and test callers)
 
 
 GOLDEN = Path(__file__).resolve().parents[1] / "data" / "golden" / "ja"
@@ -70,23 +71,6 @@ def load_cases(manifests: list[Path]) -> list[Case]:
     if not cases:
         raise ValueError("No applicable golden cases found.")
     return cases
-
-
-def normalize(text: str) -> str:
-    # Canonically equivalent Unicode and layout whitespace are interchangeable.
-    # Preserve punctuation, kana, kanji, and orthographic differences.
-    return "".join(unicodedata.normalize("NFC", text).split())
-
-
-def edit_distance(reference: str, prediction: str) -> int:
-    previous = list(range(len(prediction) + 1))
-    for i, expected in enumerate(reference, 1):
-        current = [i]
-        for j, actual in enumerate(prediction, 1):
-            current.append(min(current[j - 1] + 1, previous[j] + 1,
-                               previous[j - 1] + (expected != actual)))
-        previous = current
-    return previous[-1]
 
 
 def score(case: Case, prediction: str, seconds: float | None) -> dict:

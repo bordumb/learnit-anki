@@ -14,23 +14,23 @@ ARGS =
 
 # --- Core Commands ---
 
-install: ## Install dependencies using Poetry and create necessary directories
-	poetry install
+install: ## Install dependencies using uv and create necessary directories
+	uv sync
 	mkdir -p output storage/audio cache logs
 
 install-furigana: ## Install the local MeCab and UniDic engine for the macOS app
 	.venv/bin/python -m pip install 'fugashi==1.5.2' 'unidic-lite==1.0.8'
 
 test: ## Run configuration tests
-	poetry run python infrastructure/cli/main.py test
+	uv run python infrastructure/cli/main.py test
 
 add: ## Generate a single flashcard (Usage: make add SENTENCE="..." [SOURCE_LANG=fr TARGET_LANG=en])
 	@echo "Generating single card for: $(SENTENCE)"
-	poetry run python infrastructure/cli/main.py add "$(SENTENCE)" --deck-name "$(DECK)" -s $(SOURCE_LANG) -t $(TARGET_LANG) $(ARGS)
+	uv run python infrastructure/cli/main.py add "$(SENTENCE)" --deck-name "$(DECK)" -s $(SOURCE_LANG) -t $(TARGET_LANG) $(ARGS)
 
 batch: ## Generate a deck from a file (Usage: make batch FILE=... [DECK="..." SOURCE_LANG=fr TARGET_LANG=en COLUMN=sentence])
 	@echo "Generating deck '$(DECK)' from file: $(FILE)"
-	poetry run python infrastructure/cli/main.py batch $(FILE) --deck-name "$(DECK)" --column $(COLUMN) -s $(SOURCE_LANG) -t $(TARGET_LANG) $(ARGS)
+	uv run python infrastructure/cli/main.py batch $(FILE) --deck-name "$(DECK)" --column $(COLUMN) -s $(SOURCE_LANG) -t $(TARGET_LANG) $(ARGS)
 
 clean: ## Remove generated output files, cached items, and logs
 	rm -rf output/*

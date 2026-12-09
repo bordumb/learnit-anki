@@ -15,8 +15,8 @@ Get your first language flashcard in under 5 minutes.
 # git clone <repository_url>
 cd anki-card-generator
 
-# Install dependencies using Poetry (recommended)
-poetry install
+# Install dependencies using uv
+uv sync
 ```
 
 ## 2. Configure
@@ -52,27 +52,27 @@ OPENAI_API_KEY=sk-your-key-here
 
 French:
 ```bash
-poetry run python infrastructure/cli/main.py add "Bonjour, comment ça va ?" -s fr -t en --deck-name "French Greetings" --audio"
+uv run python infrastructure/cli/main.py add "Bonjour, comment ça va ?" -s fr -t en --deck-name "French Greetings" --audio"
 ```
 
 German:
 ```bash
-poetry run python infrastructure/cli/main.py add "Guten Tag, wie geht es Ihnen?" -s de -t en --deck-name "German Greetings" --audio
+uv run python infrastructure/cli/main.py add "Guten Tag, wie geht es Ihnen?" -s de -t en --deck-name "German Greetings" --audio
 ```
 
 Spanish:
 ```bash
-poetry run python infrastructure/cli/main.py add "Hola, ¿cómo estás?" -s es -t en --deck-name "Spanish Greetings" --audio
+uv run python infrastructure/cli/main.py add "Hola, ¿cómo estás?" -s es -t en --deck-name "Spanish Greetings" --audio
 ```
 
 Catalan:
 ```bash
-poetry run python infrastructure/cli/main.py add "Bon dia, com va?" -s ca -t en --deck-name "Catalan Basics" --audio
+uv run python infrastructure/cli/main.py add "Bon dia, com va?" -s ca -t en --deck-name "Catalan Basics" --audio
 ```
 
 ### Single Card (German to English)
 ```bash
-poetry run python infrastructure/cli/main.py add "Ich möchte einen Kaffee." -s de -t en --deck-name "German Basics"
+uv run python infrastructure/cli/main.py add "Ich möchte einen Kaffee." -s de -t en --deck-name "German Basics"
 # Or using make:
 # make add SENTENCE="Ich möchte einen Kaffee." SOURCE_LANG=de TARGET_LANG=en DECK="German Basics"
 ```
@@ -106,7 +106,7 @@ Wie spät ist es?
 
 ### Step 2: Generate the deck (German to English)
 ```bash
-poetry run python infrastructure/cli/main.py batch german_sentences.txt -s de -t en --deck-name "Daily German"
+uv run python infrastructure/cli/main.py batch german_sentences.txt -s de -t en --deck-name "Daily German"
 # Or using make:
 # make batch FILE=german_sentences.txt SOURCE_LANG=de TARGET_LANG=en DECK="Daily German"
 ```
@@ -173,19 +173,19 @@ Same process: **File → Import...** → Select the `.apkg` file.
 ### From a movie script (Spanish to English)
 ```bash
 # Copy subtitles to movie_subtitles_es.txt
-poetry run python infrastructure/cli/main.py batch movie_subtitles_es.txt -s es -t en --deck-name "Movie Spanish"
+uv run python infrastructure/cli/main.py batch movie_subtitles_es.txt -s es -t en --deck-name "Movie Spanish"
 ```
 
 ### From a textbook chapter (French to German)
 ```bash
 # Copy example sentences to chapter_3_fr.txt
-poetry run python infrastructure/cli/main.py batch chapter_3_fr.txt -s fr -t de --deck-name "French 101 - Ch 3 (De)"
+uv run python infrastructure/cli/main.py batch chapter_3_fr.txt -s fr -t de --deck-name "French 101 - Ch 3 (De)"
 ```
 
 ### From a news article (using defaults fr→en)
 ```bash
 # Copy interesting sentences to news_article_fr.txt
-poetry run python infrastructure/cli/main.py batch news_article_fr.txt --deck-name "Current Events (Fr)"
+uv run python infrastructure/cli/main.py batch news_article_fr.txt --deck-name "Current Events (Fr)"
 ```
 
 ## 7. Tips & Tricks
@@ -242,7 +242,7 @@ sentences/
 
 Then process each:
 ```bash
-poetry run python infrastructure/cli/main.py batch sentences/german/news.txt -s de -t en --deck-name "German News"
+uv run python infrastructure/cli/main.py batch sentences/german/news.txt -s de -t en --deck-name "German News"
 ```
 
 ## 8. Troubleshooting
@@ -254,9 +254,9 @@ poetry run python infrastructure/cli/main.py batch sentences/german/news.txt -s 
 - Check there are no extra spaces or quotes around the key in `.env`
 - Ensure you have billing set up or credits available on OpenAI
 
-### "Command not found: poetry"
+### "Command not found: uv"
 
-- Make sure Poetry is installed correctly (`pip install poetry`)
+- Install uv using the [Astral installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 - If installed, ensure its bin directory is in your system's PATH
 - Alternatively, use `python3` directly if you installed via pip into a venv:
 ```bash
@@ -287,7 +287,7 @@ python3 infrastructure/cli/main.py add "Your sentence" -s fr -t en
 - **Configure Audio:** Set up `GOOGLE_APPLICATION_CREDENTIALS` and `GOOGLE_TTS_VOICES` in `.env` and use the `--audio` flag (or `ARGS='--audio'` with make)
 - **Configure DeepL:** Add `DEEPL_API_KEY` and set `TRANSLATION_PROVIDER=deepl` in `.env`
 - **Customize Card Template:** Modify HTML/CSS in `adapters/anki/genanki_exporter.py`
-- **Explore API:** Run `uvicorn infrastructure.api.main:app --reload` (after `poetry install`) and check http://127.0.0.1:8000/docs for the API interface
+- **Explore API:** Run `uvicorn infrastructure.api.main:app --reload` (after `uv sync`) and check http://127.0.0.1:8000/docs for the API interface
 
 ## 10. Getting Help
 
@@ -306,13 +306,13 @@ A: Yes, sentences are sent to OpenAI (and potentially DeepL/Google Cloud) APIs f
 ## Quick Reference
 ```bash
 # Single card (Specify languages)
-poetry run python infrastructure.cli.main add "Sentence here" -s <source_code> -t <target_code> --deck-name "My Deck" [--audio] [--no-grammar]
+uv run python infrastructure.cli.main add "Sentence here" -s <source_code> -t <target_code> --deck-name "My Deck" [--audio] [--no-grammar]
 
 # Deck from file (Specify languages)
-poetry run python infrastructure.cli.main batch <filepath> -s <source_code> -t <target_code> --deck-name "My Deck" [--column <csv_col>] [--audio] [--no-grammar]
+uv run python infrastructure.cli.main batch <filepath> -s <source_code> -t <target_code> --deck-name "My Deck" [--column <csv_col>] [--audio] [--no-grammar]
 
 # Test setup
-poetry run python infrastructure.cli.main test
+uv run python infrastructure.cli.main test
 
 # With Make (Example: Spanish -> English)
 make add SENTENCE="Hola Mundo" SOURCE_LANG=es TARGET_LANG=en DECK="Spanish Hello" ARGS='--audio'
